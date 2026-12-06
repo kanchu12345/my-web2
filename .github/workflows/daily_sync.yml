@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python 3.12
         uses: actions/setup-python@61a6322f88396a6271a6ee3565807d608ecaddd1 # v4.7.0 (SHA-pinned)
         with:
-          python-python-version: '3.12'
+          python-version: '3.12'
 
       - name: Install Dependencies
         run: |
@@ -44,4 +44,5 @@ jobs:
           git config --global user.email "bot@infiniteweb.dev"
           git add data/ || true
           git commit -m "Automated 24/7 Daily Cloud Sync (Tutorials, Blogs & SEO Modules)" || true
+          git pull --rebase origin main || true
           git push origin main || true
