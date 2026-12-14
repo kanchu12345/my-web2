@@ -7,6 +7,8 @@ export const metadata = {
 };
 
 const projects = [
+  { name: "Thread & Stitch", url: "https://threadandstitchlk.com/", category: "Apparel & Printing", desc: "Custom T-shirt printing, sublimation apparel, corporate uniforms, and embroidery manufacturer in Homagama with island-wide delivery." },
+  { name: "Business Bay Sri Lanka", url: "https://businessbay.lk/", category: "Property Maintenance", desc: "Home & commercial property maintenance across Colombo, Western Province, Kandy & Galle with 12 in-house trades and upfront LKR pricing." },
   { name: "Lotus Ceylon Luxury Holidays", url: "https://www.lotusceylon.com/", category: "Luxury Travel DMC", desc: "Premier luxury destination management company (DMC) in Sri Lanka with bespoke tour package showcases and direct booking workflows." },
   { name: "Danan Car & Bike Rentals", url: "https://danacarbikes.com/", category: "Vehicle Rentals", desc: "Premier vehicle rental and tourism fleet booking platform in Kandy & Peradeniya with direct WhatsApp inquiries." },
   { name: "Versells Lanka", url: "https://versellslanka.com", category: "Corporate", desc: "A premium corporate identity and scalable web platform." },

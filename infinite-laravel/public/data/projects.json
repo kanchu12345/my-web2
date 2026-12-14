@@ -1,5 +1,25 @@
 [
   {
+    "title": "Thread & Stitch",
+    "category": "Apparel & Custom Printing",
+    "url": "https://threadandstitchlk.com/",
+    "image": "images/projects/thread-and-stitch.webp",
+    "description": "Custom T-shirt printing, sublimation apparel, polo shirts, hoodies, caps, corporate uniforms, and embroidery manufacturer in Homagama, Sri Lanka with island-wide delivery.",
+    "bg": "#06142B",
+    "featured": true,
+    "featuredOrder": 1
+  },
+  {
+    "title": "Business Bay Sri Lanka",
+    "category": "Property Maintenance & Services",
+    "url": "https://businessbay.lk/",
+    "image": "images/projects/business-bay.webp",
+    "description": "Home & commercial property maintenance across Colombo, Western Province, Kandy & Galle featuring 12 in-house trades, upfront LKR quotes, and 60–90 min dispatch.",
+    "bg": "#06142B",
+    "featured": true,
+    "featuredOrder": 2
+  },
+  {
     "title": "Lotus Ceylon Luxury Holidays",
     "category": "Luxury Travel & Tours DMC",
     "url": "https://www.lotusceylon.com/",
@@ -7,7 +27,7 @@
     "description": "Premier luxury destination management company (DMC) in Sri Lanka offering bespoke travel itineraries, wildlife safaris, cultural tours, and direct booking workflows.",
     "bg": "#16361D",
     "featured": true,
-    "featuredOrder": 1
+    "featuredOrder": 3
   },
   {
     "title": "Danan Car & Bike Rentals",
@@ -17,7 +37,7 @@
     "description": "Premier car, scooter & van rental platform in Kandy & Peradeniya with verified fleet showcase, AA Ceylon tourist permits, and direct WhatsApp booking.",
     "bg": "#0f172a",
     "featured": true,
-    "featuredOrder": 2
+    "featuredOrder": 4
   },
   {
     "title": "Versells Lanka",
@@ -26,7 +46,7 @@
     "description": "Enterprise agricultural technology & electric fencing engineering portal with interactive quote generator and bilingual catalog.",
     "bg": "#0b1329",
     "featured": true,
-    "featuredOrder": 3
+    "featuredOrder": 5
   },
   {
     "title": "Tropica Flavours",
@@ -36,7 +56,7 @@
     "description": "Pure Ceylon spice exports, certified organic vanilla, and worldwide wholesale distributor network with verified export credentials.",
     "bg": "#312e81",
     "featured": true,
-    "featuredOrder": 4
+    "featuredOrder": 6
   },
   {
     "title": "GPS Lanka Travels",
@@ -45,7 +65,7 @@
     "description": "Bespoke Sri Lanka island tours, wildlife safari itineraries, and instant private chauffeur booking with seamless mobile workflows.",
     "bg": "#042f2e",
     "featured": true,
-    "featuredOrder": 5
+    "featuredOrder": 7
   },
   {
     "title": "Centennial Leo Club",
@@ -55,7 +75,7 @@
     "description": "Official community platform for youth leadership, projects, and district news for Richmond College Leos with modern card layouts.",
     "bg": "#172554",
     "featured": true,
-    "featuredOrder": 6
+    "featuredOrder": 8
   },
   {
     "title": "DD Lanka Tours",
@@ -64,7 +84,7 @@
     "description": "Cultural heritage round-tours, luxury hotel reservations, and custom Sri Lanka vacation packages optimized for global tourists.",
     "bg": "#14532d",
     "featured": true,
-    "featuredOrder": 7
+    "featuredOrder": 9
   },
   {
     "title": "Hiri Surf School",
@@ -73,7 +93,7 @@
     "description": "Premier surf school and tropical resort booking platform in Hiriketiya, Sri Lanka with custom booking workflows and lesson schedules.",
     "bg": "#0284c7",
     "featured": true,
-    "featuredOrder": 8
+    "featuredOrder": 10
   },
   {
     "title": "Zap Ceylon",

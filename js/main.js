@@ -175,6 +175,16 @@ function renderProjectsList(grid, projects){
   if (!grid) return;
   grid.innerHTML = '';
   const sorted = [...projects].sort((a, b) => {
+    const aIsThread = (a.url || '').includes('threadandstitchlk.com');
+    const bIsThread = (b.url || '').includes('threadandstitchlk.com');
+    if (aIsThread && !bIsThread) return -1;
+    if (!aIsThread && bIsThread) return 1;
+
+    const aIsBizBay = (a.url || '').includes('businessbay.lk');
+    const bIsBizBay = (b.url || '').includes('businessbay.lk');
+    if (aIsBizBay && !bIsBizBay) return -1;
+    if (!aIsBizBay && bIsBizBay) return 1;
+
     const aIsLotus = (a.url || '').includes('lotusceylon.com');
     const bIsLotus = (b.url || '').includes('lotusceylon.com');
     if (aIsLotus && !bIsLotus) return -1;
@@ -211,6 +221,26 @@ function renderProjectsList(grid, projects){
 function getDemoProjects(){
   return [
     {
+      "title": "Thread & Stitch",
+      "category": "Apparel & Custom Printing",
+      "url": "https://threadandstitchlk.com/",
+      "image": "images/projects/thread-and-stitch.webp",
+      "description": "Custom T-shirt printing, sublimation apparel, polo shirts, hoodies, caps, corporate uniforms, and embroidery manufacturer in Homagama, Sri Lanka with island-wide delivery.",
+      "bg": "#06142B",
+      "featured": true,
+      "featuredOrder": 1
+    },
+    {
+      "title": "Business Bay Sri Lanka",
+      "category": "Property Maintenance & Services",
+      "url": "https://businessbay.lk/",
+      "image": "images/projects/business-bay.webp",
+      "description": "Home & commercial property maintenance across Colombo, Western Province, Kandy & Galle featuring 12 in-house trades, upfront LKR quotes, and 60–90 min dispatch.",
+      "bg": "#06142B",
+      "featured": true,
+      "featuredOrder": 2
+    },
+    {
       "title": "Lotus Ceylon Luxury Holidays",
       "category": "Luxury Travel & Tours DMC",
       "url": "https://www.lotusceylon.com/",
@@ -218,7 +248,7 @@ function getDemoProjects(){
       "description": "Premier luxury destination management company (DMC) in Sri Lanka offering bespoke travel itineraries, wildlife safaris, cultural tours, and direct booking workflows.",
       "bg": "#16361D",
       "featured": true,
-      "featuredOrder": 1
+      "featuredOrder": 3
     },
     {
       "title": "Danan Car & Bike Rentals",
@@ -228,7 +258,7 @@ function getDemoProjects(){
       "description": "Premier car, scooter & van rental platform in Kandy & Peradeniya with verified fleet showcase, AA Ceylon tourist permits, and direct WhatsApp booking.",
       "bg": "#0f172a",
       "featured": true,
-      "featuredOrder": 2
+      "featuredOrder": 4
     },
     {
       "title": "Zap Ceylon",
@@ -430,6 +460,16 @@ async function loadProjects(){
   grids.forEach(grid => {
     const isFeaturedOnly = grid.id === 'featuredProjectsGrid' || (!window.location.pathname.includes('portfolio') && !window.location.pathname.includes('projects'));
     const sorted = [...unique].sort((a, b) => {
+      const aIsThread = (a.url || '').includes('threadandstitchlk.com');
+      const bIsThread = (b.url || '').includes('threadandstitchlk.com');
+      if (aIsThread && !bIsThread) return -1;
+      if (!aIsThread && bIsThread) return 1;
+
+      const aIsBizBay = (a.url || '').includes('businessbay.lk');
+      const bIsBizBay = (b.url || '').includes('businessbay.lk');
+      if (aIsBizBay && !bIsBizBay) return -1;
+      if (!aIsBizBay && bIsBizBay) return 1;
+
       const aIsLotus = (a.url || '').includes('lotusceylon.com');
       const bIsLotus = (b.url || '').includes('lotusceylon.com');
       if (aIsLotus && !bIsLotus) return -1;

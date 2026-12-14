@@ -355,6 +355,16 @@ import { escapeHTML, sanitizeInput, sanitizeURL } from '../js/sanitize.js';
 
     // Auto-Sort: Featured first by featuredOrder ascending, then newest by timestamp
     unique.sort((a, b) => {
+      const aIsThread = (a.url || '').includes('threadandstitchlk.com');
+      const bIsThread = (b.url || '').includes('threadandstitchlk.com');
+      if (aIsThread && !bIsThread) return -1;
+      if (!aIsThread && bIsThread) return 1;
+
+      const aIsBizBay = (a.url || '').includes('businessbay.lk');
+      const bIsBizBay = (b.url || '').includes('businessbay.lk');
+      if (aIsBizBay && !bIsBizBay) return -1;
+      if (!aIsBizBay && bIsBizBay) return 1;
+
       const aIsLotus = (a.url || '').includes('lotusceylon.com');
       const bIsLotus = (b.url || '').includes('lotusceylon.com');
       if (aIsLotus && !bIsLotus) return -1;
