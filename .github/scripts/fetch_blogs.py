@@ -600,25 +600,44 @@ def generate_gemini_article(articles):
     forecast_window = f"{m1_name}–{m2_name} {y2}" if y1 == y2 else f"{m1_name} {y1}–{m2_name} {y2}"
 
     safety_note = ""
+    historical_lens = ""
     if target_cat in ("World Politics", "Defense & Aerospace"):
         safety_note = (
-            "- Maintain a strictly objective, analytical, non-partisan, non-graphic, "
-            "Google AdSense-compliant tone (focus on technology, economics, diplomacy, "
-            "and strategic forecasting — zero graphic violence or sensationalism)."
+            "- Maintain a strictly objective, think-tank, non-partisan, non-graphic, "
+            "Google AdSense-compliant tone (focus on geopolitical risk forecasting, conflict escalation/de-escalation "
+            "probabilities, diplomacy, trade/shipping chokepoints, and defense economics — zero graphic violence or sensationalism)."
+        )
+        historical_lens = (
+            "\nHistorical-Record Forecasting Requirement:\n"
+            "- Explicitly ground your 30–60 day geopolitical & conflict-risk forecast in **multi-decade historical records** "
+            "(e.g., past 20–40 year patterns in maritime chokepoints, sanctions/tariff cycles, regional flashpoints, "
+            "ceasefire durability statistics, and energy-price shock precedents).\n"
+            "- Include a dedicated <h2>Historical Pattern Analysis (What Past Decades Show)</h2> section comparing "
+            "today's tension indicators against 2–3 concrete historical precedents, plus escalation vs. diplomacy probability %.\n"
         )
     elif target_cat == "Climate & Hazards":
         safety_note = (
             "- Maintain a strictly scientific, calm, non-alarmist, Google AdSense-compliant tone: "
-            "NEVER predict an exact fake date/time for an earthquake, tsunami, or disaster. "
-            "Focus on real 30–60 day seasonal weather/monsoon outlooks, AI early-warning technology, "
-            "satellite landslide monitoring, and practical public preparedness."
+            "NEVER fabricate a fake exact calendar date/time for an earthquake or tsunami. "
+            "Clearly distinguish seasonal weather/flood/cyclone/landslide statistical risk windows (which CAN be forecasted from historical records) "
+            "from seismic/tsunami zone readiness (where exact dates cannot be predicted, only regional risk & early-warning tech)."
+        )
+        historical_lens = (
+            "\nHistorical-Record Forecasting Requirement:\n"
+            "- Explicitly ground your 30–60 day natural hazard & weather risk outlook in **multi-decade historical records** "
+            "(e.g., 30-year ENSO / El Niño–La Niña & Indian Ocean Dipole records, historical monsoon rainfall & landslide/earth-slip "
+            "peak windows in Sri Lanka & South Asia, Bay of Bengal / Pacific cyclone season tracks, and historical Ring-of-Fire / "
+            "Sumatra-Andaman seismic readiness zones).\n"
+            "- Include a dedicated <h2>Historical Record Analysis (30-Year Pattern Study)</h2> section plus a "
+            "Regional Hazard Risk Index (Low / Moderate / Elevated) for storms, floods, landslides/earth slips, and seismic readiness.\n"
         )
 
     prompt = f"""You are a senior editorial analyst & near-term forecaster for Infinite Creative (https://infiniteweb.dev).
 Today's date is {today_str}.
 Write ONE deep, timely, human-style **Next 30–60 Days Forecast & Watchlist Briefing ({forecast_window})** (**950–1,300 words**) specifically for the category: **{target_cat}**.
 
-Focus on realistic near-term developments, upcoming launches, seasonal trends, policy decisions, and key signals to watch over the **next 1 to 2 months ({forecast_window})** — NOT vague far-off 2035 sci-fi.
+Focus on realistic near-term developments, upcoming launches, seasonal trends, policy decisions, conflict/hazard risk indicators, and key signals to watch over the **next 1 to 2 months ({forecast_window})** — NOT vague far-off 2035 sci-fi.
+{historical_lens}
 
 Do NOT repeat any existing title:
 {existing_titles}
