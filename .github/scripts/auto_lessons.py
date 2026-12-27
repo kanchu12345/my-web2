@@ -467,25 +467,23 @@ Return ONLY valid JSON with these exact keys:
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.7,
-            "maxOutputTokens": 3072,
+            "maxOutputTokens": 8192,
             "responseMimeType": "application/json"
         }
     }).encode("utf-8")
 
-    models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"]
-    endpoints = []
-    if api_key.startswith("AQ."):
-        for m in models:
-            endpoints.append((
-                f"https://aiplatform.googleapis.com/v1/publishers/google/models/{m}:generateContent",
-                {"Content-Type": "application/json", "x-goog-api-key": api_key},
-            ))
-    else:
-        for m in models:
-            endpoints.append((
-                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                {"Content-Type": "application/json", "x-goog-api-key": api_key},
-            ))
+    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    endpoints = [
+        (
+            f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+            {"Content-Type": "application/json", "x-goog-api-key": api_key},
+        )
+        for m in models
+    ]
+    endpoints.append((
+        "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+        {"Content-Type": "application/json", "x-goog-api-key": api_key},
+    ))
 
     try:
         lesson = None
@@ -493,9 +491,15 @@ Return ONLY valid JSON with these exact keys:
         for url, headers in endpoints:
             try:
                 req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
-                with urllib.request.urlopen(req, timeout=60) as resp:
+                with urllib.request.urlopen(req, timeout=90) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
-                text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+                parts = raw["candidates"][0]["content"]["parts"]
+                text = ""
+                for p in parts:
+                    if "text" in p and not p.get("thought"):
+                        text = p["text"].strip()
+                if not text and parts:
+                    text = parts[-1].get("text", "").strip()
                 text = re.sub(r"^```(?:json)?\s*", "", text)
                 text = re.sub(r"\s*```$", "", text)
                 lesson = json.loads(text)
