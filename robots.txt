@@ -3,5 +3,8 @@ Allow: /
 Disallow: /admin/
 Disallow: /scratch/
 Disallow: /.system_generated/
+Disallow: /infinite-laravel/
+Disallow: /infinite-next/
+Disallow: /scripts/
 
 Sitemap: https://infiniteweb.dev/sitemap.xml
