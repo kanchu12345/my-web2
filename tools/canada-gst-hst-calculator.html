@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canada GST/HST &amp; PST Sales Tax Calculator (CAD) | Infinite</title>
+  <meta name="description" content="Free Canada GST, HST &amp; PST calculator for all 13 provinces &amp; territories (Ontario 13%, BC 12%, Quebec 14.975%, Alberta 5%). Add or reverse tax in CAD ($).">
+  <meta name="keywords" content="Canada GST HST calculator, Ontario HST 13% calculator, Quebec GST QST calculator, BC GST PST calculator, reverse HST calculator Canada">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://infiniteweb.dev/tools/canada-gst-hst-calculator.html">
+  <link rel="alternate" hreflang="en-CA" href="https://infiniteweb.dev/tools/canada-gst-hst-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://infiniteweb.dev/tools/canada-gst-hst-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:url" content="https://infiniteweb.dev/tools/canada-gst-hst-calculator.html">
+  <meta property="og:title" content="Canada GST/HST &amp; PST Sales Tax Calculator (CAD) | Infinite">
+  <meta property="og:description" content="Calculate Canadian GST, HST, PST, and QST across all 13 provinces and territories in CAD ($).">
+  <meta property="og:image" content="https://infiniteweb.dev/images/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Canada GST/HST & PST Sales Tax Calculator",
+    "url": "https://infiniteweb.dev/tools/canada-gst-hst-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-CA",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+  }
+  </script>
+</head>
+<body>
+  <nav class="t-nav" aria-label="Tools Navigation">
+    <div class="t-nav-inner">
+      <a href="../index.html" class="t-brand">
+        <img src="../images/infinite-emblem.webp" alt="Infinite Creative Logo" width="42" height="30">
+        <div><strong>INFINITE</strong><small>Global Free Tools</small></div>
+      </a>
+      <ul class="t-links">
+        <li><a href="index.html">All Tools</a></li>
+        <li><a href="canada-gst-hst-calculator.html" class="active">CA GST/HST</a></li>
+        <li><a href="us-sales-tax-mortgage-calculator.html">US Tax</a></li>
+        <li><a href="uk-vat-calculator.html">UK VAT</a></li>
+        <li><a href="australia-gst-tax-calculator.html">AU GST &amp; Tax</a></li>
+        <li><a href="ai-background-remover.html">AI Tools</a></li>
+      </ul>
+      <a href="index.html" class="t-cta">All 14 Tools &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="t-wrap">
+    <div class="t-breadcrumb">
+      <a href="../index.html">Home</a> <span>/</span> <a href="index.html">Free Tools</a> <span>/</span> <span>Canada GST/HST Calculator</span>
+    </div>
+
+    <header class="t-hero">
+      <div class="t-pill">Canada (CAD $) &bull; All 13 Provinces &amp; Territories</div>
+      <h1>Free <span>Canada GST / HST</span> &amp; PST Calculator</h1>
+      <p>Instantly add or reverse Canadian federal GST, Harmonized Sales Tax (HST), Provincial Sales Tax (PST), and Quebec QST across every Canadian province and territory.</p>
+    </header>
+
+    <section class="tool-box" aria-label="Canada GST HST Calculator">
+      <div class="tool-grid-2">
+        <div>
+          <div class="field"><label for="caAmt">Amount in CAD ($)</label><input type="number" id="caAmt" value="100" min="0" step="0.01"></div>
+          <div class="field">
+            <label for="caProv">Province / Territory</label>
+            <select id="caProv">
+              <option value="13|HST 13%" selected>Ontario (ON) — 13% HST</option>
+              <option value="12|GST 5% + PST 7%">British Columbia (BC) — 12% (5% GST + 7% PST)</option>
+              <option value="14.975|GST 5% + QST 9.975%">Quebec (QC) — 14.975% (5% GST + 9.975% QST)</option>
+              <option value="5|GST 5%">Alberta (AB) — 5% GST</option>
+              <option value="12|GST 5% + PST 7%">Manitoba (MB) — 12% (5% GST + 7% PST)</option>
+              <option value="11|GST 5% + PST 6%">Saskatchewan (SK) — 11% (5% GST + 6% PST)</option>
+              <option value="14|HST 14%">Nova Scotia (NS) — 14% HST</option>
+              <option value="15|HST 15%">New Brunswick (NB) — 15% HST</option>
+              <option value="15|HST 15%">Newfoundland &amp; Labrador (NL) — 15% HST</option>
+              <option value="15|HST 15%">Prince Edward Island (PE) — 15% HST</option>
+              <option value="5|GST 5%">Northwest Territories / Nunavut / Yukon — 5% GST</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-tab active" id="caAdd" onclick="setCaMode('add')">+ Add Tax</button>
+            <button type="button" class="btn btn-tab" id="caRem" onclick="setCaMode('remove')">&minus; Reverse Tax</button>
+          </div>
+        </div>
+        <div class="result-panel">
+          <div style="font-size:0.82rem;color:#94a3b8;text-transform:uppercase;font-weight:800;" id="caHead">Total Price (Tax Included)</div>
+          <div class="result-big" id="caMain">CA$113.00</div>
+          <div style="margin-top:16px;">
+            <div class="result-row"><span>Pre-Tax Amount</span><strong id="caNet">CA$100.00</strong></div>
+            <div class="result-row"><span id="caTaxLbl">HST 13%</span><strong id="caTax" style="color:#38bdf8;">CA$13.00</strong></div>
+            <div class="result-row"><span>Final Total (CAD)</span><strong id="caGross" style="color:#04AA6D;">CA$113.00</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="t-article">
+      <h2>Canadian GST, HST &amp; PST Rates Explained (CRA)</h2>
+      <p>Across Canada, the federal Goods and Services Tax (GST) is <strong>5%</strong>. Five provinces combine GST with their provincial tax into a single Harmonized Sales Tax (HST): Ontario (13%), Nova Scotia (14%), New Brunswick (15%), Newfoundland &amp; Labrador (15%), and PEI (15%). Alberta and the three northern territories charge only the 5% federal GST.</p>
+    </article>
+  </main>
+
+  <footer class="t-footer">
+    <div class="t-footer-links">
+      <a href="index.html">All Free Tools</a>
+      <a href="us-sales-tax-mortgage-calculator.html">US Tax &amp; Mortgage</a>
+      <a href="uk-vat-calculator.html">UK VAT</a>
+      <a href="australia-gst-tax-calculator.html">Australia GST &amp; Tax</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+    <p>&copy; 2026 Infinite Creative. Free Canada GST/HST &amp; PST Calculator.</p>
+  </footer>
+
+  <script>
+    const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
+    let caMode = 'add';
+    function setCaMode(m) {
+      caMode = m;
+      document.getElementById('caAdd').classList.toggle('active', m === 'add');
+      document.getElementById('caRem').classList.toggle('active', m === 'remove');
+      calcCa();
+    }
+    function calcCa() {
+      const amt = parseFloat(document.getElementById('caAmt').value) || 0;
+      const [rateStr, lbl] = document.getElementById('caProv').value.split('|');
+      const r = parseFloat(rateStr) || 0;
+      let net, tax, gross;
+      if (caMode === 'add') {
+        net = amt; tax = net * (r / 100); gross = net + tax;
+        document.getElementById('caHead').textContent = 'Total Price (Tax Included)';
+        document.getElementById('caMain').textContent = cad.format(gross);
+      } else {
+        gross = amt; net = gross / (1 + r / 100); tax = gross - net;
+        document.getElementById('caHead').textContent = 'Pre-Tax Amount';
+        document.getElementById('caMain').textContent = cad.format(net);
+      }
+      document.getElementById('caTaxLbl').textContent = lbl;
+      document.getElementById('caNet').textContent = cad.format(net);
+      document.getElementById('caTax').textContent = cad.format(tax);
+      document.getElementById('caGross').textContent = cad.format(gross);
+    }
+    document.getElementById('caAmt').addEventListener('input', calcCa);
+    document.getElementById('caProv').addEventListener('change', calcCa);
+    calcCa();
+  </script>
+</body>
+</html>

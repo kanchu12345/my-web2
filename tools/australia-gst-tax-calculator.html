@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Australia 10% GST &amp; ATO Income Tax Calculator (AUD) | Infinite</title>
+  <meta name="description" content="Free Australia 10% GST calculator (add or remove GST) and ATO Stage 3 Take-Home Pay &amp; Superannuation calculator in AUD (A$). Instant &amp; 100% private.">
+  <meta name="keywords" content="Australia GST calculator 10%, remove GST Australia, ATO tax calculator 2025 2026, take home pay calculator Australia, superannuation calculator AUD">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://infiniteweb.dev/tools/australia-gst-tax-calculator.html">
+  <link rel="alternate" hreflang="en-AU" href="https://infiniteweb.dev/tools/australia-gst-tax-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://infiniteweb.dev/tools/australia-gst-tax-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:url" content="https://infiniteweb.dev/tools/australia-gst-tax-calculator.html">
+  <meta property="og:title" content="Australia 10% GST &amp; ATO Income Tax Calculator (AUD) | Infinite">
+  <meta property="og:description" content="Calculate Australian 10% GST, ATO resident income tax, 2% Medicare Levy, and Superannuation instantly in AUD.">
+  <meta property="og:image" content="https://infiniteweb.dev/images/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Australia 10% GST & ATO Income Tax Calculator",
+    "url": "https://infiniteweb.dev/tools/australia-gst-tax-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-AU",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" }
+  }
+  </script>
+</head>
+<body>
+  <nav class="t-nav" aria-label="Tools Navigation">
+    <div class="t-nav-inner">
+      <a href="../index.html" class="t-brand">
+        <img src="../images/infinite-emblem.webp" alt="Infinite Creative Logo" width="42" height="30">
+        <div><strong>INFINITE</strong><small>Global Free Tools</small></div>
+      </a>
+      <ul class="t-links">
+        <li><a href="index.html">All Tools</a></li>
+        <li><a href="australia-gst-tax-calculator.html" class="active">AU GST &amp; Tax</a></li>
+        <li><a href="us-sales-tax-mortgage-calculator.html">US Tax</a></li>
+        <li><a href="uk-vat-calculator.html">UK VAT</a></li>
+        <li><a href="canada-gst-hst-calculator.html">CA GST/HST</a></li>
+        <li><a href="ai-background-remover.html">AI Tools</a></li>
+      </ul>
+      <a href="index.html" class="t-cta">All 14 Tools &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="t-wrap">
+    <div class="t-breadcrumb">
+      <a href="../index.html">Home</a> <span>/</span> <a href="index.html">Free Tools</a> <span>/</span> <span>Australia GST &amp; ATO Tax</span>
+    </div>
+
+    <header class="t-hero">
+      <div class="t-pill">Australia (AUD $) &bull; 10% GST &amp; ATO Stage 3 Tax Rates</div>
+      <h1>Free <span>Australia 10% GST</span> &amp; ATO Tax Calculator</h1>
+      <p>Quickly add or remove 10% Australian GST (divide by 11), or calculate your Australian take-home pay after ATO Income Tax, 2% Medicare Levy, and 12% Superannuation.</p>
+    </header>
+
+    <section class="tool-box" aria-label="Australia GST and Tax Calculators">
+      <div class="btn-group" style="margin-bottom:22px;">
+        <button type="button" class="btn btn-tab active" id="tabGst" onclick="switchAuTab('gst')">10% GST Calculator</button>
+        <button type="button" class="btn btn-tab" id="tabAto" onclick="switchAuTab('ato')">ATO Take-Home Pay &amp; Super</button>
+      </div>
+
+      <!-- TAB 1: AU GST -->
+      <div id="panelGst" class="tool-grid-2">
+        <div>
+          <div class="field"><label for="auAmt">Amount in AUD ($)</label><input type="number" id="auAmt" value="100" min="0" step="0.01"></div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-tab active" id="auAdd" onclick="setAuMode('add')">+ Add 10% GST</button>
+            <button type="button" class="btn btn-tab" id="auRem" onclick="setAuMode('remove')">&minus; Remove GST (÷ 11)</button>
+          </div>
+        </div>
+        <div class="result-panel">
+          <div style="font-size:0.82rem;color:#94a3b8;text-transform:uppercase;font-weight:800;" id="auHead">Total Including 10% GST</div>
+          <div class="result-big" id="auMain">A$110.00</div>
+          <div style="margin-top:16px;">
+            <div class="result-row"><span>Price Excluding GST</span><strong id="auEx">A$100.00</strong></div>
+            <div class="result-row"><span>Australian GST (10%)</span><strong id="auGst" style="color:#38bdf8;">A$10.00</strong></div>
+            <div class="result-row"><span>Total Including GST</span><strong id="auInc" style="color:#04AA6D;">A$110.00</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ATO INCOME TAX -->
+      <div id="panelAto" class="tool-grid-2" style="display:none;">
+        <div>
+          <div class="field"><label for="auSalary">Annual Gross Salary (AUD $)</label><input type="number" id="auSalary" value="90000" min="0" step="1000"></div>
+          <div class="field"><label for="auSuper">Employer Superannuation Rate (%)</label><input type="number" id="auSuper" value="12" min="0" max="25" step="0.5"></div>
+          <div class="field"><label for="auMedicare">Include 2% Medicare Levy?</label>
+            <select id="auMedicare"><option value="yes" selected>Yes — Australian Resident (2%)</option><option value="no">No — Exempt</option></select>
+          </div>
+        </div>
+        <div class="result-panel">
+          <div style="font-size:0.82rem;color:#94a3b8;text-transform:uppercase;font-weight:800;">Estimated Monthly Take-Home Pay</div>
+          <div class="result-big" id="atoMonthly">A$5,876.00</div>
+          <div style="margin-top:16px;">
+            <div class="result-row"><span>Annual Net Pay</span><strong id="atoNet" style="color:#04AA6D;">A$70,512.00</strong></div>
+            <div class="result-row"><span>ATO Income Tax</span><strong id="atoTax">A$17,688.00</strong></div>
+            <div class="result-row"><span>Medicare Levy (2%)</span><strong id="atoMed" style="color:#38bdf8;">A$1,800.00</strong></div>
+            <div class="result-row"><span>Employer Superannuation</span><strong id="atoSup" style="color:#facc15;">A$10,800.00</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="t-article">
+      <h2>Australian 10% GST &amp; Current ATO Resident Tax Brackets</h2>
+      <p>Goods and Services Tax (GST) in Australia is a flat <strong>10%</strong> on most goods and services. To add GST, multiply by <strong>1.1</strong>; to find the GST component inside a GST-inclusive price, simply <strong>divide by 11</strong>.</p>
+      <h3>ATO Resident Income Tax Thresholds (Stage 3)</h3>
+      <ul>
+        <li><strong>$0 – $18,200:</strong> Nil (Tax-Free Threshold)</li>
+        <li><strong>$18,201 – $45,000:</strong> 16% on excess over $18,200</li>
+        <li><strong>$45,001 – $135,000:</strong> $4,288 + 30% on excess over $45,000</li>
+        <li><strong>$135,001 – $190,000:</strong> $31,288 + 37% on excess over $135,000</li>
+        <li><strong>$190,001+:</strong> $51,638 + 45% on excess over $190,000</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="t-footer">
+    <div class="t-footer-links">
+      <a href="index.html">All Free Tools</a>
+      <a href="us-sales-tax-mortgage-calculator.html">US Tax &amp; Mortgage</a>
+      <a href="uk-vat-calculator.html">UK VAT</a>
+      <a href="canada-gst-hst-calculator.html">Canada GST/HST</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+    <p>&copy; 2026 Infinite Creative. Free Australia 10% GST &amp; ATO Tax Calculator.</p>
+  </footer>
+
+  <script>
+    const aud = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
+    let auMode = 'add';
+
+    function switchAuTab(t) {
+      document.getElementById('tabGst').classList.toggle('active', t === 'gst');
+      document.getElementById('tabAto').classList.toggle('active', t === 'ato');
+      document.getElementById('panelGst').style.display = t === 'gst' ? 'grid' : 'none';
+      document.getElementById('panelAto').style.display = t === 'ato' ? 'grid' : 'none';
+    }
+    function setAuMode(m) {
+      auMode = m;
+      document.getElementById('auAdd').classList.toggle('active', m === 'add');
+      document.getElementById('auRem').classList.toggle('active', m === 'remove');
+      calcAuGst();
+    }
+    function calcAuGst() {
+      const amt = parseFloat(document.getElementById('auAmt').value) || 0;
+      let ex, gst, inc;
+      if (auMode === 'add') {
+        ex = amt; gst = ex * 0.10; inc = ex + gst;
+        document.getElementById('auHead').textContent = 'Total Including 10% GST';
+        document.getElementById('auMain').textContent = aud.format(inc);
+      } else {
+        inc = amt; gst = inc / 11; ex = inc - gst;
+        document.getElementById('auHead').textContent = 'Price Excluding GST';
+        document.getElementById('auMain').textContent = aud.format(ex);
+      }
+      document.getElementById('auEx').textContent = aud.format(ex);
+      document.getElementById('auGst').textContent = aud.format(gst);
+      document.getElementById('auInc').textContent = aud.format(inc);
+    }
+    function calcAto() {
+      const sal = Math.max(0, parseFloat(document.getElementById('auSalary').value) || 0);
+      const supRate = Math.max(0, parseFloat(document.getElementById('auSuper').value) || 0) / 100;
+      const medOn = document.getElementById('auMedicare').value === 'yes';
+      let tax = 0;
+      if (sal > 190000) tax = 51638 + (sal - 190000) * 0.45;
+      else if (sal > 135000) tax = 31288 + (sal - 135000) * 0.37;
+      else if (sal > 45000) tax = 4288 + (sal - 45000) * 0.30;
+      else if (sal > 18200) tax = (sal - 18200) * 0.16;
+      const med = (medOn && sal > 26000) ? sal * 0.02 : 0;
+      const net = Math.max(0, sal - tax - med);
+      document.getElementById('atoMonthly').textContent = aud.format(net / 12);
+      document.getElementById('atoNet').textContent = aud.format(net);
+      document.getElementById('atoTax').textContent = aud.format(tax);
+      document.getElementById('atoMed').textContent = aud.format(med);
+      document.getElementById('atoSup').textContent = aud.format(sal * supRate);
+    }
+
+    document.getElementById('auAmt').addEventListener('input', calcAuGst);
+    ['auSalary','auSuper','auMedicare'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcAto);
+      document.getElementById(id).addEventListener('change', calcAto);
+    });
+    calcAuGst(); calcAto();
+  </script>
+</body>
+</html>
