@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free PDF to Word (.docx) &amp; Image to PDF Converter | Infinite</title>
+  <meta name="description" content="Convert PDF to editable Word (.docx) or combine JPG, PNG &amp; WebP images into a clean A4 PDF. 100% free, private, and browser-based with zero file uploads.">
+  <meta name="keywords" content="PDF to Word converter free, convert PDF to docx UK, JPG to PDF converter free, private PDF to Word online, image to PDF no sign up">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://infiniteweb.dev/tools/pdf-to-word-converter.html">
+  <link rel="alternate" hreflang="en-GB" href="https://infiniteweb.dev/tools/pdf-to-word-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://infiniteweb.dev/tools/pdf-to-word-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://infiniteweb.dev/tools/pdf-to-word-converter.html">
+  <meta property="og:title" content="Free PDF to Word (.docx) &amp; Image to PDF Converter | Infinite">
+  <meta property="og:description" content="100% private in-browser PDF to Word (.docx) and Image to PDF converter. Your documents never leave your computer.">
+  <meta property="og:image" content="https://infiniteweb.dev/images/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tools.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free PDF to Word & Image to PDF Converter",
+    "url": "https://infiniteweb.dev/tools/pdf-to-word-converter.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-GB",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+</head>
+<body>
+  <nav class="t-nav" aria-label="Tools Navigation">
+    <div class="t-nav-inner">
+      <a href="../index.html" class="t-brand">
+        <img src="../images/infinite-emblem.webp" alt="Infinite Creative Logo" width="42" height="30">
+        <div><strong>INFINITE</strong><small>Free UK &amp; Web Tools</small></div>
+      </a>
+      <ul class="t-links">
+        <li><a href="index.html">All Tools</a></li>
+        <li><a href="uk-vat-calculator.html">UK VAT</a></li>
+        <li><a href="uk-salary-calculator.html">UK Tax</a></li>
+        <li><a href="uk-invoice-generator.html">UK Invoice</a></li>
+        <li><a href="ai-background-remover.html">BG Remover</a></li>
+        <li><a href="pdf-to-word-converter.html" class="active">PDF to Word</a></li>
+      </ul>
+      <a href="ai-background-remover.html" class="t-cta">BG Remover &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="t-wrap">
+    <div class="t-breadcrumb">
+      <a href="../index.html">Home</a> <span>/</span> <a href="index.html">Free Tools</a> <span>/</span> <span>PDF to Word &amp; Image to PDF</span>
+    </div>
+
+    <header class="t-hero">
+      <div class="t-pill">100% Client-Side &bull; Zero Server Uploads &bull; UK GDPR Safe</div>
+      <h1>Free <span>PDF to Word</span> &amp; Image to PDF</h1>
+      <p>Extract text from any PDF into an editable Microsoft Word (<code>.docx</code>) document, or merge multiple JPG/PNG/WebP photos into a clean A4 PDF — completely offline inside your browser.</p>
+    </header>
+
+    <section class="tool-box" aria-label="PDF Converter">
+      <div class="btn-group" style="margin-bottom:22px;">
+        <button type="button" class="btn btn-tab active" id="tabPdfWord" onclick="switchTab('pdf2word')">PDF &rarr; Word (.docx)</button>
+        <button type="button" class="btn btn-tab" id="tabImgPdf" onclick="switchTab('img2pdf')">Images (JPG/PNG) &rarr; PDF</button>
+      </div>
+
+      <!-- TAB 1: PDF TO WORD -->
+      <div id="panelPdfWord">
+        <div class="dropzone" onclick="document.getElementById('pdfInput').click()">
+          <input type="file" id="pdfInput" accept="application/pdf" hidden>
+          <div style="font-size:2rem;margin-bottom:8px;">📄</div>
+          <h2 style="font-size:1.2rem;margin-bottom:6px;">Select a PDF file to convert to Word (.docx)</h2>
+          <p style="color:#94a3b8;font-size:0.9rem;">Works with multi-page PDFs &bull; Instant local conversion</p>
+        </div>
+        <div id="pdfStatus" style="margin-top:14px;font-weight:700;color:#38bdf8;min-height:24px;"></div>
+        <textarea id="pdfPreviewText" rows="7" placeholder="Extracted text preview will appear here..." style="width:100%;margin-top:12px;background:#0a0f1d;color:#e2e8f0;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:14px;display:none;"></textarea>
+        <div class="btn-group" id="pdfActions" style="display:none;margin-top:14px;">
+          <button type="button" class="btn btn-primary" onclick="downloadDocx()">Download Word File (.docx)</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: IMAGES TO PDF -->
+      <div id="panelImgPdf" style="display:none;">
+        <div class="dropzone" onclick="document.getElementById('imgInput').click()">
+          <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <div style="font-size:2rem;margin-bottom:8px;">🖼️</div>
+          <h2 style="font-size:1.2rem;margin-bottom:6px;">Select one or more images (JPG, PNG, WebP)</h2>
+          <p style="color:#94a3b8;font-size:0.9rem;">Each image is neatly scaled onto an A4 PDF page</p>
+        </div>
+        <div id="imgStatus" style="margin-top:14px;font-weight:700;color:#38bdf8;min-height:24px;"></div>
+        <div class="btn-group" id="imgActions" style="display:none;margin-top:14px;">
+          <button type="button" class="btn btn-primary" onclick="buildImagesPdf()">Generate &amp; Download A4 PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="t-article">
+      <h2>Why Convert PDFs Privately in Your Browser?</h2>
+      <p>Contracts, CVs, bank statements, and HMRC tax documents contain sensitive personal data. Traditional free PDF converters upload your files to remote third-party servers. Our converter uses Mozilla's <strong>PDF.js</strong> and client-side Word/PDF generators directly inside your browser tab — meaning zero bytes are ever transmitted over the internet.</p>
+      <h3>Tips for Best PDF to Word Results</h3>
+      <ul>
+        <li>Works fastest and cleanest on digital (text-based) PDFs exported from Word, Google Docs, or accounting software.</li>
+        <li>You can edit the extracted text directly in the preview box before clicking <strong>Download Word File (.docx)</strong>.</li>
+        <li>Need to combine receipts or photos for an expense claim? Switch to the <strong>Images &rarr; PDF</strong> tab to bundle multiple photos into one A4 PDF.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="t-footer">
+    <div class="t-footer-links">
+      <a href="index.html">All Free Tools</a>
+      <a href="uk-vat-calculator.html">UK VAT Calculator</a>
+      <a href="uk-salary-calculator.html">UK Salary Calculator</a>
+      <a href="uk-invoice-generator.html">UK Invoice Generator</a>
+      <a href="ai-background-remover.html">AI Background Remover</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+    <p>&copy; 2026 Infinite Creative. 100% Private Browser-Based PDF Tools.</p>
+  </footer>
+
+  <script>
+    let extractedPages = [];
+    let pdfBaseName = 'converted-document';
+    let selectedImages = [];
+
+    function switchTab(tab) {
+      const isP2W = tab === 'pdf2word';
+      document.getElementById('tabPdfWord').classList.toggle('active', isP2W);
+      document.getElementById('tabImgPdf').classList.toggle('active', !isP2W);
+      document.getElementById('panelPdfWord').style.display = isP2W ? 'block' : 'none';
+      document.getElementById('panelImgPdf').style.display = isP2W ? 'none' : 'block';
+    }
+
+    document.getElementById('pdfInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      pdfBaseName = file.name.replace(/\.pdf$/i, '');
+      const status = document.getElementById('pdfStatus');
+      status.textContent = 'Reading PDF pages locally...';
+      try {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        extractedPages = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          const lines = content.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+          extractedPages.push(lines);
+        }
+        const preview = document.getElementById('pdfPreviewText');
+        preview.value = extractedPages.join('\n\n--- Page Break ---\n\n');
+        preview.style.display = 'block';
+        document.getElementById('pdfActions').style.display = 'flex';
+        status.textContent = `Extracted ${pdf.numPages} page(s) successfully! Ready to download as .docx.`;
+      } catch (err) {
+        status.textContent = 'Error reading PDF. Please ensure it is a valid, unencrypted PDF file.';
+        console.error(err);
+      }
+    });
+
+    async function downloadDocx() {
+      const { Document, Packer, Paragraph, TextRun } = window.docx;
+      const text = document.getElementById('pdfPreviewText').value;
+      const paragraphs = text.split(/\n+/).map(line => new Paragraph({ children: [new TextRun(line)] }));
+      const doc = new Document({ sections: [{ children: paragraphs }] });
+      const blob = await Packer.toBlob(doc);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = pdfBaseName + '.docx';
+      a.click();
+    }
+
+    document.getElementById('imgInput').addEventListener('change', (e) => {
+      selectedImages = Array.from(e.target.files || []);
+      if (!selectedImages.length) return;
+      document.getElementById('imgStatus').textContent = `${selectedImages.length} image(s) ready to combine into A4 PDF.`;
+      document.getElementById('imgActions').style.display = 'flex';
+    });
+
+    async function buildImagesPdf() {
+      if (!selectedImages.length) return;
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+      const status = document.getElementById('imgStatus');
+      status.textContent = 'Generating A4 PDF...';
+
+      for (let i = 0; i < selectedImages.length; i++) {
+        if (i > 0) pdf.addPage();
+        const dataUrl = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = rej;
+          r.readAsDataURL(selectedImages[i]);
+        });
+        const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = dataUrl; });
+        const maxW = 190, maxH = 277;
+        const ratio = Math.min(maxW / img.width, maxH / img.height);
+        const w = img.width * ratio, h = img.height * ratio;
+        pdf.addImage(dataUrl, 'JPEG', (210 - w) / 2, (297 - h) / 2, w, h);
+      }
+      pdf.save('images-combined.pdf');
+      status.textContent = 'Done! Your A4 PDF has been downloaded.';
+    }
+  </script>
+</body>
+</html>

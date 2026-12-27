@@ -134,4 +134,42 @@
     <priority>0.88</priority>
   </url>
 
+  <!-- Free UK Business Calculators, AI & PDF Tools (en-GB / Global) -->
+  <url>
+    <loc>https://infiniteweb.dev/tools/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://infiniteweb.dev/tools/uk-vat-calculator.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://infiniteweb.dev/tools/uk-salary-calculator.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://infiniteweb.dev/tools/uk-invoice-generator.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://infiniteweb.dev/tools/ai-background-remover.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://infiniteweb.dev/tools/pdf-to-word-converter.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
 </urlset>
