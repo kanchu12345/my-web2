@@ -24,8 +24,10 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from io import BytesIO
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -529,6 +531,47 @@ def write_status(status, message, key_configured=False):
         pass
 
 
+def generate_unique_cover(image_prompt, slug, fallback_image):
+    """
+    Generate a unique 800x450 WebP editorial cover image for the article using
+    Gemini's custom image_prompt and save it under images/blogs/ai_<slug>.webp.
+    Falls back cleanly to the section cover if generation/conversion fails.
+    """
+    if not image_prompt:
+        return fallback_image
+    try:
+        from PIL import Image
+    except Exception:
+        print("INFO: Pillow not installed; using section fallback cover.")
+        return fallback_image
+
+    clean_prompt = (
+        f"{image_prompt.strip()}, ultra-clean editorial magazine cover photography, "
+        "dark cinematic obsidian and emerald studio lighting, 16:9 widescreen, sharp focus, "
+        "no text, no words, no letters, no watermarks"
+    )
+    seed = abs(hash(slug)) % 999999
+    encoded = urllib.parse.quote(clean_prompt[:360], safe="")
+    url = f"https://image.pollinations.ai/prompt/{encoded}?width=800&height=450&nologo=true&seed={seed}"
+
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 InfiniteEditorialBot/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+        if len(raw) < 4000:
+            raise ValueError("Generated image payload too small")
+        im = Image.open(BytesIO(raw)).convert("RGB").resize((800, 450), Image.Resampling.LANCZOS)
+        rel_path = f"images/blogs/ai_{slug}.webp"
+        abs_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../", rel_path))
+        os.makedirs(os.path.dirname(abs_path), exist_ok=True)
+        im.save(abs_path, "WEBP", quality=82, method=6)
+        print(f"GENERATED UNIQUE COVER: {rel_path} ({os.path.getsize(abs_path)//1024} KB)")
+        return rel_path
+    except Exception as exc:
+        print(f"WARN: Unique cover generation skipped ({exc}); using fallback {fallback_image}")
+        return fallback_image
+
+
 def generate_gemini_article(articles):
     """Generate 1 fresh, human-style forecast article in the category with the fewest posts."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -597,6 +640,7 @@ Strict rules:
 - Return ONLY valid JSON with exact keys:
   "title" (string, timely & under 78 chars, e.g. "{forecast_window} {target_cat}: ..."),
   "description" (string, 120-165 chars),
+  "image_prompt" (string, 15-25 words describing a vivid, specific, text-free 16:9 magazine cover scene for THIS exact article topic),
   "body_html" (string, clean HTML, at least 900 words)
 """
 
@@ -605,6 +649,7 @@ Strict rules:
         title = article_data.get("title", "").strip()
         body_html = article_data.get("body_html", "").strip()
         desc = article_data.get("description", "").strip()
+        img_prompt = article_data.get("image_prompt", "").strip()
 
         if not title or len(body_html) < 400:
             print("WARN: Generated article too short; skipping.")
@@ -612,7 +657,8 @@ Strict rules:
 
         slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:38]
         img_pool = CATEGORY_IMAGES.get(target_cat, ["images/blogs/tech-forecast.webp"])
-        img = img_pool[counts[target_cat] % len(img_pool)]
+        fallback_img = img_pool[counts[target_cat] % len(img_pool)]
+        img = generate_unique_cover(img_prompt, f"{slug}_{now_dt.strftime('%Y%m%d')}", fallback_img)
 
         write_status("published", f"[{target_cat}] {title}", True)
         return {

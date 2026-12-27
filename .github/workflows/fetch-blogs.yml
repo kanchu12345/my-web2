@@ -28,21 +28,23 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 📦 Install Pillow for WebP Cover Optimization
+        run: pip install pillow
+
       - name: ✍️ Run Original Editorial Publisher (Zero Scraping)
         run: python .github/scripts/fetch_blogs.py
 
       - name: 📝 Check for changes
         id: changes
         run: |
-          git diff --quiet data/blogs.json data/bot-status.json || echo "changed=true" >> $GITHUB_OUTPUT
-          test -f data/bot-status.json && ! git ls-files --error-unmatch data/bot-status.json >/dev/null 2>&1 && echo "changed=true" >> $GITHUB_OUTPUT || true
+          git status --porcelain data/blogs.json data/bot-status.json images/blogs/ | grep -q . && echo "changed=true" >> $GITHUB_OUTPUT || true
 
       - name: 💾 Commit and push updated original articles
         if: steps.changes.outputs.changed == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Infinite Editorial Bot"
-          git add data/blogs.json data/bot-status.json
-          git commit -m "✍️ Editorial: Publish original article [$(date +'%Y-%m-%d')]"
+          git add data/blogs.json data/bot-status.json images/blogs/
+          git commit -m "✍️ Editorial: Publish original article & unique WebP cover [$(date +'%Y-%m-%d')]"
           git pull --rebase origin main
           git push
