@@ -473,7 +473,16 @@ def generate_gemini_article(articles):
     target_cat = min(CATEGORIES, key=lambda c: counts[c])
 
     existing_titles = "\n".join(f"- {a['title']}" for a in articles[:25])
-    today_str = datetime.now(timezone.utc).strftime("%b %d, %Y").replace(" 0", " ")
+    now_dt = datetime.now(timezone.utc)
+    today_str = now_dt.strftime("%b %d, %Y").replace(" 0", " ")
+    # Compute rolling 1–2 month forecast window (e.g. "January–February 2027")
+    m1 = (now_dt.month % 12) + 1
+    y1 = now_dt.year + (1 if now_dt.month == 12 else 0)
+    m2 = (m1 % 12) + 1
+    y2 = y1 + (1 if m1 == 12 else 0)
+    m1_name = datetime(y1, m1, 1).strftime("%B")
+    m2_name = datetime(y2, m2, 1).strftime("%B")
+    forecast_window = f"{m1_name}–{m2_name} {y2}" if y1 == y2 else f"{m1_name} {y1}–{m2_name} {y2}"
 
     safety_note = ""
     if target_cat in ("World Politics", "Defense & Aerospace"):
@@ -486,32 +495,35 @@ def generate_gemini_article(articles):
         safety_note = (
             "- Maintain a strictly scientific, calm, non-alarmist, Google AdSense-compliant tone: "
             "NEVER predict an exact fake date/time for an earthquake, tsunami, or disaster. "
-            "Focus on real meteorological outlooks, AI early-warning technology, satellite landslide monitoring, "
-            "and practical public preparedness."
+            "Focus on real 30–60 day seasonal weather/monsoon outlooks, AI early-warning technology, "
+            "satellite landslide monitoring, and practical public preparedness."
         )
 
-    prompt = f"""You are a senior futurist & editorial analyst for Infinite Creative (https://infiniteweb.dev).
-Write ONE deep, authoritative, magazine-grade, human-style **2027–2030 Future Prediction Briefing** (**950–1,300 words**) specifically for the category: **{target_cat}**.
+    prompt = f"""You are a senior editorial analyst & near-term forecaster for Infinite Creative (https://infiniteweb.dev).
+Today's date is {today_str}.
+Write ONE deep, timely, human-style **Next 30–60 Days Forecast & Watchlist Briefing ({forecast_window})** (**950–1,300 words**) specifically for the category: **{target_cat}**.
+
+Focus on realistic near-term developments, upcoming launches, seasonal trends, policy decisions, and key signals to watch over the **next 1 to 2 months ({forecast_window})** — NOT vague far-off 2035 sci-fi.
 
 Do NOT repeat any existing title:
 {existing_titles}
 
-Required Magazine Structure (make readers want to bookmark & share it):
-1. Opening hook (<p>...</p>): 2–3 sharp sentences explaining why the next 12–36 months are a turning point.
-2. Executive Summary Box: <div style="background:#f0fdf4;border-left:4px solid #04AA6D;border-radius:10px;padding:16px 20px;margin:20px 0;"> with 3 punchy bullet takeaways.
-3. <h2>2027–2030 Prediction Scorecard</h2>: 4 concrete bullet predictions, each starting with a realistic confidence rating and year (e.g., "<strong>85% Probability (2027) — ...</strong>", "<strong>65% Likely (2028–2029) — ...</strong>", "<strong>40% Wildcard (2030) — ...</strong>").
-4. <h2>Forecast &amp; Comparison Matrix</h2>: A clean HTML <table> (wrapped in <div style="overflow-x:auto;">) comparing 2026 Baseline vs 2027–2028 Milestone vs 2030 Outlook vs Confidence %.
-5. <h2>Regional Impact (UK, USA, Europe, Australia &amp; South Asia)</h2>: 2 thoughtful paragraphs analyzing how different regions are affected.
-6. <h2>Practical Playbook: What You Should Do Next</h2>: 4 numbered actionable steps (<ol><li>...</li></ol>).
+Required Magazine Structure (make readers want to check back every week & share it):
+1. Opening hook (<p>...</p>): 2–3 sharp sentences explaining what makes the next 30–60 days ({forecast_window}) pivotal for {target_cat}.
+2. Executive Summary Box: <div style="background:#f0fdf4;border-left:4px solid #04AA6D;border-radius:10px;padding:16px 20px;margin:20px 0;"> with 3 punchy bullet takeaways for the next 60 days.
+3. <h2>{forecast_window} Prediction Scorecard (Next 30–60 Days)</h2>: 4 concrete near-term predictions, each starting with a realistic confidence rating and timeframe (e.g., "<strong>85% Probability (Next 30 Days) — ...</strong>", "<strong>70% Likely (Within 60 Days) — ...</strong>", "<strong>45% Wildcard — ...</strong>").
+4. <h2>30-Day vs 60-Day Forecast Matrix</h2>: A clean HTML <table> (wrapped in <div style="overflow-x:auto;">) comparing Current Signal vs Next 30 Days vs Next 60 Days vs Confidence %.
+5. <h2>Regional Watchlist (UK, USA, Europe, Australia &amp; South Asia)</h2>: 2 thoughtful paragraphs analyzing what to expect in different regions over the next 1–2 months.
+6. <h2>Practical Playbook: What You Should Do This Month</h2>: 4 numbered actionable steps (<ol><li>...</li></ol>).
 7. <h2>Frequently Asked Questions</h2>: 3 sharp Q&amp;As (<h3>Question</h3><p>Answer</p>).
 
 Strict rules:
-- Write like a sharp human journalist/economist (MIT Technology Review / The Economist tone): crisp, analytical, engaging, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
+- Write like a sharp human journalist/analyst (The Economist / Bloomberg / MIT Technology Review tone): crisp, timely, grounded, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
 {safety_note}
 - Use clean semantic HTML in body_html (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <div>, <strong>, <code>). No <html> or <body> wrapper tags.
 - Include 1 natural internal link to either tools/index.html, services.html, or packages.html where relevant.
 - Return ONLY valid JSON with exact keys:
-  "title" (string, intriguing & under 78 chars, e.g. "2027–2030 ... Predictions: ..."),
+  "title" (string, timely & under 78 chars, e.g. "{forecast_window} {target_cat}: ..."),
   "description" (string, 120-165 chars),
   "body_html" (string, clean HTML, at least 900 words)
 """
