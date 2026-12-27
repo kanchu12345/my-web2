@@ -83,6 +83,30 @@ window.ACADEMY_COURSES = {
               "answer": 1,
               "explanation": "type='email' provides mobile keyboards with @ and .com buttons."
             }
+          },
+          {
+            "id": "html_seo_opengraph",
+            "title": "SEO Meta Tags, OpenGraph & JSON-LD Schema",
+            "readTime": "6 min read",
+            "summary": "Make every webpage rank higher on Google and show rich preview cards on WhatsApp & LinkedIn.",
+            "content": "<p class='lead'>Great code is invisible if Google and social platforms cannot understand what your page offers. Combining canonical tags, OpenGraph tags, and JSON-LD structured data turns plain links into high-click rich results.</p><div class='pro-tip-card'><div class='pro-tip-header'><span class='pro-badge'>\ud83c\udfaf SEO Pro Tip</span><strong>Title &amp; Description Sweet Spot</strong></div><p>Keep <code>&lt;title&gt;</code> under 60 characters and <code>meta description</code> under 155 characters with a clear benefit so Google never truncates your message.</p></div>",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Fast Business Websites | Infinite Creative</title>\n  <meta name=\"description\" content=\"High-converting, mobile-first business websites engineered for 100/100 SEO.\">\n  <link rel=\"canonical\" href=\"https://infiniteweb.dev/\">\n  <meta property=\"og:title\" content=\"Infinite Creative Web Design\">\n  <meta property=\"og:type\" content=\"website\">\n  <script type=\"application/ld+json\">\n  {\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Infinite Creative\",\"url\":\"https://infiniteweb.dev/\"}\n  </script>\n</head>\n<body style=\"background:#0b0f19;color:#fff;font-family:sans-serif;padding:20px;\">\n  <h2 style=\"color:#04AA6D;\">\u2705 SEO-Ready HTML Head</h2>\n  <p>Inspect the head tags above: Canonical + OpenGraph + JSON-LD Schema.</p>\n</body>\n</html>",
+            "keyTakeaways": [
+              "Canonical URLs prevent duplicate-content penalties across query parameters.",
+              "OpenGraph (og:title, og:image) controls how your link looks on WhatsApp and Facebook.",
+              "JSON-LD structured data unlocks Google rich snippets."
+            ],
+            "challenge": {
+              "question": "Which HTML tag tells Google the single preferred URL for a page to prevent duplicate indexing?",
+              "options": [
+                "<meta name='primary'>",
+                "<link rel='canonical'>",
+                "<a rel='master'>",
+                "<base href='...'>"
+              ],
+              "answer": 1,
+              "explanation": "<link rel='canonical' href='...'> tells search engines the authoritative URL for a page."
+            }
           }
         ]
       }
@@ -144,6 +168,29 @@ window.ACADEMY_COURSES = {
               "answer": 1,
               "explanation": "repeat(auto-fit, minmax(...)) dynamically fills available width with equal columns."
             }
+          },
+          {
+            "id": "css_glassmorphism_dark_ui",
+            "title": "Glassmorphism & Smooth Micro-Interactions",
+            "readTime": "5 min read",
+            "summary": "Craft premium frosted-glass UI cards and buttery hover transitions without hurting frame rates.",
+            "content": "<p class='lead'>Subtle frosted glass panels paired with GPU-accelerated <code>transform</code> transitions make modern web apps feel crisp and expensive \u2014 without adding heavy JavaScript animation libraries.</p>",
+            "code": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n  body { background: radial-gradient(circle at top left, #064e3b, #0b0f19 65%); min-height: 180px; font-family: sans-serif; color: #fff; display: grid; place-items: center; padding: 24px; }\n  .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 22px 28px; transition: transform .25s ease, border-color .25s ease; max-width: 340px; }\n  .glass:hover { transform: translateY(-4px); border-color: #10b981; }\n</style>\n</head>\n<body>\n  <div class=\"glass\">\n    <h3 style=\"margin:0 0 8px;color:#34d399;\">\u2728 Frosted Glass Card</h3>\n    <p style=\"margin:0;color:#cbd5e1;font-size:14px;\">Hover me! Uses backdrop-filter + GPU transform for 60fps polish.</p>\n  </div>\n</body>\n</html>",
+            "keyTakeaways": [
+              "Animate only transform and opacity to avoid expensive layout reflows.",
+              "Always pair backdrop-filter with a subtle translucent border for crisp edges."
+            ],
+            "challenge": {
+              "question": "Which two CSS properties can be animated at 60fps on the GPU without triggering layout reflows?",
+              "options": [
+                "width and height",
+                "top and left",
+                "transform and opacity",
+                "margin and padding"
+              ],
+              "answer": 2,
+              "explanation": "transform and opacity run on the compositor thread without recalculating page layout."
+            }
           }
         ]
       }
@@ -181,6 +228,29 @@ window.ACADEMY_COURSES = {
               "answer": 2,
               "explanation": "The 'await' keyword waits for the Promise to complete and returns its resolved value."
             }
+          },
+          {
+            "id": "js_live_search_debounce",
+            "title": "Instant Live Search & Debouncing Pattern",
+            "readTime": "6 min read",
+            "summary": "Build lightning-fast search filters and stop unnecessary API calls using debouncing.",
+            "content": "<p class='lead'>Every great web app has instant search. Filtering in-memory arrays feels instantaneous, and adding a 250ms debounce prevents hammering backend APIs on every single keystroke.</p>",
+            "code": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n  body { background:#0b0f19; color:#fff; font-family:sans-serif; padding:20px; }\n  input { width:100%; max-width:320px; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#fff; }\n  ul { list-style:none; padding:0; margin-top:12px; max-width:320px; }\n  li { padding:8px 12px; background:#111827; border:1px solid #1f2937; margin-bottom:6px; border-radius:6px; }\n</style>\n</head>\n<body>\n  <input id=\"q\" placeholder=\"Type to filter tools (e.g. VAT, PDF, AI)...\">\n  <ul id=\"list\"></ul>\n  <script>\n    const items = ['UK VAT Calculator', 'AI Background Remover', 'PDF to Word', 'QR Code Generator', 'US Sales Tax'];\n    const list = document.getElementById('list');\n    const render = (val='') => {\n      const m = items.filter(x => x.toLowerCase().includes(val.toLowerCase()));\n      list.innerHTML = m.map(x => '<li>\u26a1 ' + x + '</li>').join('') || '<li>No matches</li>';\n    };\n    document.getElementById('q').addEventListener('input', e => render(e.target.value));\n    render();\n  </script>\n</body>\n</html>",
+            "keyTakeaways": [
+              "Array.prototype.filter() creates a clean new array without mutating source data.",
+              "Debouncing waits until the user pauses typing before firing a network search request."
+            ],
+            "challenge": {
+              "question": "Why do developers debounce a search input connected to a remote API?",
+              "options": [
+                "To disable typing fast",
+                "To avoid firing an API request on every single keystroke",
+                "To encrypt the search query",
+                "To sort results alphabetically"
+              ],
+              "answer": 1,
+              "explanation": "Debouncing batches rapid keystrokes so the API is called only after the user briefly pauses."
+            }
           }
         ]
       }
@@ -217,6 +287,29 @@ window.ACADEMY_COURSES = {
               ],
               "answer": 1,
               "explanation": "# marks the start of a comment in Python."
+            }
+          },
+          {
+            "id": "py_json_api_automation",
+            "title": "Working with JSON & REST APIs in Python",
+            "readTime": "5 min read",
+            "summary": "Parse JSON payloads, clean messy data, and build automated scripts in under 15 lines of Python.",
+            "content": "<p class='lead'>Almost every modern web service \u2014 from Stripe and Shopify to Google Analytics and Gemini AI \u2014 speaks JSON. Python's built-in <code>json</code> module turns API responses into native dictionaries effortlessly.</p>",
+            "code": "import json\n\nraw_response = '{\"currency\":\"GBP\",\"net\":500,\"vat_rate\":0.20}'\ndata = json.loads(raw_response)\n\nvat = round(data['net'] * data['vat_rate'], 2)\ngross = data['net'] + vat\n\nreport = {'net': data['net'], 'vat': vat, 'gross': gross, 'currency': data['currency']}\nprint(json.dumps(report, indent=2))",
+            "keyTakeaways": [
+              "json.loads() parses a JSON string into a Python dict; json.dumps() serializes it back.",
+              "Always use round(val, 2) or Decimal when working with financial currency figures."
+            ],
+            "challenge": {
+              "question": "Which Python function converts a JSON-formatted string into a Python dictionary?",
+              "options": [
+                "json.dumps()",
+                "json.loads()",
+                "json.parse()",
+                "json.to_dict()"
+              ],
+              "answer": 1,
+              "explanation": "json.loads() ('load string') decodes a JSON string into a Python dict or list."
             }
           }
         ]
@@ -256,6 +349,29 @@ window.ACADEMY_COURSES = {
               "answer": 1,
               "explanation": "ORDER BY is used to sort the result set."
             }
+          },
+          {
+            "id": "sql_joins_aggregation",
+            "title": "INNER JOIN, GROUP BY & Revenue Reports",
+            "readTime": "6 min read",
+            "summary": "Combine multiple relational tables and generate real-time business dashboards with SQL aggregation.",
+            "content": "<p class='lead'>Real production databases split customers and orders into separate normalized tables. Mastering <code>INNER JOIN</code> and <code>GROUP BY</code> lets you answer real business questions in milliseconds.</p>",
+            "code": "-- Revenue by Country Report\nSELECT c.country, COUNT(o.id) AS total_orders, SUM(o.amount_usd) AS revenue_usd\nFROM clients c\nINNER JOIN orders o ON o.client_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.country\nHAVING SUM(o.amount_usd) > 500\nORDER BY revenue_usd DESC;",
+            "keyTakeaways": [
+              "INNER JOIN matches rows that exist in both tables on a shared key.",
+              "Use WHERE before grouping and HAVING to filter aggregated totals."
+            ],
+            "challenge": {
+              "question": "Which SQL clause filters groups AFTER a GROUP BY aggregation (such as SUM > 500)?",
+              "options": [
+                "WHERE",
+                "HAVING",
+                "FILTER",
+                "LIMIT"
+              ],
+              "answer": 1,
+              "explanation": "HAVING filters grouped aggregate results, whereas WHERE filters individual rows before grouping."
+            }
           }
         ]
       }
@@ -292,6 +408,29 @@ window.ACADEMY_COURSES = {
               ],
               "answer": 2,
               "explanation": "All PHP variables begin with a dollar sign ($)."
+            }
+          },
+          {
+            "id": "php_pdo_security",
+            "title": "Stopping SQL Injection with PDO Prepared Statements",
+            "readTime": "5 min read",
+            "summary": "Write rock-solid, injection-proof PHP database queries using parameterized PDO statements.",
+            "content": "<p class='lead'>Never concatenate user input directly into SQL strings. PHP's PDO prepared statements separate SQL syntax from user values so attackers can never hijack your database.</p>",
+            "code": "<?php\n$stmt = $pdo->prepare('SELECT id, name, email FROM users WHERE email = :email LIMIT 1');\n$stmt->execute(['email' => trim($_POST['email'] ?? '')]);\n$user = $stmt->fetch(PDO::FETCH_ASSOC);\n\nif ($user) {\n    echo 'Welcome back, ' . htmlspecialchars($user['name'], ENT_QUOTES, 'UTF-8');\n}\n?>",
+            "keyTakeaways": [
+              "Prepared statements bind user input safely as parameters, eliminating SQL injection.",
+              "Always escape HTML output with htmlspecialchars() to prevent XSS attacks."
+            ],
+            "challenge": {
+              "question": "Why should you always use PDO prepared statements instead of string concatenation in SQL queries?",
+              "options": [
+                "They make the font bigger",
+                "They prevent SQL injection by separating SQL logic from user data",
+                "They disable HTTPS",
+                "They compress images"
+              ],
+              "answer": 1,
+              "explanation": "Prepared statements send query structure and data separately so user input can never execute as SQL."
             }
           }
         ]
@@ -330,6 +469,29 @@ window.ACADEMY_COURSES = {
               "answer": 1,
               "explanation": "useState is the core hook for managing component state."
             }
+          },
+          {
+            "id": "react_useeffect_cleanup",
+            "title": "Side Effects, API Fetching & Cleanup with useEffect",
+            "readTime": "6 min read",
+            "summary": "Avoid infinite re-renders and memory leaks by mastering dependency arrays and cleanup functions.",
+            "content": "<p class='lead'><code>useEffect</code> synchronizes your React component with external systems like REST APIs, timers, and WebSockets. Passing the right dependency array prevents accidental infinite loops.</p>",
+            "code": "import React, { useState, useEffect } from 'react';\n\nfunction LiveClock() {\n  const [time, setTime] = useState(new Date().toLocaleTimeString());\n  useEffect(() => {\n    const id = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);\n    return () => clearInterval(id); // Cleanup prevents memory leaks\n  }, []);\n  return <p>Live Studio Time: <strong>{time}</strong></p>;\n}",
+            "keyTakeaways": [
+              "An empty dependency array [] runs the effect once on mount.",
+              "Returning a cleanup function stops timers or subscriptions when the component unmounts."
+            ],
+            "challenge": {
+              "question": "What does passing an empty dependency array [] to useEffect do?",
+              "options": [
+                "Runs the effect on every single render",
+                "Runs the effect only once after the initial mount",
+                "Disables the component",
+                "Deletes component state"
+              ],
+              "answer": 1,
+              "explanation": "An empty dependency array [] tells React to run the effect only once when the component mounts."
+            }
           }
         ]
       }
@@ -366,6 +528,29 @@ window.ACADEMY_COURSES = {
               ],
               "answer": 1,
               "explanation": "git checkout -b <name> creates and immediately checks out the new branch."
+            }
+          },
+          {
+            "id": "git_safe_rollback",
+            "title": "Safe Undo: git revert vs git reset Explained",
+            "readTime": "5 min read",
+            "summary": "Learn how to undo a broken production deploy cleanly without rewriting shared team history.",
+            "content": "<p class='lead'>Every developer eventually pushes a bug. Knowing when to use <code>git revert</code> (safe on shared branches) instead of <code>git reset --hard</code> (rewrites history) saves entire teams from merge disasters.</p>",
+            "code": "# Safe Production Rollback (keeps history intact)\ngit log --oneline -n 5\ngit revert <bad-commit-hash>\ngit push origin main\n\n# Inspect uncommitted changes before staging\ngit status\ngit diff --stat",
+            "keyTakeaways": [
+              "git revert creates a new inverse commit \u2014 safe for main and shared branches.",
+              "Avoid force-pushing rewritten history to main."
+            ],
+            "challenge": {
+              "question": "Which Git command safely undoes a commit on a shared main branch without rewriting history?",
+              "options": [
+                "git reset --hard HEAD~1",
+                "git revert <commit>",
+                "git delete <commit>",
+                "git push --force"
+              ],
+              "answer": 1,
+              "explanation": "git revert creates a brand-new commit that cleanly reverses the target commit while preserving history."
             }
           }
         ]

@@ -1,9 +1,9 @@
-name: 🎓 Infinite Academy — Autonomous Lesson Sync & Publisher
+name: 🎓 Infinite Academy — Weekly Curriculum Sync & Publisher
 
 on:
   schedule:
-    # Runs daily at 00:00 UTC to sync and publish fresh curriculum
-    - cron: '0 */4 * * *'
+    # Runs weekly on Mondays at 07:00 UTC
+    - cron: '0 7 * * 1'
   workflow_dispatch:
     # Allows 1-click manual trigger from GitHub Actions tab
 
@@ -11,6 +11,8 @@ jobs:
   sync-and-publish-lessons:
     name: Sync & Publish Academy Tutorials
     runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     permissions:
       contents: write
 
@@ -25,7 +27,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 🎓 Run Autonomous Lesson Publisher
+      - name: 🎓 Run Academy Curriculum Publisher
         run: python .github/scripts/auto_lessons.py
 
       - name: 📝 Check for changes
@@ -39,5 +41,6 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "Infinite Academy Bot"
           git add data/w3-tutorials.js
-          git commit -m "🎓 Auto-update: Synchronized fresh tutorials and quizzes [$(date +'%Y-%m-%d')]"
+          git commit -m "🎓 Academy: Synchronized tutorials and quizzes [$(date +'%Y-%m-%d')]"
+          git pull --rebase origin main
           git push
