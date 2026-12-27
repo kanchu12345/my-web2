@@ -449,36 +449,40 @@ def call_gemini(api_key, prompt):
         {"Content-Type": "application/json", "x-goog-api-key": api_key},
     ))
 
-    last_err = None
+    api_key = api_key.strip().strip('"').strip("'")
+    errors = []
     for url, headers in endpoints:
+        headers = dict(headers)
+        headers["x-goog-api-key"] = api_key
+        tag = ("aiplatform/" if "aiplatform" in url else "genlang/") + url.split("/models/")[-1].split(":")[0]
         try:
             req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
             with urllib.request.urlopen(req, timeout=90) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
             parts = raw["candidates"][0]["content"]["parts"]
-            # Pick the last non-thought text part (for thinking models like gemini-2.5-flash)
             text = ""
             for p in parts:
                 if "text" in p and not p.get("thought"):
                     text = p["text"].strip()
             if not text and parts:
                 text = parts[-1].get("text", "").strip()
-            # Strip accidental markdown code fences if present
             text = re.sub(r"^```(?:json)?\s*", "", text)
             text = re.sub(r"\s*```$", "", text)
             return json.loads(text)
         except urllib.error.HTTPError as exc:
             err_body = ""
             try:
-                err_body = exc.read().decode("utf-8", errors="replace")[:260]
+                err_body = exc.read().decode("utf-8", errors="replace").replace("\n", " ")[:140]
             except Exception:
                 pass
-            print(f"DEBUG: Endpoint {url.split('/models/')[-1]} HTTP {exc.code}: {err_body}")
-            last_err = f"HTTP {exc.code}: {err_body}"
+            msg = f"{tag} -> HTTP {exc.code}: {err_body}"
+            print("DEBUG:", msg)
+            errors.append(msg)
         except Exception as exc:
-            print(f"DEBUG: Endpoint {url.split('/models/')[-1]} error: {exc}")
-            last_err = str(exc)
-    raise RuntimeError(f"All Gemini endpoints failed: {last_err}")
+            msg = f"{tag} -> {str(exc)[:120]}"
+            print("DEBUG:", msg)
+            errors.append(msg)
+    raise RuntimeError(" | ".join(errors))
 
 
 STATUS_FILE = os.path.abspath(
