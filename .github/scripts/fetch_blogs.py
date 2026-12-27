@@ -40,6 +40,7 @@ CATEGORY_IMAGES = {
     "World Politics": ["images/blogs/world-politics.webp", "images/blogs/world-trade.webp"],
     "Defense & Aerospace": ["images/blogs/defense-aerospace.webp", "images/blogs/defense-radar.webp"],
     "Vehicles & EVs": ["images/blogs/vehicles-ev.webp", "images/blogs/vehicles-battery.webp"],
+    "Climate & Hazards": ["images/blogs/climate-weather.webp", "images/blogs/seismic-hazards.webp"],
     "Finance & Tools": [
         "images/blogs/finance-tools.webp",
         "images/blogs/finance-property.webp",
@@ -322,7 +323,47 @@ CURATED_ORIGINAL_ARTICLES = [
 </ul>"""
     },
 
-    # ── 6. FINANCE & TOOLS ───────────────────────────────────────────────────
+    # ── 6. CLIMATE & HAZARDS ──────────────────────────────────────────────────
+    {
+        "id": "ic_predict_weather_monsoon_climate_2027_2030",
+        "title": "2027–2030 Global Weather & Monsoon Forecast: AI Storm Models, El Niño & Flood Risks",
+        "category": "Climate & Hazards",
+        "date": "Dec 27, 2026",
+        "description": "How AI weather models are transforming 15-day cyclone and monsoon forecasting across the Indian Ocean, South Asia, UK & US — plus our 2027–2030 climate risk outlook.",
+        "image": "images/blogs/climate-weather.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>Weather forecasting is experiencing its biggest accuracy leap in 50 years. Graph-based AI weather models now predict tropical cyclone tracks and extreme rainfall bursts up to 10–15 days ahead — giving coastal cities and farmers crucial extra days to prepare.</p>
+<h2>2027–2030 Weather &amp; Climate Outlook Scorecard</h2>
+<ul>
+  <li><strong>85% Probability (2027–2028) — More Intense Short-Burst Monsoons:</strong> Warmer Indian Ocean and Pacific sea-surface temperatures carry more atmospheric moisture, turning normal monsoon weeks into sudden high-intensity cloudbursts across South Asia and Sri Lanka.</li>
+  <li><strong>80% Probability (2027–2030) — AI 15-Day Hyper-Local Storm Alerts:</strong> National meteorological departments pair traditional physics supercomputers with AI models to issue neighborhood-level flood and wind advisories directly to smartphones.</li>
+  <li><strong>75% Probability (2027–2029) — Sharper Heatwave Spikes in Europe, UK &amp; North America:</strong> Urban cooling plans, grid battery storage, and heat-resilient construction become top municipal priorities.</li>
+  <li><strong>65% Likely (2027–2030) — Indian Ocean Dipole &amp; ENSO Swings:</strong> Faster swings between dry spells and heavy-rain phases require smarter reservoir management and flood drainage upgrades.</li>
+</ul>
+<h2>Practical Preparedness Tip</h2>
+<p>Always verify severe storm advisories with official meteorological departments (such as the Department of Meteorology, Met Office, NOAA, or BOM) and keep offline emergency contacts and solar power banks ready during monsoon peaks.</p>"""
+    },
+    {
+        "id": "ic_predict_earthquake_tsunami_landslide_2027_2030",
+        "title": "Earthquake, Tsunami & Landslide Risk Forecast (2027–2030): AI Early-Warning Tech & Safety",
+        "category": "Climate & Hazards",
+        "date": "Dec 26, 2026",
+        "description": "What science can and cannot predict about earthquakes, Indian Ocean & Pacific tsunamis, and hill-country landslides — plus the AI early-warning tech saving lives by 2030.",
+        "image": "images/blogs/seismic-hazards.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>No scientist or AI on Earth can predict the exact calendar date of an earthquake — anyone claiming otherwise is spreading misinformation. What modern geophysics and AI <strong>can</strong> do in 2027–2030 is detect seismic P-waves, deep-ocean tsunami pressure shifts, and unstable hill-country slopes fast enough to save thousands of lives.</p>
+<h2>2027–2030 Seismic, Tsunami &amp; Landslide Tech Scorecard</h2>
+<ul>
+  <li><strong>90% Probability (2027–2028) — Smartphone Seismic Early-Warning Networks Expand:</strong> Billions of Android and iOS accelerometers act as a global seismic mesh, sending 10–45 second shaking alerts before destructive S-waves arrive.</li>
+  <li><strong>85% Probability (2027–2029) — Satellite InSAR Landslide &amp; Earth-Slip Monitoring:</strong> Radar satellites detect millimeter-scale hillside movement after heavy monsoon rains — flagging high-risk earth-slip zones in mountainous regions like Sri Lanka's central highlands, the Himalayas, and Japan days before slopes fail.</li>
+  <li><strong>80% Probability (2027–2030) — Next-Gen Subsea Fiber &amp; DART Tsunami Sensors:</strong> Telecom subsea cables equipped with acoustic-pressure sensors across the Indian Ocean and Pacific Ring of Fire slash tsunami confirmation times to under 3 minutes.</li>
+  <li><strong>70% Probability (2028–2030) — Automated Utility &amp; Rail Shutoffs:</strong> High-speed trains, gas pipelines, and power substations increasingly trigger automatic safe-shutdowns the instant regional seismic arrays detect major P-wave activity.</li>
+</ul>
+<h2>3 Essential Natural Hazard Readiness Rules</h2>
+<p>1) <strong>Landslides / Earth Slips:</strong> Watch for sudden muddy stream water, leaning trees, or fresh wall cracks during multi-day heavy rain — evacuate early on official NBRO/geological advisories. 2) <strong>Earthquakes:</strong> Drop, Cover, and Hold On — never run outside while glass and masonry are falling. 3) <strong>Tsunamis:</strong> If you feel strong coastal shaking or see the sea recede unusually fast, move immediately to high ground without waiting for a siren.</p>"""
+    },
+
+    # ── 7. FINANCE & TOOLS ───────────────────────────────────────────────────
     {
         "id": "ic_uk_vat_guide_2026",
         "title": "UK VAT Explained (2026): Adding & Removing 20% VAT Without Invoice Mistakes",
@@ -440,6 +481,13 @@ def generate_gemini_article(articles):
             "- Maintain a strictly objective, analytical, non-partisan, non-graphic, "
             "Google AdSense-compliant tone (focus on technology, economics, diplomacy, "
             "and strategic forecasting — zero graphic violence or sensationalism)."
+        )
+    elif target_cat == "Climate & Hazards":
+        safety_note = (
+            "- Maintain a strictly scientific, calm, non-alarmist, Google AdSense-compliant tone: "
+            "NEVER predict an exact fake date/time for an earthquake, tsunami, or disaster. "
+            "Focus on real meteorological outlooks, AI early-warning technology, satellite landslide monitoring, "
+            "and practical public preparedness."
         )
 
     prompt = f"""You are a senior futurist & editorial analyst for Infinite Creative (https://infiniteweb.dev).
