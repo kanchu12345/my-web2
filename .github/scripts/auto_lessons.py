@@ -462,26 +462,40 @@ Return ONLY valid JSON with these exact keys:
 - "challenge": object with "question" (string), "options" (array of 4 strings), "answer" (integer 0-3), "explanation" (string)
 """
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    payload = {
+    payload_bytes = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.7,
             "responseMimeType": "application/json"
         }
-    }
+    }).encode("utf-8")
+
+    endpoints = [
+        (
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            {"Content-Type": "application/json", "x-goog-api-key": api_key},
+        ),
+        (
+            f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}",
+            {"Content-Type": "application/json"},
+        ),
+    ]
 
     try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))
-        text = raw["candidates"][0]["content"]["parts"][0]["text"]
-        lesson = json.loads(text)
+        lesson = None
+        last_err = None
+        for url, headers in endpoints:
+            try:
+                req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                text = raw["candidates"][0]["content"]["parts"][0]["text"]
+                lesson = json.loads(text)
+                break
+            except Exception as exc:
+                last_err = exc
+        if lesson is None:
+            raise RuntimeError(f"All Gemini endpoints failed: {last_err}")
 
         # Strict schema validation so tutorials.html can never break
         ch = lesson.get("challenge", {})
