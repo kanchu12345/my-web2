@@ -59,18 +59,20 @@
       min-height: 100vh;
     }
 
-    /* Top Sticky Dock (Course Selector Tabs) */
+    /* Course Selector Sub-Bar (positioned cleanly below the single global site nav) */
     .academy-top-dock {
-      background: rgba(19, 27, 46, 0.95);
+      background: rgba(19, 27, 46, 0.92);
       backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,255,255,0.06);
       border-bottom: 1px solid rgba(255,255,255,0.08);
       position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding: 10px 20px;
+      top: 86px;
+      margin-top: 96px;
+      z-index: 90;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
     }
     .academy-logo {
@@ -331,21 +333,12 @@
   <!-- Shared Global Site Navigation Header -->
   <div id="site-header-container"></div>
 
-  <!-- TOP STICKY DOCK -->
-  <header class="academy-top-dock">
-    <a href="index.html" class="academy-logo">
-      <div class="logo-emblem-wrap" style="width:40px;height:28px;">
-        <img src="images/infinite-emblem.webp" srcset="images/infinite-emblem.webp 1x, images/infinite-emblem@2x.webp 2x" alt="Infinite 3D Emblem" class="logo-emblem-img" width="40" height="28" loading="eager" fetchpriority="high" decoding="async">
-      </div>
-      <span>INFINITE ACADEMY</span>
-    </a>
-    
+  <!-- COURSE TRACK SELECTOR SUB-BAR -->
+  <div class="academy-top-dock" role="navigation" aria-label="Coding Track Selector">
     <div class="course-tabs-wrapper" id="courseTabsWrapper">
       <!-- Injected by JS -->
     </div>
-
-    <a href="index.html" style="color:#04AA6D; text-decoration:none; font-weight:800; font-size:13px; white-space:nowrap;">Website &rarr;</a>
-  </header>
+  </div>
 
   <!-- MAIN 2-COLUMN LAYOUT -->
   <div class="academy-layout">

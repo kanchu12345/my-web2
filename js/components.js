@@ -21,6 +21,7 @@
     if (path.indexOf('/about/') !== -1 || path.indexOf('/services/') !== -1 || path.indexOf('/service-details/') !== -1 ||
         path.indexOf('/portfolio/') !== -1 || path.indexOf('/projects/') !== -1 || path.indexOf('/blogs/') !== -1 ||
         path.indexOf('/tutorials/') !== -1 || path.indexOf('/course/') !== -1 || path.indexOf('/privacy/') !== -1 ||
+        path.indexOf('/tools/') !== -1 ||
         path.indexOf('/article/') !== -1 || path.indexOf('/en/') !== -1 || path.indexOf('/si/') !== -1 || path.indexOf('/ta/') !== -1) {
       return '../';
     }
@@ -137,6 +138,7 @@
     var isServices = isPageActive('service');
     var isPortfolio = isPageActive('portfolio') || isPageActive('project');
     var isPackages = isPageActive('package') || isPageActive('pricing');
+    var isTools = isPageActive('tools');
     var isBlogs = isPageActive('blog') || isPageActive('article');
     var isTutorials = isPageActive('tutorial') || isPageActive('course');
     var isAbout = isPageActive('about');
@@ -154,6 +156,7 @@
         '<li><a href="' + PREFIX + 'services.html" class="' + (isServices ? 'active' : '') + '">Services</a></li>' +
         '<li><a href="' + PREFIX + 'portfolio.html" class="' + (isPortfolio ? 'active' : '') + '">Projects</a></li>' +
         '<li><a href="' + PREFIX + 'packages.html" class="' + (isPackages ? 'active' : '') + '">Pricing</a></li>' +
+        '<li><a href="' + PREFIX + 'tools/" class="' + (isTools ? 'active' : '') + '">Tools</a></li>' +
         '<li><a href="' + PREFIX + 'blogs.html" class="' + (isBlogs ? 'active' : '') + '">Blogs</a></li>' +
         '<li><a href="' + PREFIX + 'tutorials.html" class="' + (isTutorials ? 'active' : '') + '">Tutorials</a></li>' +
         '<li><a href="' + PREFIX + 'about.html" class="' + (isAbout ? 'active' : '') + '">About</a></li>' +
@@ -172,6 +175,7 @@
       '<a href="' + PREFIX + 'services.html" class="mm-link ' + (isServices ? 'active' : '') + '">Services</a>' +
       '<a href="' + PREFIX + 'portfolio.html" class="mm-link ' + (isPortfolio ? 'active' : '') + '">Projects</a>' +
       '<a href="' + PREFIX + 'packages.html" class="mm-link ' + (isPackages ? 'active' : '') + '">Pricing</a>' +
+      '<a href="' + PREFIX + 'tools/" class="mm-link ' + (isTools ? 'active' : '') + '">Tools</a>' +
       '<a href="' + PREFIX + 'blogs.html" class="mm-link ' + (isBlogs ? 'active' : '') + '">Blogs</a>' +
       '<a href="' + PREFIX + 'tutorials.html" class="mm-link ' + (isTutorials ? 'active' : '') + '">Tutorials</a>' +
       '<a href="' + PREFIX + 'about.html" class="mm-link ' + (isAbout ? 'active' : '') + '">About</a>' +
@@ -240,6 +244,7 @@
             '<li><a href="' + PREFIX + 'packages.html">Packages & Pricing</a></li>' +
             '<li><a href="' + PREFIX + 'portfolio.html">Portfolio (18+ Projects)</a></li>' +
             '<li><a href="' + PREFIX + 'services.html">Services Overview</a></li>' +
+            '<li><a href="' + PREFIX + 'tools/">Free AI &amp; Tax Tools</a></li>' +
             '<li><a href="' + PREFIX + 'blogs.html">AI Tech & Blogs</a></li>' +
             '<li><a href="' + PREFIX + 'tutorials.html">Developer Academy</a></li>' +
             '<li><a href="' + PREFIX + 'about.html">About Agency</a></li>' +
