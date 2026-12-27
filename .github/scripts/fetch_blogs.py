@@ -53,6 +53,25 @@ CATEGORIES = list(CATEGORY_IMAGES.keys())
 CURATED_ORIGINAL_ARTICLES = [
     # ── 1. AI FORECAST ───────────────────────────────────────────────────────
     {
+        "id": "ic_predict_ai_2027_2030_jobs_agents",
+        "title": "2027–2030 AI Predictions: 5 Bold Shifts That Will Redefine Jobs, Coding & Smartphones",
+        "category": "AI Forecast",
+        "date": "Dec 27, 2026",
+        "description": "Our 2027–2030 AI Prediction Scorecard: probability ratings for autonomous coding teams, AI-native smartphones, humanoid factory workers, and what skills surge in value.",
+        "image": "images/blogs/ai-forecast.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>Everyone talks about AI, yet most people still judge it by what chatbots could do two years ago. Based on current hardware orders, model-training roadmaps, and enterprise spending, here is our structured <strong>2027–2030 AI Prediction Scorecard</strong> — with realistic probability ratings.</p>
+<h2>The 2027–2030 Prediction Scorecard</h2>
+<ul>
+  <li><strong>85% Probability (2027) — One-Person AI-Powered Agencies Go Mainstream:</strong> Solo founders using multi-agent coding, design, and analytics pipelines routinely out-ship 10-person legacy teams.</li>
+  <li><strong>80% Probability (2027–2028) — Apps Shrink Behind OS-Level AI Agents:</strong> Instead of tapping through 6 menus to book travel or reconcile invoices, users give one voice/text goal and the OS agent completes it across apps.</li>
+  <li><strong>65% Probability (2028–2029) — Humanoid Robots Enter Commercial Logistics:</strong> Major warehouses and auto plants deploy fleets of general-purpose bipedal robots on repetitive night shifts.</li>
+  <li><strong>40% Wildcard (2029–2030) — First AI-Discovered Blockbuster Drug Reaches Approval:</strong> End-to-end AI molecular design cuts early clinical discovery timelines in half.</li>
+</ul>
+<h2>Who Wins &amp; How to Prepare</h2>
+<p>Purely repetitive digital work faces rapid price compression, while <strong>system architects, brand builders, and human-verified niche tools</strong> grow more valuable than ever. Start using fast, privacy-first browser AI tools today in our <a href="tools/index.html" style="color:#04AA6D;font-weight:700;">Free AI &amp; Business Tools Hub</a>.</p>"""
+    },
+    {
         "id": "ic_ai_agents_forecast_2026_2028",
         "title": "AI Forecast 2026–2028: From Chatbots to Autonomous Multi-Agent Workflows",
         "category": "AI Forecast",
@@ -90,6 +109,25 @@ CURATED_ORIGINAL_ARTICLES = [
 
     # ── 2. TECH FORECAST ─────────────────────────────────────────────────────
     {
+        "id": "ic_predict_tech_2027_2030_hardware",
+        "title": "2027–2030 Tech Predictions: Goodbye Chargers? Solid-State Phones, Smart Glasses & 6G Trials",
+        "category": "Tech Forecast",
+        "date": "Dec 27, 2026",
+        "description": "What consumer and enterprise technology will actually look like by 2030: silicon-carbon 4-day phone batteries, lightweight AR glasses, and satellite-to-phone connectivity.",
+        "image": "images/blogs/tech-forecast.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>Smartphone innovation felt stuck for half a decade, but breakthroughs in battery chemistry, micro-OLED optics, and low-earth-orbit satellites are about to unlock the biggest consumer hardware cycle since 2010.</p>
+<h2>2027–2030 Consumer Tech Prediction Scorecard</h2>
+<ul>
+  <li><strong>90% Probability (2027) — 7,000mAh+ Silicon-Carbon Phone Batteries:</strong> Ultra-thin phones delivering 2.5 to 3 full days of heavy use become standard across flagship and mid-range models.</li>
+  <li><strong>80% Probability (2027–2028) — Direct Satellite Messaging &amp; Voice Everywhere:</strong> Dead zones disappear as standard 5G phones connect directly to LEO satellites for emergency and rural coverage.</li>
+  <li><strong>65% Probability (2028–2029) — Lightweight Everyday AR Smart Glasses:</strong> Under-45g glasses with live translation, navigation arrows, and subtle notifications begin replacing smartwatches for early adopters.</li>
+  <li><strong>55% Probability (2030) — Early 6G &amp; Photonic Home Routers:</strong> Multi-gigabit ultra-low-latency wireless meshes turn cloud gaming and spatial video calls into lag-free everyday utilities.</li>
+</ul>
+<h2>Signals to Watch Next</h2>
+<p>Watch flagship battery density announcements and micro-LED yield rates over the next 12 months — those two metrics will decide how fast AR glasses drop under $499.</p>"""
+    },
+    {
         "id": "ic_tech_forecast_2nm_quantum_2027",
         "title": "Tech Forecast 2027: 2nm AI Silicon, Glass Substrates & Practical Quantum Milestones",
         "category": "Tech Forecast",
@@ -124,6 +162,25 @@ CURATED_ORIGINAL_ARTICLES = [
     },
 
     # ── 3. WORLD POLITICS ────────────────────────────────────────────────────
+    {
+        "id": "ic_predict_world_politics_2027_2030",
+        "title": "2027–2030 World Politics Predictions: 4 Global Power Shifts Reshaping Trade & Currencies",
+        "category": "World Politics",
+        "date": "Dec 27, 2026",
+        "description": "An objective geopolitical forecast for 2027–2030: sovereign AI blocs, India-ASEAN-Gulf trade corridors, digital central bank settlement, and energy-rich winners.",
+        "image": "images/blogs/world-politics.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>The global order of 2030 will look noticeably more multi-polar than the one businesses planned around in 2015. Rather than one single superpower setting trade rules, overlapping regional tech and energy alliances are taking shape.</p>
+<h2>2027–2030 Geopolitical Prediction Scorecard</h2>
+<ul>
+  <li><strong>85% Probability (2027–2028) — Regional Tech &amp; AI Blocs Solidify:</strong> Export controls on advanced chips and AI models push the EU, UK, India, and Gulf states to fund sovereign data centers and domestic cloud standards.</li>
+  <li><strong>80% Probability (2027–2029) — Indian Ocean &amp; Gulf Trade Corridors Surge:</strong> Rapid port digitization across India, Sri Lanka, UAE, and ASEAN makes the Indo-Pacific corridor the fastest-growing logistics lane on Earth.</li>
+  <li><strong>70% Probability (2028–2030) — Instant Cross-Border Settlement Networks:</strong> Bilateral fast-payment links (like UPI/Pix-style rails) cut international B2B transfer fees and settlement delays from days to seconds.</li>
+  <li><strong>50% Watch Scenario (2028–2030) — Nuclear &amp; Solar Energy Exporters Gain Diplomatic Clout:</strong> Nations that generate cheap, reliable baseload power win the next wave of AI infrastructure and green-steel manufacturing.</li>
+</ul>
+<h2>What Global Freelancers &amp; Exporters Should Watch</h2>
+<p>Diversifying clients across multiple Tier-1 economies (UK, US, Australia, Canada) shields digital businesses from single-market tariff or currency shocks.</p>"""
+    },
     {
         "id": "ic_world_politics_trade_forecast_2027",
         "title": "World Politics Forecast 2027: AI Semiconductor Alliances, Tariffs & Multi-Polar Trade",
@@ -161,6 +218,23 @@ CURATED_ORIGINAL_ARTICLES = [
 
     # ── 4. DEFENSE & AEROSPACE ───────────────────────────────────────────────
     {
+        "id": "ic_predict_defense_aerospace_2027_2030",
+        "title": "2027–2030 Defense & Aerospace Predictions: AI Wingmen, Laser Counter-UAVs & Space Mesh",
+        "category": "Defense & Aerospace",
+        "date": "Dec 27, 2026",
+        "description": "How global defense budgets are shifting from legacy hardware to autonomous aerospace wingmen, directed-energy drone shields, and jam-proof quantum navigation by 2030.",
+        "image": "images/blogs/defense-aerospace.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>Defense and aerospace engineering is pivoting faster than at any point since the Jet Age. Across NATO, Indo-Pacific allies, and major aerospace contractors, procurement dollars are moving from small fleets of ultra-expensive platforms toward smart, networked, software-upgradable systems.</p>
+<h2>2027–2030 Defense &amp; Aerospace Prediction Scorecard</h2>
+<ul>
+  <li><strong>85% Probability (2027–2028) — High-Energy Laser Counter-Drone Shields:</strong> Naval vessels and critical airports adopt solid-state laser defense prototypes that neutralize rogue commercial drones for pennies per shot instead of million-dollar interceptors.</li>
+  <li><strong>80% Probability (2028–2029) — First Operational Autonomous Wingman Squadrons:</strong> Uncrewed collaborative jet aircraft fly reconnaissance and radar-relay missions alongside next-generation crewed fighters.</li>
+  <li><strong>75% Probability (2027–2030) — Resilient LEO Orbital Mesh Networks:</strong> Thousands of laser-linked micro-satellites replace single-point-of-failure orbital assets for secure maritime and aviation telemetry.</li>
+  <li><strong>60% Probability (2029–2030) — Quantum Inertial Navigation Enters Service:</strong> Submarines and long-range aircraft deploy quantum-sensor navigation backups that remain 100% accurate even when GPS signals are jammed.</li>
+</ul>"""
+    },
+    {
         "id": "ic_defense_aerospace_forecast_2027",
         "title": "Global Defense & Aerospace Tech Forecast 2027: Autonomous Systems, Stealth & Counter-UAV Radar",
         "category": "Defense & Aerospace",
@@ -195,6 +269,25 @@ CURATED_ORIGINAL_ARTICLES = [
     },
 
     # ── 5. VEHICLES & EVs ────────────────────────────────────────────────────
+    {
+        "id": "ic_predict_vehicles_2027_2030_future_cars",
+        "title": "2027–2030 Vehicle Predictions: 1,000km EVs, $22k Electric Cars & Hands-Off Highways",
+        "category": "Vehicles & EVs",
+        "date": "Dec 27, 2026",
+        "description": "Our automotive prediction scorecard for 2027–2030: when solid-state batteries hit mass production, why EV prices are dropping fast, and what happens to petrol resale values.",
+        "image": "images/blogs/vehicles-ev.webp",
+        "source": "Infinite Creative Editorial",
+        "body_html": """<p>Thinking about buying a new car in the next two years? The automotive market between 2027 and 2030 is about to flip three long-standing assumptions about range, charging time, and sticker price.</p>
+<h2>2027–2030 Automotive Prediction Scorecard</h2>
+<ul>
+  <li><strong>90% Probability (2027) — Price Parity Between EVs &amp; Petrol Cars:</strong> Cheaper LFP battery packs and gigacasting factories bring mainstream compact EVs into the $22,000–$28,000 bracket across Europe, Asia, and Australia.</li>
+  <li><strong>80% Probability (2027–2028) — 12-Minute Fast Charging Goes Mainstream:</strong> 800V–900V EV platforms add 350–400km of real highway range in the time it takes to grab a coffee.</li>
+  <li><strong>65% Probability (2028–2029) — First Mass-Market Semi-Solid &amp; Solid-State Flagships:</strong> Premium sedans and SUVs cross the 1,000km single-charge mark while weighing 20% less than current packs.</li>
+  <li><strong>70% Probability (2028–2030) — Hands-Off Level 3 Highway Pilots Expand:</strong> Certified eyes-off highway driving spreads from luxury flagships into mainstream family SUVs in the US, UK, Germany, and Japan.</li>
+</ul>
+<h2>Smart Buyer Tip</h2>
+<p>If you buy an EV in 2027, prioritize <strong>800V charging architecture and V2L/V2H home backup support</strong> — those two features will hold resale value best heading into 2030.</p>"""
+    },
     {
         "id": "ic_vehicles_ev_forecast_2027",
         "title": "Vehicles & EV Forecast 2027: Solid-State Batteries, 800V Fast Charging & Software-Defined Cars",
@@ -349,19 +442,24 @@ def generate_gemini_article(articles):
             "and strategic forecasting — zero graphic violence or sensationalism)."
         )
 
-    prompt = f"""You are a senior human editorial analyst for Infinite Creative (https://infiniteweb.dev).
-Write ONE fresh, genuinely insightful, human-style forecast/editorial article (550-800 words) specifically for the category: **{target_cat}**.
+    prompt = f"""You are a senior futurist & editorial analyst for Infinite Creative (https://infiniteweb.dev).
+Write ONE fresh, viral-worthy, human-style **2027–2030 Future Prediction Briefing** (550-800 words) specifically for the category: **{target_cat}**.
 
 Do NOT repeat any existing title:
 {existing_titles}
 
+Signature format (make readers want to bookmark & share it):
+- Start with a sharp 2-sentence hook explaining why the next 12–36 months are a turning point.
+- Include an <h2> section titled "2027–2030 Prediction Scorecard" with 3–4 concrete bullet predictions, each starting with a realistic confidence rating and year (e.g., "<strong>85% Probability (2027) — ...</strong>", "<strong>65% Likely (2028–2029) — ...</strong>", "<strong>40% Wildcard (2030) — ...</strong>").
+- Include an <h2> section on "Who Wins &amp; What to Watch Next" with practical takeaways.
+
 Strict rules:
-- Write like an experienced human journalist/analyst: crisp, engaging, data-minded, zero generic AI clichés ("In today's fast-paced world", "delve into", "tapestry").
+- Write like a sharp human journalist/economist (MIT Technology Review / Economist tone): crisp, analytical, engaging, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
 {safety_note}
 - Use clean semantic HTML in body_html (<p>, <h2>, <ul>, <li>, <strong>, <code>). No <html> or <body> wrapper tags.
 - Include 1 natural internal link to either tools/index.html, services.html, or packages.html where relevant.
 - Return ONLY valid JSON with exact keys:
-  "title" (string, under 78 chars),
+  "title" (string, intriguing & under 78 chars, e.g. "2027–2030 ... Predictions: ..."),
   "description" (string, 120-165 chars),
   "body_html" (string, clean HTML)
 """

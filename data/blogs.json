@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T15:39:37.387357+00:00",
-  "count": 14,
+  "updated_at": "2026-12-27T15:46:03.128651+00:00",
+  "count": 19,
   "articles": [
     {
       "id": "ic_ai_agents_forecast_2026_2028",
@@ -11,7 +11,18 @@
       "image": "images/blogs/ai-forecast.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Over the last two years, most businesses treated AI like a smarter search bar: type a prompt, copy the paragraph, paste it into an email. Between 2026 and 2028, that model is quietly being replaced by <strong>agentic workflows</strong> — AI systems that browse tools, verify numbers, write code, and finish multi-step tasks end-to-end.</p>\n<h2>3 Shifts Shaping the 2026–2028 AI Landscape</h2>\n<ul>\n  <li><strong>On-Device Small Models:</strong> Laptops and smartphones now run fast 3B–12B parameter models locally with zero cloud latency and full data privacy.</li>\n  <li><strong>Reasoning &amp; Verification Loops:</strong> Modern models spend extra compute double-checking code, math, and citations before replying, slashing hallucination rates in finance and engineering.</li>\n  <li><strong>Humanoid &amp; Warehouse Robotics:</strong> Vision-language-action models are moving out of research demos into real logistics hubs and factory assembly lines.</li>\n</ul>\n<h2>What Businesses Should Do Right Now</h2>\n<p>Don't wait for \"perfect AGI.\" Start automating repetitive document, image, and calculation workflows today. Explore our zero-upload browser AI utilities like the <a href=\"tools/ai-background-remover.html\" style=\"color:#04AA6D;font-weight:700;\">AI Background Remover</a> and <a href=\"tools/ai-text-summariser.html\" style=\"color:#04AA6D;font-weight:700;\">AI Text Summariser</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
+    },
+    {
+      "id": "ic_predict_ai_2027_2030_jobs_agents",
+      "title": "2027–2030 AI Predictions: 5 Bold Shifts That Will Redefine Jobs, Coding & Smartphones",
+      "category": "AI Forecast",
+      "date": "Dec 27, 2026",
+      "description": "Our 2027–2030 AI Prediction Scorecard: probability ratings for autonomous coding teams, AI-native smartphones, humanoid factory workers, and what skills surge in value.",
+      "image": "images/blogs/ai-forecast.webp",
+      "source": "Infinite Creative Editorial",
+      "body_html": "<p>Everyone talks about AI, yet most people still judge it by what chatbots could do two years ago. Based on current hardware orders, model-training roadmaps, and enterprise spending, here is our structured <strong>2027–2030 AI Prediction Scorecard</strong> — with realistic probability ratings.</p>\n<h2>The 2027–2030 Prediction Scorecard</h2>\n<ul>\n  <li><strong>85% Probability (2027) — One-Person AI-Powered Agencies Go Mainstream:</strong> Solo founders using multi-agent coding, design, and analytics pipelines routinely out-ship 10-person legacy teams.</li>\n  <li><strong>80% Probability (2027–2028) — Apps Shrink Behind OS-Level AI Agents:</strong> Instead of tapping through 6 menus to book travel or reconcile invoices, users give one voice/text goal and the OS agent completes it across apps.</li>\n  <li><strong>65% Probability (2028–2029) — Humanoid Robots Enter Commercial Logistics:</strong> Major warehouses and auto plants deploy fleets of general-purpose bipedal robots on repetitive night shifts.</li>\n  <li><strong>40% Wildcard (2029–2030) — First AI-Discovered Blockbuster Drug Reaches Approval:</strong> End-to-end AI molecular design cuts early clinical discovery timelines in half.</li>\n</ul>\n<h2>Who Wins &amp; How to Prepare</h2>\n<p>Purely repetitive digital work faces rapid price compression, while <strong>system architects, brand builders, and human-verified niche tools</strong> grow more valuable than ever. Start using fast, privacy-first browser AI tools today in our <a href=\"tools/index.html\" style=\"color:#04AA6D;font-weight:700;\">Free AI &amp; Business Tools Hub</a>.</p>",
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_bg_remover_privacy_2026",
@@ -22,7 +33,18 @@
       "image": "images/blogs/ai-privacy.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Every day, millions of e-commerce sellers and designers drag unreleased product prototypes and personal portraits into random \"free background remover\" sites — never checking where those files are stored.</p>\n<h2>How On-Device Browser AI Solves Privacy</h2>\n<p>Thanks to <strong>WebAssembly (WASM)</strong> and modern browser GPU acceleration, AI segmentation models now run directly inside Chrome, Edge, or Safari on your own device. Your image bytes never leave your computer.</p>\n<ul>\n  <li><strong>Zero Server Uploads:</strong> Safe for confidential client work and personal portraits.</li>\n  <li><strong>Full HD Transparent PNG:</strong> No watermarks or blurry low-res previews.</li>\n</ul>\n<p>Try our <a href=\"tools/ai-background-remover.html\" style=\"color:#04AA6D;font-weight:700;\">100% Private AI Background Remover</a> or extract text locally with our <a href=\"tools/ai-image-to-text-ocr.html\" style=\"color:#04AA6D;font-weight:700;\">AI Image-to-Text OCR Tool</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
+    },
+    {
+      "id": "ic_predict_tech_2027_2030_hardware",
+      "title": "2027–2030 Tech Predictions: Goodbye Chargers? Solid-State Phones, Smart Glasses & 6G Trials",
+      "category": "Tech Forecast",
+      "date": "Dec 27, 2026",
+      "description": "What consumer and enterprise technology will actually look like by 2030: silicon-carbon 4-day phone batteries, lightweight AR glasses, and satellite-to-phone connectivity.",
+      "image": "images/blogs/tech-forecast.webp",
+      "source": "Infinite Creative Editorial",
+      "body_html": "<p>Smartphone innovation felt stuck for half a decade, but breakthroughs in battery chemistry, micro-OLED optics, and low-earth-orbit satellites are about to unlock the biggest consumer hardware cycle since 2010.</p>\n<h2>2027–2030 Consumer Tech Prediction Scorecard</h2>\n<ul>\n  <li><strong>90% Probability (2027) — 7,000mAh+ Silicon-Carbon Phone Batteries:</strong> Ultra-thin phones delivering 2.5 to 3 full days of heavy use become standard across flagship and mid-range models.</li>\n  <li><strong>80% Probability (2027–2028) — Direct Satellite Messaging &amp; Voice Everywhere:</strong> Dead zones disappear as standard 5G phones connect directly to LEO satellites for emergency and rural coverage.</li>\n  <li><strong>65% Probability (2028–2029) — Lightweight Everyday AR Smart Glasses:</strong> Under-45g glasses with live translation, navigation arrows, and subtle notifications begin replacing smartwatches for early adopters.</li>\n  <li><strong>55% Probability (2030) — Early 6G &amp; Photonic Home Routers:</strong> Multi-gigabit ultra-low-latency wireless meshes turn cloud gaming and spatial video calls into lag-free everyday utilities.</li>\n</ul>\n<h2>Signals to Watch Next</h2>\n<p>Watch flagship battery density announcements and micro-LED yield rates over the next 12 months — those two metrics will decide how fast AR glasses drop under $499.</p>",
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_tech_forecast_2nm_quantum_2027",
@@ -33,7 +55,7 @@
       "image": "images/blogs/tech-forecast.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Software gets the headlines, but hardware sets the speed limit. Heading into 2027, three semiconductor and computing breakthroughs are redefining how fast — and how cheaply — the world computes.</p>\n<h2>1. 2nm Gate-All-Around (GAA) Chips Go Mainstream</h2>\n<p>Moving from FinFET to Gate-All-Around nanosheet transistors delivers roughly 15% higher performance at the same power — or up to 30% lower power draw for laptops, phones, and edge AI servers.</p>\n<h2>2. Silicon Photonics &amp; Glass Core Substrates</h2>\n<p>Copper wires inside massive AI data centers are hitting thermal walls. Optical interconnects that move data using pulses of light instead of electrons are cutting rack energy consumption dramatically.</p>\n<h2>3. Error-Corrected Logical Qubits</h2>\n<p>Rather than chasing raw noisy qubit counts, leading labs are now demonstrating logical qubits whose error rates actually drop as you scale them — unlocking early chemistry, battery-material, and logistics simulations.</p>\n<p>Need fast, modern web software built for today's hardware? Check our <a href=\"services.html\" style=\"color:#04AA6D;font-weight:700;\">Web Engineering Services</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_pagespeed_zero_cls_case_study",
@@ -44,7 +66,18 @@
       "image": "images/blogs/web-design.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>When we audited our own production site with Google Lighthouse, three silent bottlenecks stood out: render-blocking Google Fonts (760ms), hero layout shift (0.273 CLS), and slow third-party thumbnail previews.</p>\n<h2>The Exact Fixes That Worked</h2>\n<ul>\n  <li><strong>Deferred Font Loading:</strong> Switched Google Fonts to <code>rel=\"preload\" as=\"style\"</code> with <code>display=swap</code>.</li>\n  <li><strong>Zero Layout Shift (0.000 CLS):</strong> Rendered the hero immediately on first paint and locked explicit <code>width</code> and <code>height</code> on every image.</li>\n  <li><strong>Local WebP Compression:</strong> Replaced external thumbnail APIs with locally optimized WebP assets — try our <a href=\"tools/image-compressor.html\" style=\"color:#04AA6D;font-weight:700;\">Free Image Compressor &amp; WebP Converter</a>.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
+    },
+    {
+      "id": "ic_predict_world_politics_2027_2030",
+      "title": "2027–2030 World Politics Predictions: 4 Global Power Shifts Reshaping Trade & Currencies",
+      "category": "World Politics",
+      "date": "Dec 27, 2026",
+      "description": "An objective geopolitical forecast for 2027–2030: sovereign AI blocs, India-ASEAN-Gulf trade corridors, digital central bank settlement, and energy-rich winners.",
+      "image": "images/blogs/world-politics.webp",
+      "source": "Infinite Creative Editorial",
+      "body_html": "<p>The global order of 2030 will look noticeably more multi-polar than the one businesses planned around in 2015. Rather than one single superpower setting trade rules, overlapping regional tech and energy alliances are taking shape.</p>\n<h2>2027–2030 Geopolitical Prediction Scorecard</h2>\n<ul>\n  <li><strong>85% Probability (2027–2028) — Regional Tech &amp; AI Blocs Solidify:</strong> Export controls on advanced chips and AI models push the EU, UK, India, and Gulf states to fund sovereign data centers and domestic cloud standards.</li>\n  <li><strong>80% Probability (2027–2029) — Indian Ocean &amp; Gulf Trade Corridors Surge:</strong> Rapid port digitization across India, Sri Lanka, UAE, and ASEAN makes the Indo-Pacific corridor the fastest-growing logistics lane on Earth.</li>\n  <li><strong>70% Probability (2028–2030) — Instant Cross-Border Settlement Networks:</strong> Bilateral fast-payment links (like UPI/Pix-style rails) cut international B2B transfer fees and settlement delays from days to seconds.</li>\n  <li><strong>50% Watch Scenario (2028–2030) — Nuclear &amp; Solar Energy Exporters Gain Diplomatic Clout:</strong> Nations that generate cheap, reliable baseload power win the next wave of AI infrastructure and green-steel manufacturing.</li>\n</ul>\n<h2>What Global Freelancers &amp; Exporters Should Watch</h2>\n<p>Diversifying clients across multiple Tier-1 economies (UK, US, Australia, Canada) shields digital businesses from single-market tariff or currency shocks.</p>",
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_world_politics_trade_forecast_2027",
@@ -55,7 +88,7 @@
       "image": "images/blogs/world-politics.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Geopolitics in the late 2020s is no longer driven purely by oil pipelines — it is increasingly defined by <strong>compute, rare-earth minerals, subsea fiber cables, and regional trade corridors</strong>.</p>\n<h2>Key Geopolitical Trends to Watch in 2027</h2>\n<ul>\n  <li><strong>Friend-Shoring &amp; Regional Manufacturing:</strong> Major economies across North America, Europe, India, and Southeast Asia continue diversifying electronics and pharmaceutical supply chains to reduce single-country bottlenecks.</li>\n  <li><strong>Sovereign AI &amp; Data Borders:</strong> Governments in the EU, UK, Middle East, and Asia are investing in national AI cloud infrastructure and strict cross-border data compliance frameworks.</li>\n  <li><strong>Middle-Power Diplomacy:</strong> Emerging economies in South Asia, ASEAN, and the Gulf are playing a decisive balancing role as trade bridges between competing economic blocs.</li>\n</ul>\n<h2>Why Global Businesses Care</h2>\n<p>Tariff shifts and currency swings directly affect cross-border invoicing, SaaS pricing, and shipping margins. If you invoice clients in the UK, US, Australia, or Canada, keep your tax calculations accurate with our <a href=\"tools/index.html\" style=\"color:#04AA6D;font-weight:700;\">Global Business &amp; Tax Tools Hub</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_world_energy_maritime_corridors_2027",
@@ -66,7 +99,18 @@
       "image": "images/blogs/world-trade.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>As electric grids, AI data centers, and EV factories expand worldwide, access to <strong>copper, lithium, cobalt, and grid-scale energy</strong> has become one of the central themes of international diplomacy.</p>\n<h2>Three Strategic Forces in Global Trade</h2>\n<ul>\n  <li><strong>Grid Power as Economic Leverage:</strong> Countries with abundant low-cost nuclear, hydro, and solar capacity are attracting billions in data center and manufacturing investment.</li>\n  <li><strong>Maritime Chokepoint Resilience:</strong> Shipping alliances are investing heavily in port automation across the Indian Ocean, Red Sea alternatives, and trans-Pacific hubs to buffer freight rates.</li>\n  <li><strong>Digital Trade Agreements:</strong> New bilateral treaties increasingly focus on zero-tariff digital services, cross-border payments, and remote software exports.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
+    },
+    {
+      "id": "ic_predict_defense_aerospace_2027_2030",
+      "title": "2027–2030 Defense & Aerospace Predictions: AI Wingmen, Laser Counter-UAVs & Space Mesh",
+      "category": "Defense & Aerospace",
+      "date": "Dec 27, 2026",
+      "description": "How global defense budgets are shifting from legacy hardware to autonomous aerospace wingmen, directed-energy drone shields, and jam-proof quantum navigation by 2030.",
+      "image": "images/blogs/defense-aerospace.webp",
+      "source": "Infinite Creative Editorial",
+      "body_html": "<p>Defense and aerospace engineering is pivoting faster than at any point since the Jet Age. Across NATO, Indo-Pacific allies, and major aerospace contractors, procurement dollars are moving from small fleets of ultra-expensive platforms toward smart, networked, software-upgradable systems.</p>\n<h2>2027–2030 Defense &amp; Aerospace Prediction Scorecard</h2>\n<ul>\n  <li><strong>85% Probability (2027–2028) — High-Energy Laser Counter-Drone Shields:</strong> Naval vessels and critical airports adopt solid-state laser defense prototypes that neutralize rogue commercial drones for pennies per shot instead of million-dollar interceptors.</li>\n  <li><strong>80% Probability (2028–2029) — First Operational Autonomous Wingman Squadrons:</strong> Uncrewed collaborative jet aircraft fly reconnaissance and radar-relay missions alongside next-generation crewed fighters.</li>\n  <li><strong>75% Probability (2027–2030) — Resilient LEO Orbital Mesh Networks:</strong> Thousands of laser-linked micro-satellites replace single-point-of-failure orbital assets for secure maritime and aviation telemetry.</li>\n  <li><strong>60% Probability (2029–2030) — Quantum Inertial Navigation Enters Service:</strong> Submarines and long-range aircraft deploy quantum-sensor navigation backups that remain 100% accurate even when GPS signals are jammed.</li>\n</ul>",
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_defense_aerospace_forecast_2027",
@@ -77,7 +121,7 @@
       "image": "images/blogs/defense-aerospace.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Global aerospace and defense procurement is undergoing its biggest technological shift in decades: moving away from slow, hardware-locked platforms toward <strong>software-defined systems, sensor fusion, and uncrewed wingman aircraft</strong>.</p>\n<h2>4 Aerospace &amp; Defense Tech Trends Shaping 2027</h2>\n<ul>\n  <li><strong>Collaborative Combat Aircraft (CCA):</strong> Next-generation jet programs across the US, Europe, and Asia pair crewed command aircraft with lower-cost autonomous reconnaissance and electronic-support drones.</li>\n  <li><strong>Layered Counter-UAV Defense:</strong> Modern airports, naval vessels, and critical infrastructure are adopting multi-sensor radar, RF detection, and directed-energy prototypes to counter small commercial drones safely.</li>\n  <li><strong>Software-Defined Avionics:</strong> Just like modern cars, aerospace platforms now receive encrypted over-the-air sensor and radar software upgrades rather than waiting years for physical hardware swaps.</li>\n  <li><strong>Defense Industrial Digitization:</strong> Digital twins and AI predictive maintenance are cutting aircraft turnaround times and spare-parts bottlenecks significantly.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_orbital_satellites_cyber_defense_2027",
@@ -88,7 +132,18 @@
       "image": "images/blogs/defense-radar.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Modern communications, banking, aviation, and maritime logistics all rely on fragile orbital infrastructure. In 2027, aerospace agencies are investing heavily in making space and cyber networks resilient against disruption.</p>\n<h2>Key Orbital &amp; Cyber Priorities</h2>\n<ul>\n  <li><strong>Proliferated LEO Satellite Meshes:</strong> Instead of relying on a few expensive geostationary satellites, nations are deploying hundreds of smaller, laser-linked Low-Earth Orbit satellites that keep working even if individual nodes fail.</li>\n  <li><strong>Post-Quantum Cryptography (PQC):</strong> Following NIST's finalized post-quantum standards, governments and enterprises are upgrading TLS and long-term archives against future quantum decryption threats.</li>\n  <li><strong>GPS-Free Optical &amp; Inertial Navigation:</strong> Aircraft and maritime vessels are testing quantum magnetometers and star-tracking optical systems as jam-proof backups to satellite GPS.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
+    },
+    {
+      "id": "ic_predict_vehicles_2027_2030_future_cars",
+      "title": "2027–2030 Vehicle Predictions: 1,000km EVs, $22k Electric Cars & Hands-Off Highways",
+      "category": "Vehicles & EVs",
+      "date": "Dec 27, 2026",
+      "description": "Our automotive prediction scorecard for 2027–2030: when solid-state batteries hit mass production, why EV prices are dropping fast, and what happens to petrol resale values.",
+      "image": "images/blogs/vehicles-ev.webp",
+      "source": "Infinite Creative Editorial",
+      "body_html": "<p>Thinking about buying a new car in the next two years? The automotive market between 2027 and 2030 is about to flip three long-standing assumptions about range, charging time, and sticker price.</p>\n<h2>2027–2030 Automotive Prediction Scorecard</h2>\n<ul>\n  <li><strong>90% Probability (2027) — Price Parity Between EVs &amp; Petrol Cars:</strong> Cheaper LFP battery packs and gigacasting factories bring mainstream compact EVs into the $22,000–$28,000 bracket across Europe, Asia, and Australia.</li>\n  <li><strong>80% Probability (2027–2028) — 12-Minute Fast Charging Goes Mainstream:</strong> 800V–900V EV platforms add 350–400km of real highway range in the time it takes to grab a coffee.</li>\n  <li><strong>65% Probability (2028–2029) — First Mass-Market Semi-Solid &amp; Solid-State Flagships:</strong> Premium sedans and SUVs cross the 1,000km single-charge mark while weighing 20% less than current packs.</li>\n  <li><strong>70% Probability (2028–2030) — Hands-Off Level 3 Highway Pilots Expand:</strong> Certified eyes-off highway driving spreads from luxury flagships into mainstream family SUVs in the US, UK, Germany, and Japan.</li>\n</ul>\n<h2>Smart Buyer Tip</h2>\n<p>If you buy an EV in 2027, prioritize <strong>800V charging architecture and V2L/V2H home backup support</strong> — those two features will hold resale value best heading into 2030.</p>",
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_vehicles_ev_forecast_2027",
@@ -99,7 +154,7 @@
       "image": "images/blogs/vehicles-ev.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>The automotive industry is moving past early-adopter EVs into a fierce wave of practical, affordable, fast-charging vehicles. Between 2027 and 2029, battery chemistry and in-car software will matter just as much as horsepower.</p>\n<h2>What's Coming to Showrooms in 2027–2029</h2>\n<ul>\n  <li><strong>800V Architecture Trickling Down:</strong> Once reserved for $100,000 flagship EVs, 800-volt platforms are reaching mid-range SUVs and sedans — delivering 10% to 80% fast charges in roughly 15–18 minutes.</li>\n  <li><strong>Semi-Solid &amp; LFP Battery Breakthroughs:</strong> Lithium Iron Phosphate (LFP) packs now offer 500km+ range with lower fire risk and longer cycle life, while early semi-solid-state flagship packs push past 900km.</li>\n  <li><strong>Hybrid Renaissance:</strong> Plug-in hybrids (PHEVs) with 100km+ pure electric range remain a massive bridge choice in regions where public fast-charging networks are still expanding.</li>\n  <li><strong>Software-Defined Vehicles (SDVs):</strong> Automakers are consolidating dozens of legacy ECUs into centralized high-compute chips for smoother infotainment, driver-assist safety, and OTA updates.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_ev_battery_autonomous_forecast_2027",
@@ -110,7 +165,7 @@
       "image": "images/blogs/vehicles-battery.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Autonomous driving hype has finally met real-world engineering discipline. Instead of promising fully driverless cars everywhere overnight, automakers are shipping reliable <strong>Level 2+ and Level 3 highway assist</strong> systems that dramatically cut driver fatigue.</p>\n<h2>3 Practical Mobility Shifts for Everyday Drivers</h2>\n<ul>\n  <li><strong>Standardized Fast-Charging Plugs:</strong> Unified charging standards (NACS in North America, CCS2 in Europe/UK/Australia) are ending adapter headaches and making road trips seamless.</li>\n  <li><strong>Vehicle-to-Home (V2H) Backup Power:</strong> More new EVs double as giant home batteries, powering household essentials during grid outages or peak electricity tariffs.</li>\n  <li><strong>Second-Life Battery Recycling:</strong> Retired EV batteries are increasingly repurposed into solar-farm grid storage before raw lithium and nickel are recycled back into new cells.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_uk_vat_guide_2026",
@@ -121,7 +176,7 @@
       "image": "images/blogs/finance-tools.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>One of the most common mistakes on UK client invoices is subtracting 20% from a VAT-inclusive figure instead of dividing by <code>1.20</code> — a tiny slip that silently eats into your profit margin.</p>\n<h2>The Two Essential UK VAT Formulas</h2>\n<ul>\n  <li><strong>Add 20% VAT (Net → Gross):</strong> Multiply by <code>1.20</code> (£500 × 1.20 = <strong>£600</strong>).</li>\n  <li><strong>Remove 20% VAT (Gross → Net):</strong> Divide by <code>1.20</code> (£600 ÷ 1.20 = <strong>£500</strong>, not £480!).</li>\n</ul>\n<p>Check any net or gross amount in 2 seconds with our free <a href=\"tools/uk-vat-calculator.html\" style=\"color:#04AA6D;font-weight:700;\">UK VAT Calculator</a> or create an HMRC-ready PDF with our <a href=\"tools/uk-invoice-generator.html\" style=\"color:#04AA6D;font-weight:700;\">Free UK Invoice Generator</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_uk_stamp_duty_mortgage_2026",
@@ -132,7 +187,7 @@
       "image": "images/blogs/finance-property.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>Stamp Duty Land Tax (SDLT) works like income tax: you only pay each percentage on the slice of the property price inside that band, not on the entire purchase price.</p>\n<h2>Smart Mortgage Stress-Testing</h2>\n<p>Before booking viewings, test your monthly budget at +1% above today's fixed rate so you stay comfortable when your initial deal ends. Run your exact breakdown with our <a href=\"tools/uk-mortgage-stamp-duty-calculator.html\" style=\"color:#04AA6D;font-weight:700;\">Free UK Mortgage &amp; Stamp Duty Calculator</a> or estimate net income with our <a href=\"tools/uk-salary-calculator.html\" style=\"color:#04AA6D;font-weight:700;\">UK Salary Calculator</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_global_tax_us_au_ca_2026",
@@ -143,7 +198,7 @@
       "image": "images/blogs/finance-global.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>If you sell digital products or freelance globally, tax rules change the moment you cross borders:</p>\n<ul>\n  <li><strong>USA:</strong> Combined state + local sales tax ranges from 0% (Oregon, Delaware, Montana, New Hampshire) to 10%+ in parts of California and Washington. Use our <a href=\"tools/us-sales-tax-mortgage-calculator.html\" style=\"color:#04AA6D;font-weight:700;\">US Sales Tax &amp; Mortgage Calculator</a>.</li>\n  <li><strong>Australia:</strong> Flat 10% GST — divide any GST-inclusive price by <code>11</code> to find the exact GST portion. Use our <a href=\"tools/australia-gst-tax-calculator.html\" style=\"color:#04AA6D;font-weight:700;\">Australia GST &amp; Tax Calculator</a>.</li>\n  <li><strong>Canada:</strong> 5% GST in Alberta, 13% HST in Ontario, 14.975% GST+QST in Quebec. Use our <a href=\"tools/canada-gst-hst-calculator.html\" style=\"color:#04AA6D;font-weight:700;\">Canada GST/HST Calculator</a>.</li>\n</ul>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     },
     {
       "id": "ic_website_cost_2026_guide",
@@ -154,7 +209,7 @@
       "image": "images/blogs/web-design.webp",
       "source": "Infinite Creative Editorial",
       "body_html": "<p>A business website isn't priced by page count — it's priced by the revenue job it performs. Mobile speed under 2 seconds, clear above-the-fold lead capture, and technical SEO schema from day one separate client-winning websites from digital brochures.</p>\n<p>Explore transparent one-time pricing on our <a href=\"packages.html\" style=\"color:#04AA6D;font-weight:700;\">Packages Page</a> or view live client results in our <a href=\"portfolio.html\" style=\"color:#04AA6D;font-weight:700;\">Portfolio</a>.</p>",
-      "fetched_at": "2026-12-27T15:39:37.387357+00:00"
+      "fetched_at": "2026-12-27T15:46:03.128651+00:00"
     }
   ]
 }
