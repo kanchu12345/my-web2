@@ -481,11 +481,30 @@ def call_gemini(api_key, prompt):
     raise RuntimeError(f"All Gemini endpoints failed: {last_err}")
 
 
+STATUS_FILE = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "../../data/bot-status.json")
+)
+
+
+def write_status(status, message, key_configured=False):
+    try:
+        with open(STATUS_FILE, "w", encoding="utf-8") as sf:
+            json.dump({
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "key_configured": key_configured,
+                "status": status,
+                "message": str(message)[:400],
+            }, sf, indent=2)
+    except Exception:
+        pass
+
+
 def generate_gemini_article(articles):
     """Generate 1 fresh, human-style forecast article in the category with the fewest posts."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("INFO: GEMINI_API_KEY not set — keeping curated original editorial library.")
+        write_status("skipped", "GEMINI_API_KEY secret is empty or not set", False)
         return None
 
     # Pick the category with the fewest articles so all 7 sections grow evenly
@@ -565,6 +584,7 @@ Strict rules:
         img_pool = CATEGORY_IMAGES.get(target_cat, ["images/blogs/tech-forecast.webp"])
         img = img_pool[counts[target_cat] % len(img_pool)]
 
+        write_status("published", f"[{target_cat}] {title}", True)
         return {
             "id": f"ic_ai_{slug}_{datetime.now(timezone.utc).strftime('%Y%m%d')}",
             "title": title,
@@ -578,6 +598,7 @@ Strict rules:
         }
     except Exception as exc:
         print(f"WARN: Gemini generation skipped ({exc})")
+        write_status("error", str(exc).replace(api_key, "***"), True)
         return None
 
 
