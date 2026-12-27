@@ -355,6 +355,11 @@ import { escapeHTML, sanitizeInput, sanitizeURL } from '../js/sanitize.js';
 
     // Auto-Sort: Featured first by featuredOrder ascending, then newest by timestamp
     unique.sort((a, b) => {
+      const aIsRescue = (a.url || '').includes('rescue24.lk');
+      const bIsRescue = (b.url || '').includes('rescue24.lk');
+      if (aIsRescue && !bIsRescue) return -1;
+      if (!aIsRescue && bIsRescue) return 1;
+
       const aIsThread = (a.url || '').includes('threadandstitchlk.com');
       const bIsThread = (b.url || '').includes('threadandstitchlk.com');
       if (aIsThread && !bIsThread) return -1;

@@ -175,6 +175,11 @@ function renderProjectsList(grid, projects){
   if (!grid) return;
   grid.innerHTML = '';
   const sorted = [...projects].sort((a, b) => {
+    const aIsRescue = (a.url || '').includes('rescue24.lk');
+    const bIsRescue = (b.url || '').includes('rescue24.lk');
+    if (aIsRescue && !bIsRescue) return -1;
+    if (!aIsRescue && bIsRescue) return 1;
+
     const aIsThread = (a.url || '').includes('threadandstitchlk.com');
     const bIsThread = (b.url || '').includes('threadandstitchlk.com');
     if (aIsThread && !bIsThread) return -1;
@@ -221,6 +226,16 @@ function renderProjectsList(grid, projects){
 function getDemoProjects(){
   return [
     {
+      "title": "Rescue 24 Sri Lanka",
+      "category": "Vehicle Recovery & Car Carrier",
+      "url": "https://rescue24.lk/",
+      "image": "images/projects/rescue24.webp",
+      "description": "24/7 island-wide vehicle recovery, flatbed car carrier transport, and roadside breakdown assistance across Sri Lanka with instant WhatsApp quotes.",
+      "bg": "#050505",
+      "featured": true,
+      "featuredOrder": 1
+    },
+    {
       "title": "Thread & Stitch",
       "category": "Apparel & Custom Printing",
       "url": "https://threadandstitchlk.com/",
@@ -228,7 +243,7 @@ function getDemoProjects(){
       "description": "Custom T-shirt printing, sublimation apparel, polo shirts, hoodies, caps, corporate uniforms, and embroidery manufacturer in Homagama, Sri Lanka with island-wide delivery.",
       "bg": "#06142B",
       "featured": true,
-      "featuredOrder": 1
+      "featuredOrder": 2
     },
     {
       "title": "Business Bay Sri Lanka",
@@ -238,7 +253,7 @@ function getDemoProjects(){
       "description": "Home & commercial property maintenance across Colombo, Western Province, Kandy & Galle featuring 12 in-house trades, upfront LKR quotes, and 60–90 min dispatch.",
       "bg": "#06142B",
       "featured": true,
-      "featuredOrder": 2
+      "featuredOrder": 3
     },
     {
       "title": "Lotus Ceylon Luxury Holidays",
@@ -460,6 +475,11 @@ async function loadProjects(){
   grids.forEach(grid => {
     const isFeaturedOnly = grid.id === 'featuredProjectsGrid' || (!window.location.pathname.includes('portfolio') && !window.location.pathname.includes('projects'));
     const sorted = [...unique].sort((a, b) => {
+      const aIsRescue = (a.url || '').includes('rescue24.lk');
+      const bIsRescue = (b.url || '').includes('rescue24.lk');
+      if (aIsRescue && !bIsRescue) return -1;
+      if (!aIsRescue && bIsRescue) return 1;
+
       const aIsThread = (a.url || '').includes('threadandstitchlk.com');
       const bIsThread = (b.url || '').includes('threadandstitchlk.com');
       if (aIsThread && !bIsThread) return -1;

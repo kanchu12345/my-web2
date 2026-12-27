@@ -7,6 +7,7 @@ export const metadata = {
 };
 
 const projects = [
+  { name: "Rescue 24 Sri Lanka", url: "https://rescue24.lk/", category: "Vehicle Recovery", desc: "24/7 island-wide vehicle recovery, flatbed car carrier transport, and roadside breakdown assistance across Sri Lanka with instant WhatsApp quotes." },
   { name: "Thread & Stitch", url: "https://threadandstitchlk.com/", category: "Apparel & Printing", desc: "Custom T-shirt printing, sublimation apparel, corporate uniforms, and embroidery manufacturer in Homagama with island-wide delivery." },
   { name: "Business Bay Sri Lanka", url: "https://businessbay.lk/", category: "Property Maintenance", desc: "Home & commercial property maintenance across Colombo, Western Province, Kandy & Galle with 12 in-house trades and upfront LKR pricing." },
   { name: "Lotus Ceylon Luxury Holidays", url: "https://www.lotusceylon.com/", category: "Luxury Travel DMC", desc: "Premier luxury destination management company (DMC) in Sri Lanka with bespoke tour package showcases and direct booking workflows." },

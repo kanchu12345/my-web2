@@ -1,5 +1,15 @@
 [
   {
+    "title": "Rescue 24 Sri Lanka",
+    "category": "Vehicle Recovery & Car Carrier",
+    "url": "https://rescue24.lk/",
+    "image": "images/projects/rescue24.webp",
+    "description": "24/7 island-wide vehicle recovery, flatbed car carrier transport, and roadside breakdown assistance across Sri Lanka with instant WhatsApp quotes.",
+    "bg": "#050505",
+    "featured": true,
+    "featuredOrder": 1
+  },
+  {
     "title": "Thread & Stitch",
     "category": "Apparel & Custom Printing",
     "url": "https://threadandstitchlk.com/",
@@ -7,7 +17,7 @@
     "description": "Custom T-shirt printing, sublimation apparel, polo shirts, hoodies, caps, corporate uniforms, and embroidery manufacturer in Homagama, Sri Lanka with island-wide delivery.",
     "bg": "#06142B",
     "featured": true,
-    "featuredOrder": 1
+    "featuredOrder": 2
   },
   {
     "title": "Business Bay Sri Lanka",
@@ -17,7 +27,7 @@
     "description": "Home & commercial property maintenance across Colombo, Western Province, Kandy & Galle featuring 12 in-house trades, upfront LKR quotes, and 60–90 min dispatch.",
     "bg": "#06142B",
     "featured": true,
-    "featuredOrder": 2
+    "featuredOrder": 3
   },
   {
     "title": "Lotus Ceylon Luxury Holidays",
@@ -27,7 +37,7 @@
     "description": "Premier luxury destination management company (DMC) in Sri Lanka offering bespoke travel itineraries, wildlife safaris, cultural tours, and direct booking workflows.",
     "bg": "#16361D",
     "featured": true,
-    "featuredOrder": 3
+    "featuredOrder": 4
   },
   {
     "title": "Danan Car & Bike Rentals",
@@ -37,7 +47,7 @@
     "description": "Premier car, scooter & van rental platform in Kandy & Peradeniya with verified fleet showcase, AA Ceylon tourist permits, and direct WhatsApp booking.",
     "bg": "#0f172a",
     "featured": true,
-    "featuredOrder": 4
+    "featuredOrder": 5
   },
   {
     "title": "Versells Lanka",
