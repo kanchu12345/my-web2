@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Text Summariser &amp; Readability Checker | Infinite</title>
+  <meta name="description" content="Summarise long articles, essays, and reports into clear bullet points or short paragraphs instantly. Includes word count, reading time &amp; readability score.">
+  <meta name="keywords" content="free AI text summariser UK, article summariser online, bullet point summary generator, readability score checker, word counter UK">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://infiniteweb.dev/tools/ai-text-summariser.html">
+  <link rel="alternate" hreflang="en-GB" href="https://infiniteweb.dev/tools/ai-text-summariser.html">
+  <link rel="alternate" hreflang="x-default" href="https://infiniteweb.dev/tools/ai-text-summariser.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://infiniteweb.dev/tools/ai-text-summariser.html">
+  <meta property="og:title" content="Free AI Text Summariser &amp; Readability Checker | Infinite">
+  <meta property="og:description" content="Condense long text into key takeaways and check Flesch readability score instantly in your browser.">
+  <meta property="og:image" content="https://infiniteweb.dev/images/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free AI Text Summariser & Readability Checker",
+    "url": "https://infiniteweb.dev/tools/ai-text-summariser.html",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-GB",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+</head>
+<body>
+  <nav class="t-nav" aria-label="Tools Navigation">
+    <div class="t-nav-inner">
+      <a href="../index.html" class="t-brand">
+        <img src="../images/infinite-emblem.webp" alt="Infinite Creative Logo" width="42" height="30">
+        <div><strong>INFINITE</strong><small>Free UK &amp; Web Tools</small></div>
+      </a>
+      <ul class="t-links">
+        <li><a href="index.html">All Tools</a></li>
+        <li><a href="ai-text-summariser.html" class="active">AI Summariser</a></li>
+        <li><a href="ai-image-to-text-ocr.html">AI OCR</a></li>
+        <li><a href="ai-background-remover.html">BG Remover</a></li>
+        <li><a href="pdf-to-word-converter.html">PDF to Word</a></li>
+        <li><a href="uk-vat-calculator.html">UK VAT</a></li>
+      </ul>
+      <a href="index.html" class="t-cta">All 11 Tools &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="t-wrap">
+    <div class="t-breadcrumb">
+      <a href="../index.html">Home</a> <span>/</span> <a href="index.html">Free Tools</a> <span>/</span> <span>AI Text Summariser</span>
+    </div>
+
+    <header class="t-hero">
+      <div class="t-pill">Instant NLP Summarisation &bull; Readability &bull; 100% Private</div>
+      <h1>Free <span>AI Text Summariser</span> &amp; Readability Checker</h1>
+      <p>Turn long articles, university essays, and business reports into concise bullet points or executive summaries — with live word count, reading time, and Flesch Reading Ease analysis.</p>
+    </header>
+
+    <section class="tool-box" aria-label="AI Text Summariser">
+      <div class="tool-grid-2">
+        <div>
+          <div class="field">
+            <label for="srcText">Paste Your Text or Article</label>
+            <textarea id="srcText" rows="10" placeholder="Paste any article, essay, email, or report here (3+ sentences for best results)..."></textarea>
+          </div>
+          <div class="tool-grid-2" style="gap:12px;">
+            <div class="field">
+              <label for="sumSentences">Summary Length (Sentences): <strong id="sentCountLbl" style="color:#04AA6D;">3</strong></label>
+              <input type="range" id="sumSentences" min="1" max="8" value="3" style="padding:0;">
+            </div>
+            <div class="field">
+              <label for="sumFormat">Output Style</label>
+              <select id="sumFormat">
+                <option value="bullets">Key Bullet Points</option>
+                <option value="paragraph">Clean Paragraph</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="summarise()">Summarise Text</button>
+            <button type="button" class="btn btn-secondary" onclick="loadSample()">Load Sample</button>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div style="font-size:0.82rem;color:#94a3b8;text-transform:uppercase;font-weight:800;margin-bottom:10px;">Generated Summary</div>
+          <div id="sumOut" style="color:#f1f5f9;font-size:0.96rem;min-height:140px;line-height:1.7;">Paste your text on the left and click <strong>Summarise Text</strong> to extract the key points instantly.</div>
+          <div class="btn-group" style="margin-top:12px;margin-bottom:16px;">
+            <button type="button" class="btn btn-secondary" onclick="copySum()">Copy Summary</button>
+          </div>
+          <div class="result-row"><span>Word Count</span><strong id="statWords">0</strong></div>
+          <div class="result-row"><span>Estimated Reading Time</span><strong id="statTime">0 min</strong></div>
+          <div class="result-row"><span>Flesch Readability Score</span><strong id="statRead" style="color:#38bdf8;">-</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="t-article">
+      <h2>How Extractive NLP Summarisation Works</h2>
+      <p>Our browser-based Natural Language Processing (NLP) engine scores every sentence in your document by term frequency, keyword salience, and structural position — stripping out filler words and selecting the highest-value sentences in original logical order. Because it runs 100% locally in JavaScript, there are no word limits, no logins, and confidential business reports stay completely private.</p>
+    </article>
+  </main>
+
+  <footer class="t-footer">
+    <div class="t-footer-links">
+      <a href="index.html">All Free Tools</a>
+      <a href="ai-image-to-text-ocr.html">AI Image to Text</a>
+      <a href="ai-background-remover.html">AI Background Remover</a>
+      <a href="uk-vat-calculator.html">UK VAT Calculator</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+    <p>&copy; 2026 Infinite Creative. Free Private AI Text Summariser &amp; Readability Analyser.</p>
+  </footer>
+
+  <script>
+    const stopWords = new Set(['the','and','is','in','to','of','a','for','that','on','with','as','are','at','be','this','by','an','or','from','it','was','were','has','have','had','but','not','can','will','their','they','we','you','your','our','more','also','about','into','than','which']);
+
+    function countSyllables(w) {
+      w = w.toLowerCase().replace(/[^a-z]/g, '');
+      if (w.length <= 3) return 1;
+      w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+      const m = w.match(/[aeiouy]{1,2}/g);
+      return m ? m.length : 1;
+    }
+
+    function updateStats(text) {
+      const words = (text.match(/\b[a-zA-Z0-9'-]+\b/g) || []);
+      const sents = text.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 2);
+      document.getElementById('statWords').textContent = words.length;
+      document.getElementById('statTime').textContent = Math.max(1, Math.ceil(words.length / 220)) + ' min';
+      if (words.length > 5 && sents.length > 0) {
+        const syl = words.reduce((a, w) => a + countSyllables(w), 0);
+        const score = Math.max(0, Math.min(100, 206.835 - 1.015 * (words.length / sents.length) - 84.6 * (syl / words.length)));
+        const grade = score >= 70 ? 'Easy to Read' : (score >= 50 ? 'Standard' : 'Complex / Academic');
+        document.getElementById('statRead').textContent = `${score.toFixed(0)} / 100 (${grade})`;
+      } else {
+        document.getElementById('statRead').textContent = '-';
+      }
+    }
+
+    function summarise() {
+      const text = document.getElementById('srcText').value.trim();
+      updateStats(text);
+      const out = document.getElementById('sumOut');
+      if (!text) { out.textContent = 'Please paste some text first.'; return; }
+
+      const sentences = text.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 15);
+      if (sentences.length <= 1) { out.textContent = text; return; }
+
+      const freq = {};
+      (text.toLowerCase().match(/\b[a-z]{3,}\b/g) || []).forEach(w => {
+        if (!stopWords.has(w)) freq[w] = (freq[w] || 0) + 1;
+      });
+
+      const scored = sentences.map((s, idx) => {
+        const ws = (s.toLowerCase().match(/\b[a-z]{3,}\b/g) || []);
+        let sc = ws.reduce((sum, w) => sum + (freq[w] || 0), 0) / Math.max(1, Math.sqrt(ws.length));
+        if (idx === 0) sc *= 1.25;
+        return { s, idx, sc };
+      });
+
+      const count = Math.min(sentences.length, parseInt(document.getElementById('sumSentences').value, 10) || 3);
+      const top = scored.sort((a, b) => b.sc - a.sc).slice(0, count).sort((a, b) => a.idx - b.idx);
+      const style = document.getElementById('sumFormat').value;
+
+      if (style === 'bullets') {
+        out.innerHTML = '<ul style="padding-left:18px;margin:0;">' + top.map(x => `<li style="margin-bottom:8px;">${x.s}</li>`).join('') + '</ul>';
+      } else {
+        out.textContent = top.map(x => x.s).join(' ');
+      }
+    }
+
+    function copySum() {
+      navigator.clipboard.writeText(document.getElementById('sumOut').innerText);
+    }
+
+    function loadSample() {
+      document.getElementById('srcText').value = "Small businesses across the United Kingdom are rapidly adopting fast, mobile-first websites to capture local Google search traffic. Research shows that more than 78% of UK consumers check a company's website on their smartphone before calling or requesting a quote. Slow pages that take longer than three seconds to load lose over half of their mobile visitors immediately. By compressing images to WebP, removing render-blocking scripts, and adding clear structured data, UK businesses can significantly improve their Core Web Vitals and climb higher in organic search rankings. Investing in clean technical SEO delivers compounding traffic and lower customer acquisition costs compared to relying solely on paid advertising.";
+      summarise();
+    }
+
+    document.getElementById('sumSentences').addEventListener('input', e => {
+      document.getElementById('sentCountLbl').textContent = e.target.value;
+      if (document.getElementById('srcText').value.trim()) summarise();
+    });
+    document.getElementById('sumFormat').addEventListener('change', () => {
+      if (document.getElementById('srcText').value.trim()) summarise();
+    });
+    document.getElementById('srcText').addEventListener('input', e => updateStats(e.target.value));
+  </script>
+</body>
+</html>
