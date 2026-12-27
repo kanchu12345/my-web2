@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-27T17:07:58.724350+00:00",
+  "timestamp": "2026-12-27T17:21:58.553232+00:00",
   "key_configured": true,
   "status": "error",
-  "message": "All Gemini endpoints failed: HTTP 401: {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPP"
+  "message": "genlang/gemini-2.5-flash -> HTTP 404: {   \"error\": {     \"code\": 404,     \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your c | genlang/gemini-2.5-flash-lite -> HTTP 404: {   \"error\": {     \"code\": 404,     \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update y | genlang/gemini-2.0-flash -> HTTP "
 }
