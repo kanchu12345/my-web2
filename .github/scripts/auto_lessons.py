@@ -463,6 +463,7 @@ Return ONLY valid JSON with these exact keys:
 - "challenge": object with "question" (string), "options" (array of 4 strings), "answer" (integer 0-3), "explanation" (string)
 """
 
+    api_key = api_key.strip().strip('"').strip("'")
     payload_bytes = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -472,7 +473,28 @@ Return ONLY valid JSON with these exact keys:
         }
     }).encode("utf-8")
 
-    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    # Auto-discover active Gemini Flash models for this key
+    models = ["gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.0-flash", "gemini-2.5-flash"]
+    try:
+        mreq = urllib.request.Request(
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=50",
+            headers={"x-goog-api-key": api_key},
+            method="GET",
+        )
+        with urllib.request.urlopen(mreq, timeout=20) as mresp:
+            mdata = json.loads(mresp.read().decode("utf-8"))
+        disc = [
+            m.get("name", "").replace("models/", "")
+            for m in mdata.get("models", [])
+            if "generateContent" in m.get("supportedGenerationMethods", [])
+            and "gemini" in m.get("name", "") and "flash" in m.get("name", "")
+            and not any(x in m.get("name", "") for x in ("tts", "image", "audio"))
+        ]
+        disc.sort(reverse=True)
+        models = list(dict.fromkeys(disc + models))[:6]
+    except Exception:
+        pass
+
     endpoints = [
         (
             f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
@@ -480,10 +502,6 @@ Return ONLY valid JSON with these exact keys:
         )
         for m in models
     ]
-    endpoints.append((
-        "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
-        {"Content-Type": "application/json", "x-goog-api-key": api_key},
-    ))
 
     try:
         lesson = None

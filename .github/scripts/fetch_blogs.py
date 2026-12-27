@@ -424,8 +424,39 @@ CURATED_ORIGINAL_ARTICLES = [
 ]
 
 
+def discover_flash_models(api_key):
+    """Auto-discover active Gemini Flash models for this key via ListModels so model retirements never break the bot."""
+    defaults = ["gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.0-flash", "gemini-2.5-flash"]
+    try:
+        req = urllib.request.Request(
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=50",
+            headers={"x-goog-api-key": api_key},
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        discovered = []
+        for m in data.get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "gemini" in name and "flash" in name and "tts" not in name and "image" not in name and "audio" not in name:
+                discovered.append(name)
+        # Prefer newest version (e.g., gemini-3 / gemini-flash-latest) first
+        discovered.sort(key=lambda s: ("latest" not in s, s), reverse=True)
+        seen = set()
+        result = []
+        for m in discovered + defaults:
+            if m not in seen:
+                seen.add(m)
+                result.append(m)
+        return result[:6]
+    except Exception:
+        return defaults
+
+
 def call_gemini(api_key, prompt):
-    """Call Gemini cleanly — supports both new AQ.* Authorization keys and AIza* keys."""
+    """Call Gemini cleanly — auto-discovers active Flash models and supports AQ.* & AIza* keys."""
+    api_key = api_key.strip().strip('"').strip("'")
     payload_bytes = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -435,19 +466,14 @@ def call_gemini(api_key, prompt):
         },
     }).encode("utf-8")
 
-    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
-    endpoints = []
-    # Official Gemini API endpoint with x-goog-api-key works for both AQ.* and AIza* keys
-    for m in models:
-        endpoints.append((
+    models = discover_flash_models(api_key)
+    endpoints = [
+        (
             f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
             {"Content-Type": "application/json", "x-goog-api-key": api_key},
-        ))
-    # Vertex AI Express fallback
-    endpoints.append((
-        "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
-        {"Content-Type": "application/json", "x-goog-api-key": api_key},
-    ))
+        )
+        for m in models
+    ]
 
     api_key = api_key.strip().strip('"').strip("'")
     errors = []
