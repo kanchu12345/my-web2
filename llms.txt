@@ -1,0 +1,27 @@
+# Infinite Creative Web Design
+
+> Leading web design studio in Sri Lanka offering fast, mobile-first websites from Rs. 5,000 with free cloud hosting, PayHere e-commerce integration, and 14 free browser-based AI, PDF, and tax tools for USA, UK, Australia, and Canada.
+
+## Core Web Design Services (Sri Lanka & Worldwide)
+- [Homepage](https://infiniteweb.dev/): Overview of web design packages, 24+ verified live client projects, and instant WhatsApp quotes.
+- [Services](https://infiniteweb.dev/services.html): Custom business websites, vehicle rental & recovery portals, hotel booking engines, and PayHere e-commerce stores.
+- [Packages & Pricing](https://infiniteweb.dev/packages.html): Transparent one-time packages starting from Rs. 5,000 with free lifetime cloud hosting.
+- [Portfolio (24+ Live Projects)](https://infiniteweb.dev/portfolio.html): Verified client websites including Rescue 24 Sri Lanka, Thread & Stitch, Business Bay Sri Lanka, Lotus Ceylon Luxury Holidays, and Danan Car & Bike Rentals.
+- [Contact](https://infiniteweb.dev/contact.html): Direct WhatsApp (+94 78 971 4912) and email (infinitedesign768@gmail.com) consultation in Tangalle & Colombo, Sri Lanka.
+
+## Free Online AI, PDF, Image & Tax Tools (USA, UK, AU, CA & Global)
+- [Free Tools Hub](https://infiniteweb.dev/tools/): All 14 privacy-first, 100% browser-based tools.
+- [AI Background Remover](https://infiniteweb.dev/tools/ai-background-remover.html): On-device AI photo background eraser with transparent PNG downloads.
+- [AI Image to Text (OCR)](https://infiniteweb.dev/tools/ai-image-to-text-ocr.html): Extract editable text from screenshots and photos privately in-browser.
+- [AI Text Summariser](https://infiniteweb.dev/tools/ai-text-summariser.html): Instant NLP text summarisation and readability checker.
+- [Image Compressor & WebP Converter](https://infiniteweb.dev/tools/image-compressor.html): Compress and convert JPG, PNG, and WebP images.
+- [PDF to Word & Image to PDF](https://infiniteweb.dev/tools/pdf-to-word-converter.html): Private client-side PDF to .docx and image-to-PDF converter.
+- [Merge & Split PDF](https://infiniteweb.dev/tools/merge-split-pdf.html): Combine or extract PDF pages offline in your browser.
+- [QR Code Generator](https://infiniteweb.dev/tools/qr-code-generator.html): Permanent static QR codes for URLs, WiFi, and WhatsApp.
+- [US Sales Tax & Mortgage Calculator](https://infiniteweb.dev/tools/us-sales-tax-mortgage-calculator.html): US state sales tax and 30-year mortgage (PITI) calculator in USD.
+- [UK VAT Calculator](https://infiniteweb.dev/tools/uk-vat-calculator.html): Add or remove 20% and 5% UK HMRC VAT in GBP.
+- [UK Take-Home Pay Calculator](https://infiniteweb.dev/tools/uk-salary-calculator.html): HMRC Income Tax, National Insurance, pension, and Student Loan calculator.
+- [UK VAT Invoice Generator](https://infiniteweb.dev/tools/uk-invoice-generator.html): Free HMRC-compliant UK GBP invoice PDF maker.
+- [UK Mortgage & Stamp Duty (SDLT) Calculator](https://infiniteweb.dev/tools/uk-mortgage-stamp-duty-calculator.html): England & Northern Ireland SDLT and monthly mortgage calculator.
+- [Australia 10% GST & ATO Tax Calculator](https://infiniteweb.dev/tools/australia-gst-tax-calculator.html): Australian GST, Stage 3 income tax, and Superannuation calculator in AUD.
+- [Canada GST/HST & PST Calculator](https://infiniteweb.dev/tools/canada-gst-hst-calculator.html): Provincial sales tax calculator across all 13 Canadian provinces and territories in CAD.
