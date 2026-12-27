@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T17:07:28.348987+00:00",
+  "timestamp": "2026-12-27T17:07:58.724350+00:00",
   "key_configured": true,
   "status": "error",
   "message": "All Gemini endpoints failed: HTTP 401: {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPP"
