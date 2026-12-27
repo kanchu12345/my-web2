@@ -2711,10 +2711,12 @@ document.addEventListener('DOMContentLoaded', function() {
   loadAllBlogs();
   loadArticle();
   loadSettings();
-  const lnk = document.createElement('link');
-  lnk.rel = 'stylesheet';
-  lnk.href = rootPath() + 'css/additions.css';
-  document.head.appendChild(lnk);
+  if (!document.querySelector('link[href*="additions.css"]')) {
+    const lnk = document.createElement('link');
+    lnk.rel = 'stylesheet';
+    lnk.href = rootPath() + 'css/additions.css';
+    document.head.appendChild(lnk);
+  }
 });
 
 /* ── Footer Background Typing ───────────────────── */
@@ -3370,6 +3372,8 @@ function initPricingCarousel() {
     for (let i = 0; i < totalDots; i++) {
       const dot = document.createElement('div');
       dot.className = 'pricing-dot' + (i === currentIndex ? ' active' : '');
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
       dot.setAttribute('aria-label', 'Go to package ' + (i + 1));
       dot.onclick = () => {
         currentIndex = i;
@@ -3523,6 +3527,8 @@ function initPagesCarousel() {
     for (let i = 0; i < totalDots; i++) {
       const dot = document.createElement('div');
       dot.className = 'page-dot' + (i === currentIndex ? ' active' : '');
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
       dot.setAttribute('aria-label', 'Go to page card ' + (i + 1));
       dot.onclick = () => {
         currentIndex = i;

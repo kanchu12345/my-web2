@@ -105,6 +105,7 @@
     drawer.setAttribute('aria-modal', 'true');
     drawer.setAttribute('aria-label', 'Infinite AI Website Assistant');
     drawer.setAttribute('aria-hidden', 'true');
+    drawer.inert = true;
 
     drawer.innerHTML = `
       <div class="chatbot-header">
@@ -155,6 +156,7 @@
     // Event Handlers
     function openChat() {
       drawer.classList.add('open');
+      drawer.inert = false;
       drawer.setAttribute('aria-hidden', 'false');
       triggerBtn.setAttribute('aria-expanded', 'true');
       document.getElementById('chatbotInput').focus();
@@ -163,6 +165,7 @@
     function closeChat() {
       drawer.classList.remove('open');
       drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
       triggerBtn.setAttribute('aria-expanded', 'false');
       triggerBtn.focus();
     }

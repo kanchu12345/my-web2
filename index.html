@@ -12,7 +12,7 @@
   <meta name="geo.placename" content="Tangalle, Sri Lanka">
   <meta name="geo.position" content="6.0244;80.7941">
   <meta name="ICBM" content="6.0244, 80.7941">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https:;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -50,7 +50,8 @@
   <!-- Google Fonts & Stylesheets -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"></noscript>
   <style id="critical-css">
     :root {
       --bg: #f1f1f1; --bg-2: #ffffff; --bg-card: #ffffff;
@@ -95,10 +96,8 @@
     @media (max-width: 900px) { .nav-links, .nav-actions { display: none !important; } .nav-toggle { display: flex !important; } .trust-bar-wrapper { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .trust-bar-wrapper { grid-template-columns: 1fr; } .hero-business { padding-top: 100px; } }
   </style>
-  <link rel="preload" href="css/main.css?v=2026.5" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/main.css?v=2026.5"></noscript>
-  <link rel="preload" href="css/additions.css?v=2026.5" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/additions.css?v=2026.5"></noscript>
+  <link rel="stylesheet" href="css/main.css?v=2026.5">
+  <link rel="stylesheet" href="css/additions.css?v=2026.5">
 
   <!-- Google Analytics (GA4) loaded conditionally via js/components.js?v=2026.10 upon explicit cookie consent -->
 
@@ -1822,7 +1821,7 @@
 
             <!-- Synchronized Dropdown (Filtered to Category) -->
             <div class="calc-select-wrapper">
-              <select id="calcTier" class="calc-select-custom" onchange="onCalcSelectChange(this)">
+              <select id="calcTier" class="calc-select-custom" aria-label="Select Service Package Tier" onchange="onCalcSelectChange(this)">
                 <option value="0" data-name="No Package Selected" selected>-- Or select from dropdown (Rs. 0) --</option>
               </select>
               <div class="calc-select-arrow">
@@ -1841,7 +1840,7 @@
                 </div>
               </div>
               <div class="calc-select-wrapper">
-                <select id="calcExtraPages" class="calc-select-custom" onchange="calculateFullEstimate()">
+                <select id="calcExtraPages" class="calc-select-custom" aria-label="Select Extra Custom Pages" onchange="calculateFullEstimate()">
                   <option value="0">No Extra Pages (Included in Base Package)</option>
                   <option value="1">+1 Extra Page (+Rs. 1,500)</option>
                   <option value="2">+2 Extra Pages (+Rs. 3,000)</option>
