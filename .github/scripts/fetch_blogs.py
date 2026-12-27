@@ -491,25 +491,29 @@ def generate_gemini_article(articles):
         )
 
     prompt = f"""You are a senior futurist & editorial analyst for Infinite Creative (https://infiniteweb.dev).
-Write ONE fresh, viral-worthy, human-style **2027–2030 Future Prediction Briefing** (550-800 words) specifically for the category: **{target_cat}**.
+Write ONE deep, authoritative, magazine-grade, human-style **2027–2030 Future Prediction Briefing** (**950–1,300 words**) specifically for the category: **{target_cat}**.
 
 Do NOT repeat any existing title:
 {existing_titles}
 
-Signature format (make readers want to bookmark & share it):
-- Start with a sharp 2-sentence hook explaining why the next 12–36 months are a turning point.
-- Include an <h2> section titled "2027–2030 Prediction Scorecard" with 3–4 concrete bullet predictions, each starting with a realistic confidence rating and year (e.g., "<strong>85% Probability (2027) — ...</strong>", "<strong>65% Likely (2028–2029) — ...</strong>", "<strong>40% Wildcard (2030) — ...</strong>").
-- Include an <h2> section on "Who Wins &amp; What to Watch Next" with practical takeaways.
+Required Magazine Structure (make readers want to bookmark & share it):
+1. Opening hook (<p>...</p>): 2–3 sharp sentences explaining why the next 12–36 months are a turning point.
+2. Executive Summary Box: <div style="background:#f0fdf4;border-left:4px solid #04AA6D;border-radius:10px;padding:16px 20px;margin:20px 0;"> with 3 punchy bullet takeaways.
+3. <h2>2027–2030 Prediction Scorecard</h2>: 4 concrete bullet predictions, each starting with a realistic confidence rating and year (e.g., "<strong>85% Probability (2027) — ...</strong>", "<strong>65% Likely (2028–2029) — ...</strong>", "<strong>40% Wildcard (2030) — ...</strong>").
+4. <h2>Forecast &amp; Comparison Matrix</h2>: A clean HTML <table> (wrapped in <div style="overflow-x:auto;">) comparing 2026 Baseline vs 2027–2028 Milestone vs 2030 Outlook vs Confidence %.
+5. <h2>Regional Impact (UK, USA, Europe, Australia &amp; South Asia)</h2>: 2 thoughtful paragraphs analyzing how different regions are affected.
+6. <h2>Practical Playbook: What You Should Do Next</h2>: 4 numbered actionable steps (<ol><li>...</li></ol>).
+7. <h2>Frequently Asked Questions</h2>: 3 sharp Q&amp;As (<h3>Question</h3><p>Answer</p>).
 
 Strict rules:
-- Write like a sharp human journalist/economist (MIT Technology Review / Economist tone): crisp, analytical, engaging, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
+- Write like a sharp human journalist/economist (MIT Technology Review / The Economist tone): crisp, analytical, engaging, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
 {safety_note}
-- Use clean semantic HTML in body_html (<p>, <h2>, <ul>, <li>, <strong>, <code>). No <html> or <body> wrapper tags.
+- Use clean semantic HTML in body_html (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <div>, <strong>, <code>). No <html> or <body> wrapper tags.
 - Include 1 natural internal link to either tools/index.html, services.html, or packages.html where relevant.
 - Return ONLY valid JSON with exact keys:
   "title" (string, intriguing & under 78 chars, e.g. "2027–2030 ... Predictions: ..."),
   "description" (string, 120-165 chars),
-  "body_html" (string, clean HTML)
+  "body_html" (string, clean HTML, at least 900 words)
 """
 
     try:
@@ -545,25 +549,25 @@ Strict rules:
 def main():
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    existing_ai = []
+    existing_by_id = {}
     if os.path.exists(OUTPUT_FILE):
         try:
             with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
                 old = json.load(f)
             for art in old.get("articles", []):
-                # Keep previously Gemini-generated original articles (ic_ai_*)
-                if str(art.get("id", "")).startswith("ic_ai_") and art.get("category") in CATEGORY_IMAGES:
-                    existing_ai.append(art)
+                # Preserve all existing Infinite Creative original articles (including enriched deep-dives & AI posts)
+                if str(art.get("id", "")).startswith("ic_") and art.get("category") in CATEGORY_IMAGES:
+                    existing_by_id[art["id"]] = art
         except Exception:
-            existing_ai = []
+            existing_by_id = {}
 
-    by_id = {}
-    for art in existing_ai:
-        by_id[art["id"]] = art
+    by_id = dict(existing_by_id)
     for art in CURATED_ORIGINAL_ARTICLES:
-        entry = dict(art)
-        entry["fetched_at"] = now_iso
-        by_id[entry["id"]] = entry
+        # Only insert if missing or if existing copy is shorter than curated copy
+        if art["id"] not in by_id or len(by_id[art["id"]].get("body_html", "")) < len(art["body_html"]):
+            entry = dict(art)
+            entry["fetched_at"] = now_iso
+            by_id[art["id"]] = entry
 
     articles = list(by_id.values())
 
