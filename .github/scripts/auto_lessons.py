@@ -9,6 +9,7 @@ import os
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -463,23 +464,28 @@ Return ONLY valid JSON with these exact keys:
 """
 
     payload_bytes = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.7,
+            "maxOutputTokens": 3072,
             "responseMimeType": "application/json"
         }
     }).encode("utf-8")
 
-    endpoints = [
-        (
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-            {"Content-Type": "application/json", "x-goog-api-key": api_key},
-        ),
-        (
-            f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}",
-            {"Content-Type": "application/json"},
-        ),
-    ]
+    models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"]
+    endpoints = []
+    if api_key.startswith("AQ."):
+        for m in models:
+            endpoints.append((
+                f"https://aiplatform.googleapis.com/v1/publishers/google/models/{m}:generateContent",
+                {"Content-Type": "application/json", "x-goog-api-key": api_key},
+            ))
+    else:
+        for m in models:
+            endpoints.append((
+                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                {"Content-Type": "application/json", "x-goog-api-key": api_key},
+            ))
 
     try:
         lesson = None
@@ -487,11 +493,17 @@ Return ONLY valid JSON with these exact keys:
         for url, headers in endpoints:
             try:
                 req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
-                with urllib.request.urlopen(req, timeout=45) as resp:
+                with urllib.request.urlopen(req, timeout=60) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
-                text = raw["candidates"][0]["content"]["parts"][0]["text"]
+                text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+                text = re.sub(r"^```(?:json)?\s*", "", text)
+                text = re.sub(r"\s*```$", "", text)
                 lesson = json.loads(text)
                 break
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")[:240]
+                print(f"DEBUG: Tutorial endpoint HTTP {exc.code}: {err_body}")
+                last_err = f"HTTP {exc.code}: {err_body}"
             except Exception as exc:
                 last_err = exc
         if lesson is None:

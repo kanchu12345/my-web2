@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -424,36 +425,61 @@ CURATED_ORIGINAL_ARTICLES = [
 
 
 def call_gemini(api_key, prompt):
-    """Call Gemini 2.5 Flash cleanly (supports both AI Studio AIza... and AQ... auth keys)."""
+    """Call Gemini cleanly — supports both Vertex AI Express (AQ.*) and AI Studio (AIza*) keys."""
     payload_bytes = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.75,
+            "maxOutputTokens": 4096,
             "responseMimeType": "application/json",
         },
     }).encode("utf-8")
 
-    # Try Generative Language API first (x-goog-api-key header works cleanly for standard & express keys)
-    endpoints = [
-        (
+    models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"]
+    endpoints = []
+    if api_key.startswith("AQ."):
+        # Vertex AI Express Mode key -> try aiplatform.googleapis.com first
+        for m in models:
+            endpoints.append((
+                f"https://aiplatform.googleapis.com/v1/publishers/google/models/{m}:generateContent",
+                {"Content-Type": "application/json", "x-goog-api-key": api_key},
+            ))
+        endpoints.append((
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
             {"Content-Type": "application/json", "x-goog-api-key": api_key},
-        ),
-        (
-            f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}",
-            {"Content-Type": "application/json"},
-        ),
-    ]
+        ))
+    else:
+        for m in models:
+            endpoints.append((
+                f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                {"Content-Type": "application/json", "x-goog-api-key": api_key},
+            ))
+        endpoints.append((
+            "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+            {"Content-Type": "application/json", "x-goog-api-key": api_key},
+        ))
 
     last_err = None
     for url, headers in endpoints:
         try:
             req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
-            text = raw["candidates"][0]["content"]["parts"][0]["text"]
+            text = raw["candidates"][0]["content"]["parts"][0]["text"].strip()
+            # Strip accidental markdown code fences if present
+            text = re.sub(r"^```(?:json)?\s*", "", text)
+            text = re.sub(r"\s*```$", "", text)
             return json.loads(text)
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace")[:260]
+            except Exception:
+                pass
+            print(f"DEBUG: Endpoint {url.split('/models/')[-1]} HTTP {exc.code}: {err_body}")
+            last_err = f"HTTP {exc.code}: {err_body}"
         except Exception as exc:
+            print(f"DEBUG: Endpoint {url.split('/models/')[-1]} error: {exc}")
             last_err = exc
     raise RuntimeError(f"All Gemini endpoints failed: {last_err}")
 
@@ -587,6 +613,9 @@ def main():
     if new_art and new_art["id"] not in by_id:
         articles.insert(0, new_art)
         print(f"PUBLISHED NEW ARTICLE [{new_art['category']}]: {new_art['title']}")
+    elif os.path.exists(OUTPUT_FILE) and len(by_id) == len(existing_by_id):
+        print("INFO: No new article generated; leaving data/blogs.json unchanged.")
+        return
 
     articles = articles[:MAX_ARTICLES]
 
