@@ -56,7 +56,8 @@
     "description": "Enterprise agricultural technology & electric fencing engineering portal with interactive quote generator and bilingual catalog.",
     "bg": "#0b1329",
     "featured": true,
-    "featuredOrder": 5
+    "featuredOrder": 5,
+    "image": "images/projects/versells-lanka.webp"
   },
   {
     "title": "Tropica Flavours",
@@ -75,7 +76,8 @@
     "description": "Bespoke Sri Lanka island tours, wildlife safari itineraries, and instant private chauffeur booking with seamless mobile workflows.",
     "bg": "#042f2e",
     "featured": true,
-    "featuredOrder": 7
+    "featuredOrder": 7,
+    "image": "images/projects/gps-lanka-travels.webp"
   },
   {
     "title": "Centennial Leo Club",
@@ -94,7 +96,8 @@
     "description": "Cultural heritage round-tours, luxury hotel reservations, and custom Sri Lanka vacation packages optimized for global tourists.",
     "bg": "#14532d",
     "featured": true,
-    "featuredOrder": 9
+    "featuredOrder": 9,
+    "image": "images/projects/dd-lanka-tours.webp"
   },
   {
     "title": "Hiri Surf School",
@@ -103,7 +106,8 @@
     "description": "Premier surf school and tropical resort booking platform in Hiriketiya, Sri Lanka with custom booking workflows and lesson schedules.",
     "bg": "#0284c7",
     "featured": true,
-    "featuredOrder": 10
+    "featuredOrder": 10,
+    "image": "images/projects/hiri-surf-school.webp"
   },
   {
     "title": "Zap Ceylon",
@@ -112,7 +116,8 @@
     "description": "Premier diversified Sri Lankan conglomerate portal spanning global trade, Ceylon gems & spices, construction, finance, and digital innovation.",
     "bg": "#0f172a",
     "featured": false,
-    "featuredOrder": 7
+    "featuredOrder": 7,
+    "image": "images/projects/zap-ceylon.webp"
   },
   {
     "title": "VeloCharts",
@@ -121,7 +126,8 @@
     "description": "Next-generation financial market charting platform, real-time crypto & stock analytics, and automated trading algorithms.",
     "bg": "#042f2e",
     "featured": false,
-    "featuredOrder": 8
+    "featuredOrder": 8,
+    "image": "images/projects/velocharts.webp"
   },
   {
     "title": "Hela Invest",
@@ -130,7 +136,8 @@
     "description": "Premier Sri Lankan investment advisory portal, wealth growth management, and financial project funding platform.",
     "bg": "#1e1b4b",
     "featured": false,
-    "featuredOrder": 9
+    "featuredOrder": 9,
+    "image": "images/projects/hela-invest.webp"
   },
   {
     "title": "Tourio LK",
@@ -139,7 +146,8 @@
     "description": "Comprehensive Sri Lanka travel booking platform, custom vacation packages, hotel stays, and curated adventure tours.",
     "bg": "#042f2e",
     "featured": false,
-    "featuredOrder": 10
+    "featuredOrder": 10,
+    "image": "images/projects/tourio-lk.webp"
   },
   {
     "title": "Many To One AMS",
@@ -148,7 +156,8 @@
     "description": "Enterprise Association Management Software (AMS) platform engineered for non-profit organizations and member institutions.",
     "bg": "#0f172a",
     "featured": false,
-    "featuredOrder": 11
+    "featuredOrder": 11,
+    "image": "images/projects/many-to-one-ams.webp"
   },
   {
     "title": "Shanthi Weda Madhura",
@@ -157,7 +166,8 @@
     "description": "Traditional Sri Lankan Ayurvedic hospital, medicinal wellness retreats, and international patient booking.",
     "bg": "#064e3b",
     "featured": false,
-    "featuredOrder": 12
+    "featuredOrder": 12,
+    "image": "images/projects/shanthi-weda-madhura.webp"
   },
   {
     "title": "Perx Lanka",
@@ -166,7 +176,8 @@
     "description": "Specialized industrial engineering, equipment supply, and corporate enterprise solutions in Sri Lanka.",
     "bg": "#1e3a8a",
     "featured": false,
-    "featuredOrder": 13
+    "featuredOrder": 13,
+    "image": "images/projects/perx-lanka.webp"
   },
   {
     "title": "Lanka Sunrays",
@@ -175,7 +186,8 @@
     "description": "Solar water pumping solutions & solar engineering store with PayHere checkout and export catalog.",
     "bg": "#1c1917",
     "featured": false,
-    "featuredOrder": 14
+    "featuredOrder": 14,
+    "image": "images/projects/lanka-sunrays.webp"
   },
   {
     "title": "Nations Trust Holdings",
@@ -184,7 +196,8 @@
     "description": "Global migration consultancy, UK wealth management, and overseas education advisory portal.",
     "bg": "#1e1b4b",
     "featured": false,
-    "featuredOrder": 15
+    "featuredOrder": 15,
+    "image": "images/projects/nations-trust-holdings.webp"
   },
   {
     "title": "Enlyt Partners",
@@ -193,7 +206,8 @@
     "description": "Executive leadership consulting, organizational excellence, and business transformation architecture.",
     "bg": "#0f172a",
     "featured": false,
-    "featuredOrder": 16
+    "featuredOrder": 16,
+    "image": "images/projects/enlyt-partners.webp"
   },
   {
     "title": "VITES Secure Auth 2026",
@@ -202,7 +216,8 @@
     "description": "Advanced cryptographic biometric and OTP authentication portal with 256-bit security.",
     "bg": "#1e293b",
     "featured": false,
-    "featuredOrder": 17
+    "featuredOrder": 17,
+    "image": "images/projects/vites-secure-auth-2026.webp"
   },
   {
     "title": "VITES Cloud Platform",
@@ -211,7 +226,8 @@
     "description": "High-availability cloud computing and microservices management console.",
     "bg": "#0f172a",
     "featured": false,
-    "featuredOrder": 18
+    "featuredOrder": 18,
+    "image": "images/projects/vites-cloud-platform.webp"
   },
   {
     "title": "Suresh Senanayake Physics",
@@ -220,6 +236,7 @@
     "description": "Premier A/L & O/L Physics tuition platform in Gampaha by Suresh Senanayake with bilingual theory modules, syllabus past papers, and student enrollments.",
     "bg": "#0f172a",
     "featured": false,
-    "featuredOrder": 19
+    "featuredOrder": 19,
+    "image": "images/projects/suresh-senanayake-physics.webp"
   }
 ]

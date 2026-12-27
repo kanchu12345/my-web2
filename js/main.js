@@ -279,6 +279,7 @@ function getDemoProjects(){
       "title": "Zap Ceylon",
       "category": "Conglomerate & Global Trade",
       "url": "https://kanchu12345.github.io/ZAP-CEYLON-/",
+      "image": "images/projects/zap-ceylon.webp",
       "description": "Premier diversified Sri Lankan conglomerate portal spanning global trade, Ceylon gems & spices, construction, finance, and digital innovation.",
       "bg": "#0f172a",
       "featured": true,
@@ -288,6 +289,7 @@ function getDemoProjects(){
       "title": "Hiri Surf School (Hiriketiya)",
       "category": "Tourism & Beach Academy",
       "url": "https://hirisurfschool.com/",
+      "image": "images/projects/hiri-surf-school.webp",
       "description": "Premier surf school and tropical resort booking platform in Hiriketiya, Sri Lanka with custom booking workflows.",
       "bg": "#0284c7",
       "featured": true,
@@ -297,6 +299,7 @@ function getDemoProjects(){
       "title": "VeloCharts",
       "category": "FinTech & Market Analytics",
       "url": "https://velocharts.com/?v=2",
+      "image": "images/projects/velocharts.webp",
       "description": "Next-generation financial market charting platform, real-time crypto & stock analytics, and automated trading algorithms.",
       "bg": "#042f2e",
       "featured": true,
@@ -306,6 +309,7 @@ function getDemoProjects(){
       "title": "Hela Invest",
       "category": "Finance & Investment Advisory",
       "url": "https://helainvest.com/",
+      "image": "images/projects/hela-invest.webp",
       "description": "Premier Sri Lankan investment advisory portal, wealth growth management, and financial project funding platform.",
       "bg": "#1e1b4b",
       "featured": true,
@@ -315,6 +319,7 @@ function getDemoProjects(){
       "title": "Tourio LK",
       "category": "Travel & Destination Booking",
       "url": "https://tourio.lk/",
+      "image": "images/projects/tourio-lk.webp",
       "description": "Comprehensive Sri Lanka travel booking platform, custom vacation packages, hotel stays, and curated adventure tours.",
       "bg": "#042f2e",
       "featured": true,
@@ -324,6 +329,7 @@ function getDemoProjects(){
       "title": "Many To One AMS",
       "category": "Corporate Association Platform",
       "url": "https://manytooneams.com/",
+      "image": "images/projects/many-to-one-ams.webp",
       "description": "Enterprise Association Management Software (AMS) platform engineered for non-profit organizations and member institutions.",
       "bg": "#0f172a",
       "featured": true,
@@ -333,6 +339,7 @@ function getDemoProjects(){
       "title": "Shanthi Weda Madhura",
       "category": "Ayurveda & Luxury Wellness",
       "url": "https://shanthiwedamadura.com",
+      "image": "images/projects/shanthi-weda-madhura.webp",
       "description": "Traditional Sri Lankan Ayurvedic hospital, medicinal wellness retreats, and international patient booking.",
       "bg": "#064e3b"
     },
@@ -340,6 +347,7 @@ function getDemoProjects(){
       "title": "Versells Lanka",
       "category": "Corporate Web App",
       "url": "https://versellslanka.com",
+      "image": "images/projects/versells-lanka.webp",
       "description": "Enterprise agricultural technology & electric fencing engineering portal with interactive quote generator.",
       "bg": "#0b1329"
     },
@@ -347,6 +355,7 @@ function getDemoProjects(){
       "title": "Perx Lanka",
       "category": "Corporate & Engineering Solutions",
       "url": "http://perxlanka.com/",
+      "image": "images/projects/perx-lanka.webp",
       "description": "Specialized industrial engineering, equipment supply, and corporate enterprise solutions in Sri Lanka.",
       "bg": "#1e3a8a"
     },
@@ -354,6 +363,7 @@ function getDemoProjects(){
       "title": "Lanka Sunrays",
       "category": "E-commerce & Export",
       "url": "https://lankasunrays.lk",
+      "image": "images/projects/lanka-sunrays.webp",
       "description": "Solar water pumping solutions & solar engineering store with PayHere checkout and export catalog.",
       "bg": "#1c1917"
     },
@@ -361,6 +371,7 @@ function getDemoProjects(){
       "title": "Centennial Leo Club",
       "category": "Non-Profit Community",
       "url": "https://richmondleos.org",
+      "image": "images/projects/richmond-leos.webp",
       "description": "Official community platform for youth leadership, projects, and district news for Richmond College Leos.",
       "bg": "#172554"
     },
@@ -368,6 +379,7 @@ function getDemoProjects(){
       "title": "Nations Trust Holdings",
       "category": "Finance & UK Investment",
       "url": "https://nationstrustholdingslondon.com",
+      "image": "images/projects/nations-trust-holdings.webp",
       "description": "Global migration consultancy, UK wealth management, and overseas education advisory portal.",
       "bg": "#1e1b4b"
     },
@@ -375,6 +387,7 @@ function getDemoProjects(){
       "title": "Enlyt Partners",
       "category": "Strategic Consulting",
       "url": "https://enlytpartners.com",
+      "image": "images/projects/enlyt-partners.webp",
       "description": "Executive leadership consulting, organizational excellence, and business transformation architecture.",
       "bg": "#0f172a"
     },
@@ -382,6 +395,7 @@ function getDemoProjects(){
       "title": "GPS Lanka Travels",
       "category": "Travel & Tourism",
       "url": "https://gpslankatravels.com",
+      "image": "images/projects/gps-lanka-travels.webp",
       "description": "Bespoke Sri Lanka island tours, wildlife safari itineraries, and instant private chauffeur booking.",
       "bg": "#042f2e"
     },
@@ -389,6 +403,7 @@ function getDemoProjects(){
       "title": "Tropica Flavours",
       "category": "FMCG & Brand",
       "url": "https://tropicaflavours.com",
+      "image": "images/projects/tropica-flavours.webp",
       "description": "Pure Ceylon spice exports, certified organic vanilla, and worldwide wholesale distributor network.",
       "bg": "#312e81"
     },
@@ -396,6 +411,7 @@ function getDemoProjects(){
       "title": "DD Lanka Tours",
       "category": "Destination Travel",
       "url": "https://ddlankatours.lk/",
+      "image": "images/projects/dd-lanka-tours.webp",
       "description": "Cultural heritage round-tours, luxury hotel reservations, and custom Sri Lanka vacation packages.",
       "bg": "#14532d"
     },
@@ -403,6 +419,7 @@ function getDemoProjects(){
       "title": "VITES Secure Auth 2026",
       "category": "Cybersecurity Web App",
       "url": "https://kanchu12345.github.io/VITES/vites-secure-auth-2026.html",
+      "image": "images/projects/vites-secure-auth-2026.webp",
       "description": "Advanced cryptographic biometric and OTP authentication portal with 256-bit security.",
       "bg": "#1e293b"
     },
@@ -410,6 +427,7 @@ function getDemoProjects(){
       "title": "VITES Cloud Platform",
       "category": "Cloud Infrastructure",
       "url": "https://kanchu12345.github.io/VITES/",
+      "image": "images/projects/vites-cloud-platform.webp",
       "description": "High-availability cloud computing and microservices management console.",
       "bg": "#0f172a"
     }
