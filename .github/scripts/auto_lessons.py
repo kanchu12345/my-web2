@@ -7,7 +7,10 @@ Purpose: Automatically expands and enriches the Infinite Academy tutorials datab
 
 import os
 import json
+import re
 import sys
+import urllib.request
+from datetime import datetime, timezone
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -404,10 +407,110 @@ def build_curriculum():
         ]
     }
 
+def load_existing_lessons(js_path):
+    """Preserve previously AI-published lessons already saved in data/w3-tutorials.js."""
+    if not os.path.exists(js_path):
+        return {}
+    try:
+        raw = open(js_path, 'r', encoding='utf-8').read()
+        m = re.search(r'window\.ACADEMY_COURSES\s*=\s*(\{.*?\n\});', raw, re.S)
+        if not m:
+            return {}
+        data = json.loads(m.group(1))
+        existing = {}
+        for track_key, track_obj in data.items():
+            lessons = []
+            for sec in track_obj.get('sections', []):
+                lessons.extend(sec.get('lessons', []))
+            existing[track_key] = lessons
+        return existing
+    except Exception:
+        return {}
+
+
+def generate_gemini_lesson(track_key, track_name, existing_titles):
+    """
+    When GEMINI_API_KEY is set in GitHub Secrets, generates 1 brand-new,
+    original, human-style interactive coding tutorial with live code + quiz.
+    """
+    api_key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not api_key:
+        print("INFO: GEMINI_API_KEY not set — keeping curated interactive tutorials.")
+        return None
+
+    existing_str = "\n".join(f"- {t}" for t in existing_titles)
+    is_web_preview = track_key in ("html", "css", "js")
+    code_hint = (
+        "Complete self-contained dark-themed HTML document (<!DOCTYPE html>...) that renders a clean interactive preview in an iframe."
+        if is_web_preview
+        else f"Clean, practical, real-world {track_name} code snippet (10-22 lines) with helpful comments."
+    )
+
+    prompt = f"""You are a senior software engineer & coding mentor at Infinite Creative Academy (https://infiniteweb.dev).
+Create ONE brand-new, engaging, human-style interactive coding tutorial for the **{track_name}** track.
+
+Do NOT repeat any of these existing lessons:
+{existing_str}
+
+Return ONLY valid JSON with these exact keys:
+- "title": short practical lesson title (under 60 chars)
+- "readTime": e.g. "5 min read"
+- "summary": 1-sentence practical summary (under 140 chars)
+- "content": clean HTML (<p class='lead'>...</p> plus a <div class='pro-tip-card'><div class='pro-tip-header'><span class='pro-badge'>💡 Agency Pro Tip</span><strong>...</strong></div><p>...</p></div>). Sound like a real human engineer, no AI clichés.
+- "code": {code_hint}
+- "keyTakeaways": array of 2-3 concise bullet strings
+- "challenge": object with "question" (string), "options" (array of 4 strings), "answer" (integer 0-3), "explanation" (string)
+"""
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.7,
+            "responseMimeType": "application/json"
+        }
+    }
+
+    try:
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        text = raw["candidates"][0]["content"]["parts"][0]["text"]
+        lesson = json.loads(text)
+
+        # Strict schema validation so tutorials.html can never break
+        ch = lesson.get("challenge", {})
+        if (
+            not lesson.get("title")
+            or not lesson.get("content")
+            or not lesson.get("code")
+            or not isinstance(lesson.get("keyTakeaways"), list)
+            or not isinstance(ch.get("options"), list)
+            or len(ch.get("options", [])) != 4
+            or not isinstance(ch.get("answer"), int)
+            or not (0 <= ch["answer"] <= 3)
+        ):
+            print("WARN: Generated tutorial failed schema validation; skipping.")
+            return None
+
+        slug = re.sub(r'[^a-z0-9]+', '_', lesson['title'].lower()).strip('_')[:32]
+        lesson["id"] = f"{track_key}_ai_{slug}_{datetime.now(timezone.utc).strftime('%Y%m%d')}"
+        return lesson
+    except Exception as exc:
+        print(f"WARN: Gemini tutorial generation skipped ({exc})")
+        return None
+
+
 def sync_tutorials():
     js_path = os.path.join(os.getcwd(), 'data', 'w3-tutorials.js')
     curriculum = build_curriculum()
-    
+    existing_by_track = load_existing_lessons(js_path)
+
     courses_meta = {
         "html": {"name": "HTML5", "icon": "🌐", "tagline": "Modern Web Structure & Semantics", "badge": "Frontend Core", "color": "#04AA6D"},
         "css": {"name": "CSS3", "icon": "🎨", "tagline": "Modern UI Engineering & Responsive Layouts", "badge": "Styling & Motion", "color": "#264DE4"},
@@ -419,9 +522,32 @@ def sync_tutorials():
         "git": {"name": "Git", "icon": "🌿", "tagline": "Distributed Version Control & GitHub Workflows", "badge": "DevOps", "color": "#F05032"}
     }
 
+    # Merge curated base lessons + any previously AI-generated lessons
+    merged = {}
+    for track_key in courses_meta:
+        base = list(curriculum.get(track_key, []))
+        seen_ids = {l['id'] for l in base}
+        for prev in existing_by_track.get(track_key, []):
+            if prev.get('id') and prev['id'] not in seen_ids:
+                base.append(prev)
+                seen_ids.add(prev['id'])
+        merged[track_key] = base[:12]
+
+    # Auto-publish 1 fresh lesson into the track with the fewest lessons (when GEMINI_API_KEY is set)
+    target_track = min(courses_meta.keys(), key=lambda k: len(merged[k]))
+    if len(merged[target_track]) < 12:
+        new_lesson = generate_gemini_lesson(
+            target_track,
+            courses_meta[target_track]["name"],
+            [l["title"] for l in merged[target_track]]
+        )
+        if new_lesson and new_lesson["id"] not in {l["id"] for l in merged[target_track]}:
+            merged[target_track].append(new_lesson)
+            print(f"PUBLISHED NEW TUTORIAL ({target_track.upper()}): {new_lesson['title']}")
+
     full_academy_data = {}
     for track_key, meta in courses_meta.items():
-        lessons = curriculum.get(track_key, [])
+        lessons = merged.get(track_key, [])
         full_academy_data[track_key] = {
             "name": meta["name"],
             "icon": meta["icon"],
@@ -446,7 +572,8 @@ window.W3_TUTORIALS = window.ACADEMY_COURSES;
     with open(js_path, 'w', encoding='utf-8') as f:
         f.write(js_content)
 
-    print(f"SUCCESS: Synchronized {len(full_academy_data)} programming tracks and full lessons database!")
+    total = sum(len(v["sections"][0]["lessons"]) for v in full_academy_data.values())
+    print(f"SUCCESS: Synchronized {len(full_academy_data)} programming tracks ({total} interactive lessons)!")
 
 if __name__ == '__main__':
     sync_tutorials()
