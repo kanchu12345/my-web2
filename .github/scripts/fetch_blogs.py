@@ -26,6 +26,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from io import BytesIO
 
@@ -456,10 +457,125 @@ def discover_flash_models(api_key):
         return defaults
 
 
+def _fetch_rss_headlines(url, limit=6):
+    """Fetch fresh headline titles + pubDate from an RSS feed (research signals only — zero article copying)."""
+    items = []
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 InfiniteIntelligenceBot/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+        for item in root.findall(".//item")[:limit]:
+            title = (item.findtext("title") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()[:22]
+            if title:
+                items.append(f"- [{pub}] {title}" if pub else f"- {title}")
+    except Exception as exc:
+        print(f"DEBUG: RSS signal skip ({url[:45]}): {exc}")
+    return items
+
+
+def _fetch_usgs_quakes(limit=5):
+    """Fetch live M4.5+ global earthquakes from official USGS GeoJSON feed (last 7 days)."""
+    items = []
+    try:
+        url = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 InfiniteIntelligenceBot/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        feats = sorted(
+            data.get("features", []),
+            key=lambda f: float((f.get("properties") or {}).get("mag") or 0),
+            reverse=True,
+        )[:limit]
+        for f in feats:
+            p = f.get("properties") or {}
+            mag = p.get("mag")
+            place = p.get("place")
+            tsunami = " [TSUNAMI ALERT]" if p.get("tsunami") else ""
+            if place:
+                items.append(f"- [USGS M{mag}] {place}{tsunami}")
+    except Exception as exc:
+        print(f"DEBUG: USGS signal skip: {exc}")
+    return items
+
+
+def fetch_live_signals(target_cat):
+    """
+    Gather live real-world research signals (last 48h–7d) for the target category.
+    Purely headlines & official USGS/GDACS alert summaries so Gemini forecasts based on
+    ACTUAL current global events + historical patterns (zero copying).
+    """
+    gnews = lambda q: f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
+    signals = []
+
+    if target_cat == "World Politics":
+        signals += _fetch_rss_headlines(gnews("geopolitics diplomacy sanctions military tension when:3d"), 6)
+        signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/news/world/rss.xml", 5)
+    elif target_cat == "Defense & Aerospace":
+        signals += _fetch_rss_headlines(gnews("naval deployment defense aerospace conflict strategy when:3d"), 6)
+        signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/news/world/rss.xml", 4)
+    elif target_cat == "Climate & Hazards":
+        signals += _fetch_usgs_quakes(5)
+        signals += _fetch_rss_headlines("https://www.gdacs.org/xml/rss.xml", 5)
+        signals += _fetch_rss_headlines(gnews("cyclone monsoon flood landslide weather warning when:3d"), 4)
+    elif target_cat == "AI Forecast":
+        signals += _fetch_rss_headlines(gnews("artificial intelligence model release AI agents robotics when:3d"), 7)
+    elif target_cat == "Tech Forecast":
+        signals += _fetch_rss_headlines(gnews("semiconductor chip quantum smartphone technology launch when:3d"), 7)
+    elif target_cat == "Vehicles & EVs":
+        signals += _fetch_rss_headlines(gnews("electric vehicle battery autonomous car launch when:3d"), 7)
+    elif target_cat == "Finance & Tools":
+        signals += _fetch_rss_headlines(gnews("UK tax interest rates US economy mortgage inflation when:3d"), 6)
+    else:
+        signals += _fetch_rss_headlines(gnews("web development Google SEO Core Web Vitals CSS when:7d"), 6)
+
+    # Deduplicate while preserving order
+    seen = set()
+    clean = []
+    for s in signals:
+        if s not in seen:
+            seen.add(s)
+            clean.append(s)
+    return "\n".join(clean[:12])
+
+
+def _extract_json_object(text):
+    """Robustly extract a JSON object even if grounded response includes surrounding text or fences."""
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text)
+    text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except Exception:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(text[start : end + 1])
+        raise
+
+
 def call_gemini(api_key, prompt):
-    """Call Gemini cleanly — auto-discovers active Flash models and supports AQ.* & AIza* keys."""
+    """
+    Call Gemini cleanly — auto-discovers active Flash models, tries live Google Search
+    grounding first so forecasts reflect TODAY's real world events, and falls back to
+    strict JSON mode seamlessly.
+    """
     api_key = api_key.strip().strip('"').strip("'")
-    payload_bytes = json.dumps({
+    models = discover_flash_models(api_key)
+
+    # Payload 1: Live Google Search Grounding enabled (verifies real breaking news!)
+    grounded_payload = json.dumps({
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {
+            "temperature": 0.7,
+            "maxOutputTokens": 8192,
+        },
+    }).encode("utf-8")
+
+    # Payload 2: Strict JSON fallback (still fed our live RSS + USGS + GDACS signals!)
+    strict_payload = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.75,
@@ -468,48 +584,41 @@ def call_gemini(api_key, prompt):
         },
     }).encode("utf-8")
 
-    models = discover_flash_models(api_key)
-    endpoints = [
-        (
-            f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-            {"Content-Type": "application/json", "x-goog-api-key": api_key},
-        )
-        for m in models
-    ]
-
-    api_key = api_key.strip().strip('"').strip("'")
     errors = []
-    for url, headers in endpoints:
-        headers = dict(headers)
-        headers["x-goog-api-key"] = api_key
-        tag = ("aiplatform/" if "aiplatform" in url else "genlang/") + url.split("/models/")[-1].split(":")[0]
-        try:
-            req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
-            parts = raw["candidates"][0]["content"]["parts"]
-            text = ""
-            for p in parts:
-                if "text" in p and not p.get("thought"):
-                    text = p["text"].strip()
-            if not text and parts:
-                text = parts[-1].get("text", "").strip()
-            text = re.sub(r"^```(?:json)?\s*", "", text)
-            text = re.sub(r"\s*```$", "", text)
-            return json.loads(text)
-        except urllib.error.HTTPError as exc:
-            err_body = ""
+    for m in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+        headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
+        for mode_name, payload_bytes in (("grounded", grounded_payload), ("json", strict_payload)):
+            tag = f"{m}/{mode_name}"
             try:
-                err_body = exc.read().decode("utf-8", errors="replace").replace("\n", " ")[:140]
-            except Exception:
-                pass
-            msg = f"{tag} -> HTTP {exc.code}: {err_body}"
-            print("DEBUG:", msg)
-            errors.append(msg)
-        except Exception as exc:
-            msg = f"{tag} -> {str(exc)[:120]}"
-            print("DEBUG:", msg)
-            errors.append(msg)
+                req = urllib.request.Request(url, data=payload_bytes, headers=headers, method="POST")
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                parts = raw["candidates"][0]["content"]["parts"]
+                text = ""
+                for p in parts:
+                    if "text" in p and not p.get("thought"):
+                        text = p["text"].strip()
+                if not text and parts:
+                    text = parts[-1].get("text", "").strip()
+                parsed = _extract_json_object(text)
+                print(f"SUCCESS: Gemini generated article via {tag}")
+                return parsed
+            except urllib.error.HTTPError as exc:
+                err_body = ""
+                try:
+                    err_body = exc.read().decode("utf-8", errors="replace").replace("\n", " ")[:140]
+                except Exception:
+                    pass
+                msg = f"{tag} -> HTTP {exc.code}: {err_body}"
+                print("DEBUG:", msg)
+                errors.append(msg)
+                if exc.code == 404:
+                    break  # Model not available; skip to next model
+            except Exception as exc:
+                msg = f"{tag} -> {str(exc)[:120]}"
+                print("DEBUG:", msg)
+                errors.append(msg)
     raise RuntimeError(" | ".join(errors))
 
 
@@ -632,12 +741,19 @@ def generate_gemini_article(articles):
             "Regional Hazard Risk Index (Low / Moderate / Elevated) for storms, floods, landslides/earth slips, and seismic readiness.\n"
         )
 
-    prompt = f"""You are a senior editorial analyst & near-term forecaster for Infinite Creative (https://infiniteweb.dev).
-Today's date is {today_str}.
-Write ONE deep, timely, human-style **Next 30–60 Days Forecast & Watchlist Briefing ({forecast_window})** (**950–1,300 words**) specifically for the category: **{target_cat}**.
+    live_signals = fetch_live_signals(target_cat)
+    signals_block = (
+        f"\nLIVE REAL-WORLD SIGNALS FROM THE LAST 48–72 HOURS (use these REAL current events + Google Search to ground your forecast — NEVER copy headlines verbatim, synthesize original analysis!):\n{live_signals}\n"
+        if live_signals
+        else ""
+    )
 
-Focus on realistic near-term developments, upcoming launches, seasonal trends, policy decisions, conflict/hazard risk indicators, and key signals to watch over the **next 1 to 2 months ({forecast_window})** — NOT vague far-off 2035 sci-fi.
-{historical_lens}
+    prompt = f"""You are a senior intelligence analyst & near-term forecaster for Infinite Creative (https://infiniteweb.dev).
+Today's date is {today_str}.
+Write ONE deep, timely, human-style **Next 7–60 Days Live Intelligence Forecast & Watchlist Briefing ({forecast_window})** (**950–1,300 words**) specifically for the category: **{target_cat}**.
+
+Focus on REAL breaking developments happening RIGHT NOW (naval/diplomatic flashpoints, active storms/quakes/monsoons, real AI/tech/EV announcements) combined with multi-decade historical patterns to forecast what happens next over the **next 7 to 60 days ({forecast_window})** — NOT generic textbook fluff!
+{signals_block}{historical_lens}
 
 Do NOT repeat any existing title:
 {existing_titles}

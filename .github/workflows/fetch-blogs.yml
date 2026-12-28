@@ -2,8 +2,8 @@ name: ✍️ Infinite Creative — Original Editorial Blog Publisher
 
 on:
   schedule:
-    # Runs every 3 days at 06:00 UTC (11:30 AM Sri Lanka Time)
-    - cron: '0 6 */3 * *'
+    # Runs DAILY at 06:00 UTC (11:30 AM Sri Lanka Time) with live global signals
+    - cron: '0 6 * * *'
   workflow_dispatch:
     # Allows 1-click manual trigger from GitHub Actions tab
 
