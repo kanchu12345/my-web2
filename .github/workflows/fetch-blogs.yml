@@ -48,3 +48,31 @@ jobs:
           git commit -m "✍️ Editorial: Publish original article & unique WebP cover [$(date +'%Y-%m-%d')]"
           git pull --rebase origin main
           git push
+
+      - name: 🌐 Checkout news.infiniteweb.dev repo
+        if: steps.changes.outputs.changed == 'true' && env.HAS_SYNC_TOKEN == 'true'
+        env:
+          HAS_SYNC_TOKEN: ${{ secrets.SUBDOMAIN_PUSH_TOKEN != '' && 'true' || 'false' }}
+        uses: actions/checkout@v4
+        with:
+          repository: kanchu12345/infinite-news
+          token: ${{ secrets.SUBDOMAIN_PUSH_TOKEN }}
+          path: _news_repo
+
+      - name: 🚀 Sync static SEO articles to news.infiniteweb.dev
+        if: steps.changes.outputs.changed == 'true' && env.HAS_SYNC_TOKEN == 'true'
+        env:
+          HAS_SYNC_TOKEN: ${{ secrets.SUBDOMAIN_PUSH_TOKEN != '' && 'true' || 'false' }}
+        run: |
+          python scripts/sync_news_subdomain.py _news_repo
+          cd _news_repo
+          git config --local user.email "action@github.com"
+          git config --local user.name "Infinite Editorial Bot"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to push to infinite-news."
+          else
+            git commit -m "🌐 Auto-sync static articles & sitemap [$(date +'%Y-%m-%d')]"
+            git pull --rebase origin main
+            git push
+          fi

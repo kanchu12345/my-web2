@@ -43,3 +43,33 @@ jobs:
           git commit -m "🎯 Predictions: Auto-published daily verified predictions [$(date +'%Y-%m-%d')]"
           git pull --rebase origin main
           git push
+
+      - name: 🌐 Checkout predict.infiniteweb.dev repo
+        if: steps.changes.outputs.changed == 'true' && env.HAS_SYNC_TOKEN == 'true'
+        env:
+          HAS_SYNC_TOKEN: ${{ secrets.SUBDOMAIN_PUSH_TOKEN != '' && 'true' || 'false' }}
+        uses: actions/checkout@v4
+        with:
+          repository: kanchu12345/infinite-predict
+          token: ${{ secrets.SUBDOMAIN_PUSH_TOKEN }}
+          path: _predict_repo
+
+      - name: 🚀 Sync published predictions to predict.infiniteweb.dev
+        if: steps.changes.outputs.changed == 'true' && env.HAS_SYNC_TOKEN == 'true'
+        env:
+          HAS_SYNC_TOKEN: ${{ secrets.SUBDOMAIN_PUSH_TOKEN != '' && 'true' || 'false' }}
+        run: |
+          mkdir -p _predict_repo/data
+          cp data/predictions-published.json _predict_repo/data/
+          cp data/predictions-bot-status.json _predict_repo/data/
+          cd _predict_repo
+          git config --local user.email "action@github.com"
+          git config --local user.name "Infinite Predictions Bot"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to push to infinite-predict."
+          else
+            git commit -m "🎯 Auto-sync daily predictions [$(date +'%Y-%m-%d')]"
+            git pull --rebase origin main
+            git push
+          fi
