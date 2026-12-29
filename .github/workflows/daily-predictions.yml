@@ -1,4 +1,4 @@
-name: 🎯 AI Predictions — Daily Draft Generator
+name: 🎯 AI Predictions — Daily Auto-Publisher
 
 on:
   schedule:
@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  generate-prediction-drafts:
-    name: Fetch Live Data & Generate Prediction Drafts
+  generate-and-publish-predictions:
+    name: Fetch Live Data, Validate & Auto-Publish Predictions
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -26,20 +26,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 🎯 Generate Verified Prediction Drafts (Drafts Only — Never Auto-Published)
+      - name: 🎯 Generate, Validate & Auto-Publish Verified Predictions
         run: python scripts/generate_predictions.py
 
-      - name: 📝 Check for new drafts
+      - name: 📝 Check for new predictions
         id: changes
         run: |
-          git status --porcelain data/prediction-drafts.json data/predictions-bot-status.json | grep -q . && echo "changed=true" >> $GITHUB_OUTPUT || true
+          git status --porcelain data/prediction-drafts.json data/predictions-published.json data/predictions-bot-status.json | grep -q . && echo "changed=true" >> $GITHUB_OUTPUT || true
 
-      - name: 💾 Commit and push drafts for Admin Review
+      - name: 💾 Commit and push auto-published predictions
         if: steps.changes.outputs.changed == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Infinite Predictions Bot"
-          git add data/prediction-drafts.json data/predictions-bot-status.json
-          git commit -m "🎯 Predictions: Daily verified drafts ready for admin review [$(date +'%Y-%m-%d')]"
+          git add data/prediction-drafts.json data/predictions-published.json data/predictions-bot-status.json
+          git commit -m "🎯 Predictions: Auto-published daily verified predictions [$(date +'%Y-%m-%d')]"
           git pull --rebase origin main
           git push

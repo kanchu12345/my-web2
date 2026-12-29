@@ -54,30 +54,29 @@ export function daysUntil(iso) {
 }
 
 export async function fetchPublishedPredictions() {
-  const results = [];
+  const byId = new Map();
+
+  // 1. Load daily auto-published predictions from static JSON (instant, zero auth/rules friction)
+  try {
+    const res = await fetch('data/predictions-published.json?v=' + Date.now());
+    if (res.ok) {
+      const json = await res.json();
+      (json.predictions || []).forEach(p => {
+        if (p.id && p.status === 'published') byId.set(p.id, p);
+      });
+    }
+  } catch (_) {}
+
+  // 2. Merge Firestore predictions & admin resolutions/corrections/rejections on top
   try {
     const q = query(collection(db, 'predictions'), where('status', '==', 'published'));
     const snap = await getDocs(q);
-    snap.forEach(s => results.push({ id: s.id, ...s.data() }));
+    snap.forEach(s => byId.set(s.id, { id: s.id, ...s.data() }));
   } catch (err) {
-    console.warn('Firestore predictions read fallback:', err?.message || err);
+    console.warn('Firestore predictions merge skipped:', err?.message || err);
   }
 
-  // Also load any published items from static data/predictions-published.json if Firestore is empty
-  if (results.length === 0) {
-    try {
-      const res = await fetch('data/predictions-published.json?v=' + Date.now());
-      if (res.ok) {
-        const json = await res.json();
-        (json.predictions || []).forEach(p => {
-          if (p.status === 'published') results.push(p);
-        });
-      }
-    } catch (_) {
-      // Ignore if static file absent
-    }
-  }
-
+  const results = Array.from(byId.values());
   results.sort((a, b) => String(b.publish_date || '').localeCompare(String(a.publish_date || '')));
   return results;
 }

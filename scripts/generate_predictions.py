@@ -34,6 +34,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DRAFTS_FILE = os.path.join(ROOT_DIR, "data", "prediction-drafts.json")
+PUBLISHED_FILE = os.path.join(ROOT_DIR, "data", "predictions-published.json")
 STATUS_FILE = os.path.join(ROOT_DIR, "data", "predictions-bot-status.json")
 
 CATEGORIES = ["Weather", "Climate", "Geopolitics", "Sport", "Wars"]
@@ -312,7 +313,7 @@ def validate_draft(item, category, allowed_urls, today_dt):
         "sources": clean_sources[:4],
         "publish_date": today_dt.strftime("%Y-%m-%d"),
         "resolution_date": res_date_str,
-        "status": "draft",
+        "status": "published",
         "outcome": "pending",
         "corrections": [],
         "generated_at": today_dt.isoformat(),
@@ -446,15 +447,37 @@ def main():
             "drafts": combined,
         }, f, indent=2, ensure_ascii=False)
 
+    # Auto-approve & auto-publish validated predictions straight to data/predictions-published.json
+    existing_pub = []
+    if os.path.exists(PUBLISHED_FILE):
+        try:
+            existing_pub = json.loads(open(PUBLISHED_FILE, "r", encoding="utf-8").read()).get("predictions", [])
+        except Exception:
+            existing_pub = []
+    pub_by_id = {p["id"]: p for p in existing_pub if p.get("id")}
+    for item in newly_added:
+        pub_by_id[item["id"]] = item
+    published_list = sorted(
+        pub_by_id.values(),
+        key=lambda x: str(x.get("generated_at") or x.get("publish_date") or ""),
+        reverse=True,
+    )[:MAX_DRAFTS_STORED]
+    with open(PUBLISHED_FILE, "w", encoding="utf-8") as pf:
+        json.dump({
+            "updated_at": today_dt.isoformat(),
+            "count": len(published_list),
+            "predictions": published_list,
+        }, pf, indent=2, ensure_ascii=False)
+
     with open(STATUS_FILE, "w", encoding="utf-8") as sf:
         json.dump({
             "timestamp": today_dt.isoformat(),
-            "new_drafts": len(newly_added),
+            "new_published": len(newly_added),
             "live_data_counts": summary,
             "errors": errors,
         }, sf, indent=2)
 
-    print(f"DONE: Created {len(newly_added)} new drafts (total stored: {len(combined)}).")
+    print(f"DONE: Auto-approved & published {len(newly_added)} new predictions (total live: {len(published_list)}).")
 
 
 if __name__ == "__main__":
