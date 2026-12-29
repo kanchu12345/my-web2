@@ -23,7 +23,10 @@ export const PREDICTION_CATEGORIES = [
   'Climate',
   'Geopolitics',
   'Sport',
-  'Wars'
+  'Wars',
+  'Stock Market',
+  'Currency',
+  'Gold'
 ];
 
 export const DISCLAIMER_TEXT =

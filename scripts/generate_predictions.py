@@ -3,13 +3,16 @@
 Infinite Creative — Daily AI Predictions Draft Generator
 ========================================================
 Generates up to 2 verifiable Yes/No prediction DRAFTS per category every day:
-  Categories: Weather, Climate, Geopolitics, Sport, Wars
+  Categories: Weather, Climate, Geopolitics, Sport, Wars, Stock Market, Currency, Gold
 
 Strict Data Integrity Rules:
   1. Uses ONLY live data from reliable public APIs/feeds:
      - Weather & Climate: Open-Meteo Forecast API + Open-Meteo ERA5 Historical Archive + GDACS + USGS
-     - Sport: ESPN Public Scoreboard/Fixtures API
+     - Sport: BBC Sport RSS + Google News Sports RSS
      - Geopolitics & Wars: BBC World RSS, Al Jazeera RSS, Google News RSS
+     - Stock Market: Yahoo Finance Chart API (^GSPC, ^IXIC, ^FTSE) + Google News Markets RSS
+     - Currency: Frankfurter ECB Official FX API + Open Exchange Rates API (incl. LKR) + Google News FX RSS
+     - Gold: Gold-API Spot XAU + Yahoo Finance Gold Futures (GC=F) + Google News Gold RSS
   2. Never invents data, sources, or numbers. If live data is missing for a
      category, that category is SKIPPED.
   3. Forecast window: 1 to 30 days ahead. For Weather beyond 10 days, strictly
@@ -37,8 +40,8 @@ DRAFTS_FILE = os.path.join(ROOT_DIR, "data", "prediction-drafts.json")
 PUBLISHED_FILE = os.path.join(ROOT_DIR, "data", "predictions-published.json")
 STATUS_FILE = os.path.join(ROOT_DIR, "data", "predictions-bot-status.json")
 
-CATEGORIES = ["Weather", "Climate", "Geopolitics", "Sport", "Wars"]
-MAX_DRAFTS_STORED = 60
+CATEGORIES = ["Weather", "Climate", "Geopolitics", "Sport", "Wars", "Stock Market", "Currency", "Gold"]
+MAX_DRAFTS_STORED = 100
 UA = "Mozilla/5.0 InfinitePredictionsBot/1.0"
 
 
@@ -198,6 +201,159 @@ def fetch_news_category_data(category):
     return {"signals": signals[:12], "sources": sources}
 
 
+def _fetch_yahoo_chart(symbol, rng="10d"):
+    encoded = urllib.parse.quote(symbol, safe="")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range={rng}&interval=1d"
+    data = _http_get_json(url, timeout=15)
+    result = (data.get("chart") or {}).get("result") or []
+    if not result:
+        return None
+    meta = result[0].get("meta") or {}
+    closes_raw = (((result[0].get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
+    closes = [round(float(x), 2) for x in closes_raw if x is not None]
+    price = meta.get("regularMarketPrice")
+    prev = meta.get("chartPreviousClose")
+    if price is None:
+        return None
+    change_pct = round(((float(price) - float(prev)) / float(prev)) * 100, 2) if prev else None
+    return {
+        "symbol": symbol,
+        "name": meta.get("shortName") or meta.get("longName") or symbol,
+        "currency": meta.get("currency") or "USD",
+        "price": round(float(price), 2),
+        "range_start_close": round(float(prev), 2) if prev is not None else None,
+        "range_change_pct": change_pct,
+        "recent_high": max(closes) if closes else round(float(price), 2),
+        "recent_low": min(closes) if closes else round(float(price), 2),
+    }
+
+
+def fetch_stock_market_data():
+    """Fetch real index quotes from Yahoo Finance + recent equity market headlines."""
+    indices = [
+        ("^GSPC", "S&P 500"),
+        ("^IXIC", "NASDAQ Composite"),
+        ("^FTSE", "FTSE 100"),
+    ]
+    records = []
+    sources = []
+    for sym, label in indices:
+        try:
+            q = _fetch_yahoo_chart(sym, rng="10d")
+            if q:
+                q["label"] = label
+                records.append(q)
+                sources.append({
+                    "name": f"Yahoo Finance ({label})",
+                    "url": f"https://finance.yahoo.com/quote/{urllib.parse.quote(sym, safe='')}",
+                })
+        except Exception as exc:
+            print(f"DEBUG: Yahoo skip ({sym}): {exc}")
+
+    for item in _http_get_rss(
+        "https://news.google.com/rss/search?q=(S%26P+500+OR+NASDAQ+OR+stock+market+OR+Federal+Reserve)+when:3d&hl=en-US&gl=US&ceid=US:en",
+        limit=5,
+    ):
+        records.append({"headline": item["title"], "published": item["published"]})
+        sources.append({"name": "Market News Feed", "url": item["url"]})
+
+    return {"records": records, "sources": sources}
+
+
+def fetch_currency_data(today_dt):
+    """Fetch official ECB FX rates (Frankfurter) + open.er-api (incl. LKR) + forex news."""
+    records = []
+    sources = []
+    try:
+        latest = _http_get_json("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,JPY,CHF")
+        rates = latest.get("rates") or {}
+        if rates:
+            start_str = (today_dt - timedelta(days=14)).strftime("%Y-%m-%d")
+            end_str = latest.get("date") or today_dt.strftime("%Y-%m-%d")
+            hist_change = {}
+            try:
+                hist = _http_get_json(f"https://api.frankfurter.dev/v1/{start_str}..{end_str}?base=USD&symbols=EUR,GBP,JPY,CHF")
+                series = hist.get("rates") or {}
+                dates = sorted(series.keys())
+                if dates:
+                    first = series[dates[0]]
+                    for k, v in rates.items():
+                        old = first.get(k)
+                        if old:
+                            hist_change[k] = round(((float(v) - float(old)) / float(old)) * 100, 2)
+            except Exception:
+                pass
+            records.append({
+                "source": "ECB Reference Rates (base USD)",
+                "as_of_date": latest.get("date"),
+                "rates": rates,
+                "approx_14d_change_pct": hist_change,
+            })
+            sources.append({"name": "Frankfurter ECB Exchange Rates", "url": "https://frankfurter.dev/"})
+    except Exception as exc:
+        print(f"DEBUG: Frankfurter FX skip: {exc}")
+
+    try:
+        er = _http_get_json("https://open.er-api.com/v6/latest/USD")
+        er_rates = er.get("rates") or {}
+        if er_rates:
+            records.append({
+                "source": "Open Exchange Rates (base USD)",
+                "updated_utc": er.get("time_last_update_utc"),
+                "USD_LKR": round(float(er_rates["LKR"]), 2) if er_rates.get("LKR") else None,
+                "USD_INR": round(float(er_rates["INR"]), 2) if er_rates.get("INR") else None,
+                "USD_EUR": round(float(er_rates["EUR"]), 4) if er_rates.get("EUR") else None,
+                "USD_GBP": round(float(er_rates["GBP"]), 4) if er_rates.get("GBP") else None,
+            })
+            sources.append({"name": "Open Exchange Rates API", "url": "https://open.er-api.com/"})
+    except Exception as exc:
+        print(f"DEBUG: open.er-api skip: {exc}")
+
+    for item in _http_get_rss(
+        "https://news.google.com/rss/search?q=(forex+OR+EUR%2FUSD+OR+USD%2FJPY+OR+US+dollar+OR+central+bank)+when:3d&hl=en-US&gl=US&ceid=US:en",
+        limit=4,
+    ):
+        records.append({"headline": item["title"], "published": item["published"]})
+        sources.append({"name": "FX News Feed", "url": item["url"]})
+
+    return {"records": records, "sources": sources}
+
+
+def fetch_gold_data():
+    """Fetch live spot gold (XAU/USD) + COMEX Gold Futures (GC=F) + gold headlines."""
+    records = []
+    sources = []
+    try:
+        spot = _http_get_json("https://api.gold-api.com/price/XAU", timeout=15)
+        if spot.get("price") is not None:
+            records.append({
+                "instrument": "Spot Gold (XAU/USD)",
+                "price_usd_per_oz": round(float(spot["price"]), 2),
+                "updated_at": spot.get("updatedAt"),
+            })
+            sources.append({"name": "Gold-API Spot XAU/USD", "url": "https://gold-api.com/"})
+    except Exception as exc:
+        print(f"DEBUG: gold-api skip: {exc}")
+
+    try:
+        fut = _fetch_yahoo_chart("GC=F", rng="10d")
+        if fut:
+            fut["label"] = "COMEX Gold Futures (GC=F)"
+            records.append(fut)
+            sources.append({"name": "Yahoo Finance Gold Futures (GC=F)", "url": "https://finance.yahoo.com/quote/GC%3DF"})
+    except Exception as exc:
+        print(f"DEBUG: Yahoo GC=F skip: {exc}")
+
+    for item in _http_get_rss(
+        "https://news.google.com/rss/search?q=(gold+price+OR+XAU+OR+bullion+OR+central+bank+gold)+when:3d&hl=en-US&gl=US&ceid=US:en",
+        limit=4,
+    ):
+        records.append({"headline": item["title"], "published": item["published"]})
+        sources.append({"name": "Gold News Feed", "url": item["url"]})
+
+    return {"records": records, "sources": sources}
+
+
 def discover_flash_models(api_key):
     defaults = ["gemini-flash-latest", "gemini-3-flash-preview", "gemini-2.5-flash"]
     try:
@@ -298,8 +454,9 @@ def validate_draft(item, category, allowed_urls, today_dt):
     if not clean_sources:
         clean_sources = [{"name": name, "url": url} for url, name in list(allowed_urls.items())[:2]]
 
+    cat_slug = re.sub(r"[^a-z0-9]+", "_", category.lower()).strip("_")
     slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:36]
-    pred_id = f"pred_{category.lower()}_{today_dt.strftime('%Y%m%d')}_{slug}"
+    pred_id = f"pred_{cat_slug}_{today_dt.strftime('%Y%m%d')}_{slug}"
 
     return {
         "id": pred_id,
@@ -348,6 +505,13 @@ def generate_category_drafts(api_key, category, live_payload, today_dt):
             "- Maintain a strictly objective, non-partisan, analytical, non-graphic tone. Focus on verifiable diplomatic, ceasefire, sanctions, or official policy outcomes.\n"
         )
 
+    finance_rule = ""
+    if category in ("Stock Market", "Currency", "Gold"):
+        finance_rule = (
+            "- Frame EVERY question with a clear, objective numeric threshold grounded strictly in the live price/rate above (e.g., 'Will S&P 500 (^GSPC) close above 7,400 by YYYY-MM-DD?' or 'Will USD/LKR trade above 335 on YYYY-MM-DD?' or 'Will spot gold (XAU/USD) close above $3,600/oz on YYYY-MM-DD?').\n"
+            "- STRICTLY informational probability framing — NEVER give buy/sell/hold or financial advice.\n"
+        )
+
     prompt = f"""You are a calibrated quantitative forecasting analyst.
 Today's UTC date is {today_str}.
 Category: **{category}**
@@ -365,7 +529,7 @@ Strict rules:
 - "resolution_date" MUST be YYYY-MM-DD strictly between {(today_dt + timedelta(days=1)).strftime('%Y-%m-%d')} and {max_30d}.
 - "reasoning": 2–4 concise, clear sentences grounded ONLY in the live data above.
 - "historical_basis": name the real historical dataset/precedent if genuinely available in the data above (e.g. "Open-Meteo ERA5 Historical Archive"); otherwise write "No historical baseline dataset available — based on current live data only."
-{weather_rule}{wars_rule}
+{weather_rule}{wars_rule}{finance_rule}
 Return ONLY valid JSON:
 {{
   "predictions": [
@@ -402,6 +566,9 @@ def main():
         "Geopolitics": fetch_news_category_data("Geopolitics"),
         "Sport": fetch_sport_data(today_dt),
         "Wars": fetch_news_category_data("Wars"),
+        "Stock Market": fetch_stock_market_data(),
+        "Currency": fetch_currency_data(today_dt),
+        "Gold": fetch_gold_data(),
     }
 
     summary = {
