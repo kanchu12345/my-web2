@@ -640,61 +640,87 @@ def write_status(status, message, key_configured=False):
         pass
 
 
-def generate_unique_cover(image_prompt, slug, fallback_image):
+def generate_unique_cover(api_key, image_prompt, slug, fallback_image):
     """
-    Generate a unique 800x450 WebP editorial cover image for the article using
-    Gemini's custom image_prompt and save it under images/blogs/ai_<slug>.webp.
-    Falls back cleanly to the section cover if generation/conversion fails.
+    Generate a crisp, watermark-free 800x450 WebP editorial cover via Google's
+    native Gemini/Imagen API using GEMINI_API_KEY. Never uses watermarked third-party
+    generators; falls back cleanly to our ultra-sharp topic-matched WebP covers.
     """
-    if not image_prompt:
+    if not image_prompt or not api_key:
         return fallback_image
     try:
+        import base64
         from PIL import Image
     except Exception:
-        print("INFO: Pillow not installed; using section fallback cover.")
         return fallback_image
 
     clean_prompt = (
-        f"{image_prompt.strip()}, ultra-clean editorial magazine cover photography, "
-        "dark cinematic obsidian and emerald studio lighting, 16:9 widescreen, sharp focus, "
-        "no text, no words, no letters, no watermarks"
+        f"Ultra-sharp editorial magazine cover photograph, 16:9 widescreen, dark cinematic "
+        f"obsidian and emerald lighting, NO text, NO words, NO logos, NO watermarks: {image_prompt.strip()}"
     )
-    seed = abs(hash(slug)) % 999999
-    encoded = urllib.parse.quote(clean_prompt[:360], safe="")
-    url = f"https://image.pollinations.ai/prompt/{encoded}?width=800&height=450&nologo=true&seed={seed}"
 
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 InfiniteEditorialBot/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            raw = resp.read()
-        if len(raw) < 4000:
-            raise ValueError("Generated image payload too small")
-        im = Image.open(BytesIO(raw)).convert("RGB").resize((800, 450), Image.Resampling.LANCZOS)
-        rel_path = f"images/blogs/ai_{slug}.webp"
-        abs_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../", rel_path))
-        os.makedirs(os.path.dirname(abs_path), exist_ok=True)
-        im.save(abs_path, "WEBP", quality=82, method=6)
-        print(f"GENERATED UNIQUE COVER: {rel_path} ({os.path.getsize(abs_path)//1024} KB)")
-        return rel_path
-    except Exception as exc:
-        print(f"WARN: Unique cover generation skipped ({exc}); using fallback {fallback_image}")
-        return fallback_image
+    # Try Google Imagen 3 / Gemini native image generation (100% watermark-free)
+    imagen_models = ["imagen-3.0-generate-002", "imagen-4.0-fast-generate-001"]
+    for m in imagen_models:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:predict"
+            payload = json.dumps({
+                "instances": [{"prompt": clean_prompt}],
+                "parameters": {"sampleCount": 1, "aspectRatio": "16:9"}
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key.strip()},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            b64 = data["predictions"][0]["bytesBase64Encoded"]
+            raw = base64.b64decode(b64)
+            im = Image.open(BytesIO(raw)).convert("RGB").resize((800, 450), Image.Resampling.LANCZOS)
+            rel_path = f"images/blogs/ai_{slug}.webp"
+            abs_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../", rel_path))
+            os.makedirs(os.path.dirname(abs_path), exist_ok=True)
+            im.save(abs_path, "WEBP", quality=84, method=6)
+            print(f"GENERATED CRISP COVER ({m}): {rel_path} ({os.path.getsize(abs_path)//1024} KB)")
+            return rel_path
+        except Exception as exc:
+            print(f"DEBUG: Image model {m} skipped: {str(exc)[:100]}")
+
+    return fallback_image
+
+
+FORECAST_ROTATION = [
+    "World Politics",
+    "Climate & Hazards",
+    "Defense & Aerospace",
+    "AI Forecast",
+    "Vehicles & EVs",
+    "Tech Forecast",
+]
 
 
 def generate_gemini_article(articles):
-    """Generate 1 fresh, human-style forecast article in the category with the fewest posts."""
+    """Generate 1 fresh, live-signal forecast article rotating strictly through the 6 high-impact forecast sections."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("INFO: GEMINI_API_KEY not set — keeping curated original editorial library.")
         write_status("skipped", "GEMINI_API_KEY secret is empty or not set", False)
         return None
 
-    # Pick the category with the fewest articles so all 7 sections grow evenly
+    # Strict round-robin rotation across the 6 live forecast sections (never repeats Web Design twice!)
     counts = {c: 0 for c in CATEGORIES}
     for a in articles:
         if a.get("category") in counts:
             counts[a["category"]] += 1
-    target_cat = min(CATEGORIES, key=lambda c: counts[c])
+
+    last_cat = articles[0].get("category") if articles else None
+    if last_cat in FORECAST_ROTATION:
+        next_idx = (FORECAST_ROTATION.index(last_cat) + 1) % len(FORECAST_ROTATION)
+        target_cat = FORECAST_ROTATION[next_idx]
+    else:
+        target_cat = FORECAST_ROTATION[0]  # Start immediately with World Politics!
 
     existing_titles = "\n".join(f"- {a['title']}" for a in articles[:25])
     now_dt = datetime.now(timezone.utc)
@@ -793,7 +819,7 @@ Strict rules:
         slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:38]
         img_pool = CATEGORY_IMAGES.get(target_cat, ["images/blogs/tech-forecast.webp"])
         fallback_img = img_pool[counts[target_cat] % len(img_pool)]
-        img = generate_unique_cover(img_prompt, f"{slug}_{now_dt.strftime('%Y%m%d')}", fallback_img)
+        img = generate_unique_cover(api_key, img_prompt, f"{slug}_{now_dt.strftime('%Y%m%d')}", fallback_img)
 
         write_status("published", f"[{target_cat}] {title}", True)
         return {
