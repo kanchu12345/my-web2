@@ -1,9 +1,7 @@
 name: Automated Daily Tutorials & Blogs Cloud Sync
 
 on:
-  schedule:
-    # Runs every day at 00:00 UTC (05:30 AM Sri Lanka Time)
-    - cron: '0 0 * * *'
+  # Legacy sync replaced by fetch-blogs.yml & auto-lessons.yml; manual dispatch only
   workflow_dispatch:
 
 permissions:
