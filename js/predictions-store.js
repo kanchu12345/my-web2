@@ -26,7 +26,13 @@ export const PREDICTION_CATEGORIES = [
   'Wars',
   'Stock Market',
   'Currency',
-  'Gold'
+  'Gold',
+  'Technology & AI',
+  'Space & Science',
+  'Economy & Macro',
+  'Crypto & Markets',
+  'Cybersecurity',
+  'Entertainment & Gaming'
 ];
 
 export const DISCLAIMER_TEXT =

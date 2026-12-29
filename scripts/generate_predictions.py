@@ -3,7 +3,9 @@
 Infinite Creative — Daily AI Predictions Draft Generator
 ========================================================
 Generates up to 2 verifiable Yes/No prediction DRAFTS per category every day:
-  Categories: Weather, Climate, Geopolitics, Sport, Wars, Stock Market, Currency, Gold
+  Categories: Weather, Climate, Geopolitics, Sport, Wars, Stock Market, Currency, Gold,
+              Technology & AI, Space & Science, Economy & Macro, Crypto & Markets,
+              Cybersecurity, Entertainment & Gaming
 
 Strict Data Integrity Rules:
   1. Uses ONLY live data from reliable public APIs/feeds:
@@ -12,7 +14,13 @@ Strict Data Integrity Rules:
      - Geopolitics & Wars: BBC World RSS, Al Jazeera RSS, Google News RSS
      - Stock Market: Yahoo Finance Chart API (^GSPC, ^IXIC, ^FTSE) + Google News Markets RSS
      - Currency: Frankfurter ECB Official FX API + Open Exchange Rates API (incl. LKR) + Google News FX RSS
-     - Gold: Gold-API Spot XAU + Yahoo Finance Gold Futures (GC=F) + Google News Gold RSS
+     - Gold: Gold-API Spot XAU/USD + Yahoo Finance Gold Futures (GC=F) + Google News Gold RSS
+     - Technology & AI: Hacker News API + TechCrunch RSS + Ars Technica RSS
+     - Space & Science: Launch Library 2 API + NASA News Release RSS
+     - Economy & Macro: BBC Business RSS + Google News Macro/Central Bank/CPI RSS
+     - Crypto & Markets: CoinGecko Public API (BTC, ETH, SOL) + Google News Crypto RSS
+     - Cybersecurity: CISA KEV JSON Feed + Google News Cybersecurity RSS
+     - Entertainment & Gaming: Variety RSS + IGN RSS + Google News Entertainment RSS
   2. Never invents data, sources, or numbers. If live data is missing for a
      category, that category is SKIPPED.
   3. Forecast window: 1 to 30 days ahead. For Weather beyond 10 days, strictly
@@ -26,6 +34,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -40,8 +49,24 @@ DRAFTS_FILE = os.path.join(ROOT_DIR, "data", "prediction-drafts.json")
 PUBLISHED_FILE = os.path.join(ROOT_DIR, "data", "predictions-published.json")
 STATUS_FILE = os.path.join(ROOT_DIR, "data", "predictions-bot-status.json")
 
-CATEGORIES = ["Weather", "Climate", "Geopolitics", "Sport", "Wars", "Stock Market", "Currency", "Gold"]
-MAX_DRAFTS_STORED = 100
+CATEGORIES = [
+    "Weather",
+    "Climate",
+    "Geopolitics",
+    "Sport",
+    "Wars",
+    "Stock Market",
+    "Currency",
+    "Gold",
+    "Technology & AI",
+    "Space & Science",
+    "Economy & Macro",
+    "Crypto & Markets",
+    "Cybersecurity",
+    "Entertainment & Gaming",
+]
+MAX_DRAFTS_STORED = 140
+_DISCOVERED_MODELS_CACHE = None
 UA = "Mozilla/5.0 InfinitePredictionsBot/1.0"
 
 
@@ -354,7 +379,171 @@ def fetch_gold_data():
     return {"records": records, "sources": sources}
 
 
+def fetch_tech_ai_data():
+    """Fetch top Hacker News stories + TechCrunch & Ars Technica RSS."""
+    signals = []
+    sources = []
+    try:
+        top_ids = _http_get_json("https://hacker-news.firebaseio.com/v0/topstories.json", timeout=12)[:5]
+        for tid in top_ids:
+            try:
+                it = _http_get_json(f"https://hacker-news.firebaseio.com/v0/item/{tid}.json", timeout=8)
+                title = (it.get("title") or "").strip()
+                url = (it.get("url") or f"https://news.ycombinator.com/item?id={tid}").strip()
+                if title and url.startswith("http"):
+                    signals.append(f"[Hacker News] {title}")
+                    sources.append({"name": "Hacker News", "url": url})
+            except Exception:
+                continue
+    except Exception as exc:
+        print(f"DEBUG: HN skip: {exc}")
+
+    for feed_name, url in [
+        ("TechCrunch", "https://techcrunch.com/feed/"),
+        ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
+    ]:
+        for item in _http_get_rss(url, limit=5):
+            signals.append(f"[{feed_name}] {item['title']} ({item['published']})")
+            sources.append({"name": feed_name, "url": item["url"]})
+
+    return {"signals": signals[:14], "sources": sources}
+
+
+def fetch_space_science_data():
+    """Fetch upcoming rocket launches from Launch Library 2 + NASA news RSS."""
+    records = []
+    sources = []
+    try:
+        ll = _http_get_json("https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=5", timeout=15)
+        for launch in ll.get("results") or []:
+            name = launch.get("name")
+            net = (launch.get("net") or "")[:16]
+            status = (launch.get("status") or {}).get("name")
+            provider = (launch.get("launch_service_provider") or {}).get("name")
+            pad = ((launch.get("pad") or {}).get("name")) or ""
+            l_url = launch.get("url") or "https://thespacedevs.com/llapi"
+            if name:
+                records.append({
+                    "mission": name,
+                    "provider": provider,
+                    "net_utc": net,
+                    "status": status,
+                    "pad": pad,
+                })
+                sources.append({"name": f"Launch Library 2 ({provider or 'Space'})", "url": "https://thespacedevs.com/llapi"})
+    except Exception as exc:
+        print(f"DEBUG: Launch Library 2 skip: {exc}")
+
+    for item in _http_get_rss("https://www.nasa.gov/news-release/feed/", limit=5):
+        records.append({"source": "NASA", "headline": item["title"], "published": item["published"]})
+        sources.append({"name": "NASA News Releases", "url": item["url"]})
+
+    return {"records": records, "sources": sources}
+
+
+def fetch_economy_macro_data():
+    """Fetch BBC Business RSS + Google News macro/Fed/CPI headlines."""
+    signals = []
+    sources = []
+    feeds = [
+        ("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+        ("Google News Macro Economy", "https://news.google.com/rss/search?q=(Federal+Reserve+OR+ECB+OR+Bank+of+England+OR+CPI+inflation+OR+interest+rate)+when:4d&hl=en-US&gl=US&ceid=US:en"),
+    ]
+    for feed_name, url in feeds:
+        for item in _http_get_rss(url, limit=6):
+            signals.append(f"[{feed_name}] {item['title']} ({item['published']})")
+            sources.append({"name": feed_name, "url": item["url"]})
+
+    return {"signals": signals[:12], "sources": sources}
+
+
+def fetch_crypto_data():
+    """Fetch live BTC/ETH/SOL prices from CoinGecko + crypto news RSS."""
+    records = []
+    sources = []
+    try:
+        cg = _http_get_json(
+            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true",
+            timeout=15,
+        )
+        for coin_id, label in [("bitcoin", "Bitcoin (BTC)"), ("ethereum", "Ethereum (ETH)"), ("solana", "Solana (SOL)")]:
+            row = cg.get(coin_id) or {}
+            if row.get("usd") is not None:
+                records.append({
+                    "asset": label,
+                    "price_usd": round(float(row["usd"]), 2),
+                    "change_24h_pct": round(float(row.get("usd_24h_change") or 0), 2),
+                })
+        if records:
+            sources.append({"name": "CoinGecko Public API", "url": "https://www.coingecko.com/"})
+    except Exception as exc:
+        print(f"DEBUG: CoinGecko skip: {exc}")
+
+    for item in _http_get_rss(
+        "https://news.google.com/rss/search?q=(Bitcoin+OR+Ethereum+OR+Solana+OR+crypto+ETF)+when:3d&hl=en-US&gl=US&ceid=US:en",
+        limit=5,
+    ):
+        records.append({"headline": item["title"], "published": item["published"]})
+        sources.append({"name": "Crypto News Feed", "url": item["url"]})
+
+    return {"records": records, "sources": sources}
+
+
+def fetch_cybersecurity_data():
+    """Fetch latest CISA Known Exploited Vulnerabilities + security news RSS."""
+    records = []
+    sources = []
+    try:
+        kev = _http_get_json(
+            "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            timeout=20,
+        )
+        vulns = sorted(kev.get("vulnerabilities") or [], key=lambda v: v.get("dateAdded") or "", reverse=True)[:5]
+        for v in vulns:
+            records.append({
+                "cve": v.get("cveID"),
+                "vendor_product": f"{v.get('vendorProject', '')} {v.get('product', '')}".strip(),
+                "vulnerability": v.get("vulnerabilityName"),
+                "date_added": v.get("dateAdded"),
+                "due_date": v.get("dueDate"),
+            })
+        if vulns:
+            sources.append({
+                "name": "CISA Known Exploited Vulnerabilities Catalog",
+                "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            })
+    except Exception as exc:
+        print(f"DEBUG: CISA KEV skip: {exc}")
+
+    for item in _http_get_rss(
+        "https://news.google.com/rss/search?q=(CISA+OR+zero-day+OR+CVE+OR+ransomware+OR+security+patch)+when:3d&hl=en-US&gl=US&ceid=US:en",
+        limit=5,
+    ):
+        records.append({"headline": item["title"], "published": item["published"]})
+        sources.append({"name": "Cybersecurity News Feed", "url": item["url"]})
+
+    return {"records": records, "sources": sources}
+
+
+def fetch_entertainment_gaming_data():
+    """Fetch Variety & IGN RSS feeds for entertainment & gaming events."""
+    signals = []
+    sources = []
+    for feed_name, url in [
+        ("Variety", "https://variety.com/feed/"),
+        ("IGN", "https://feeds.ign.com/ign/all"),
+    ]:
+        for item in _http_get_rss(url, limit=6):
+            signals.append(f"[{feed_name}] {item['title']} ({item['published']})")
+            sources.append({"name": feed_name, "url": item["url"]})
+
+    return {"signals": signals[:12], "sources": sources}
+
+
 def discover_flash_models(api_key):
+    global _DISCOVERED_MODELS_CACHE
+    if _DISCOVERED_MODELS_CACHE:
+        return _DISCOVERED_MODELS_CACHE
     defaults = ["gemini-flash-latest", "gemini-3-flash-preview", "gemini-2.5-flash"]
     try:
         req = urllib.request.Request(
@@ -372,7 +561,8 @@ def discover_flash_models(api_key):
             and not any(x in m.get("name", "") for x in ("tts", "image", "audio"))
         ]
         disc.sort(key=lambda s: ("latest" not in s, s))
-        return list(dict.fromkeys(disc + defaults))[:5]
+        _DISCOVERED_MODELS_CACHE = list(dict.fromkeys(disc + defaults))[:5]
+        return _DISCOVERED_MODELS_CACHE
     except Exception:
         return defaults
 
@@ -506,10 +696,10 @@ def generate_category_drafts(api_key, category, live_payload, today_dt):
         )
 
     finance_rule = ""
-    if category in ("Stock Market", "Currency", "Gold"):
+    if category in ("Stock Market", "Currency", "Gold", "Economy & Macro", "Crypto & Markets"):
         finance_rule = (
-            "- Frame EVERY question with a clear, objective numeric threshold grounded strictly in the live price/rate above (e.g., 'Will S&P 500 (^GSPC) close above 7,400 by YYYY-MM-DD?' or 'Will USD/LKR trade above 335 on YYYY-MM-DD?' or 'Will spot gold (XAU/USD) close above $3,600/oz on YYYY-MM-DD?').\n"
-            "- STRICTLY informational probability framing — NEVER give buy/sell/hold or financial advice.\n"
+            "- Frame EVERY question with a clear, objective numeric threshold or official policy release grounded strictly in the live data above (e.g., 'Will S&P 500 (^GSPC) close above 7,400 by YYYY-MM-DD?', 'Will Bitcoin (BTC) trade above $X on YYYY-MM-DD?', or 'Will the Federal Reserve hold rates unchanged?').\n"
+            "- STRICTLY informational probability framing — NEVER give buy/sell/hold or financial/investment advice.\n"
         )
 
     prompt = f"""You are a calibrated quantitative forecasting analyst.
@@ -569,6 +759,12 @@ def main():
         "Stock Market": fetch_stock_market_data(),
         "Currency": fetch_currency_data(today_dt),
         "Gold": fetch_gold_data(),
+        "Technology & AI": fetch_tech_ai_data(),
+        "Space & Science": fetch_space_science_data(),
+        "Economy & Macro": fetch_economy_macro_data(),
+        "Crypto & Markets": fetch_crypto_data(),
+        "Cybersecurity": fetch_cybersecurity_data(),
+        "Entertainment & Gaming": fetch_entertainment_gaming_data(),
     }
 
     summary = {
@@ -592,7 +788,9 @@ def main():
     newly_added = []
     errors = []
 
-    for cat in CATEGORIES:
+    for idx, cat in enumerate(CATEGORIES):
+        if idx > 0:
+            time.sleep(2)
         try:
             drafts = generate_category_drafts(api_key, cat, live_data[cat], today_dt)
             for d in drafts:
