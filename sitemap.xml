@@ -1,29 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-                            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <!-- Homepage -->
   <url>
     <loc>https://infiniteweb.dev/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Web Design & Digital Marketing Packages (High Commercial Search Intent) -->
+  <!-- Web Design & Digital Marketing Packages -->
   <url>
     <loc>https://infiniteweb.dev/packages.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 
   <!-- Services Overview -->
   <url>
     <loc>https://infiniteweb.dev/services.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -31,39 +28,31 @@
   <!-- Portfolio & Completed Projects -->
   <url>
     <loc>https://infiniteweb.dev/portfolio.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
   </url>
 
   <!-- About Company & Story -->
   <url>
     <loc>https://infiniteweb.dev/about.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-  </url>
-
-  <!-- Sri Lanka Tech News & Blog -->
-  <url>
-    <loc>https://infiniteweb.dev/blogs.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
   </url>
 
   <!-- Developer Academy & Coding Tutorials -->
   <url>
     <loc>https://infiniteweb.dev/tutorials.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- Contact & Direct Consultation -->
   <url>
     <loc>https://infiniteweb.dev/contact.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -71,171 +60,67 @@
   <!-- Legal & Technical Compliance -->
   <url>
     <loc>https://infiniteweb.dev/privacy.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/cookie-policy.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/sitemap.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.70</priority>
   </url>
 
-  <!-- Sinhala Tech & Web Design Articles -->
+  <!-- Sinhala Web Design Articles -->
   <url>
     <loc>https://infiniteweb.dev/article/si-web-design-sri-lanka-2026.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/article/si-pagespeed-optimization-mobile-sri-lanka.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/article/si-payhere-online-payment-gateway-guide.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/article/si-ai-tools-web-development-efficiency.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/article/si-lk-domain-registration-guide.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
 
-  <!-- Tamil Tech & Web Design Articles -->
+  <!-- Tamil Web Design Articles -->
   <url>
     <loc>https://infiniteweb.dev/article/ta-web-design-sri-lanka-guide.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://infiniteweb.dev/article/ta-payhere-online-payment-guide.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
 
-  <!-- Free UK Business Calculators, AI & PDF Tools (en-GB / Global) -->
-  <url>
-    <loc>https://infiniteweb.dev/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/uk-vat-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/uk-salary-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/uk-invoice-generator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/ai-background-remover.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/pdf-to-word-converter.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/image-compressor.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/merge-split-pdf.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/uk-mortgage-stamp-duty-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/qr-code-generator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/ai-image-to-text-ocr.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/ai-text-summariser.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/us-sales-tax-mortgage-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/australia-gst-tax-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/tools/canada-gst-hst-calculator.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-
-  <url>
-    <loc>https://infiniteweb.dev/predictions.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://infiniteweb.dev/track-record.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
 </urlset>
