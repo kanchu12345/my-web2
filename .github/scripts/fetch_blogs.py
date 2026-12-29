@@ -39,18 +39,18 @@ OUTPUT_FILE = os.path.abspath(
 MAX_ARTICLES = 36
 
 CATEGORY_IMAGES = {
-    "AI Forecast": ["images/blogs/ai-forecast.webp", "images/blogs/ai-privacy.webp"],
-    "Tech Forecast": ["images/blogs/tech-forecast.webp", "images/blogs/web-design.webp"],
-    "World Politics": ["images/blogs/world-politics.webp", "images/blogs/world-trade.webp"],
-    "Defense & Aerospace": ["images/blogs/defense-aerospace.webp", "images/blogs/defense-radar.webp"],
-    "Vehicles & EVs": ["images/blogs/vehicles-ev.webp", "images/blogs/vehicles-battery.webp"],
-    "Climate & Hazards": ["images/blogs/climate-weather.webp", "images/blogs/seismic-hazards.webp"],
+    "AI Forecast": ["images/blogs/ai-forecast.webp", "images/blogs/ai-robotics.webp", "images/blogs/ai-privacy.webp"],
+    "Tech Forecast": ["images/blogs/tech-forecast.webp", "images/blogs/tech-chips.webp", "images/blogs/tech-speed.webp"],
+    "World Politics": ["images/blogs/world-politics.webp", "images/blogs/world-summit.webp", "images/blogs/world-trade.webp"],
+    "Defense & Aerospace": ["images/blogs/defense-aerospace.webp", "images/blogs/defense-jet.webp", "images/blogs/defense-radar.webp"],
+    "Vehicles & EVs": ["images/blogs/vehicles-ev.webp", "images/blogs/vehicles-supercar.webp", "images/blogs/vehicles-battery.webp"],
+    "Climate & Hazards": ["images/blogs/climate-weather.webp", "images/blogs/climate-monsoon.webp", "images/blogs/seismic-hazards.webp"],
     "Finance & Tools": [
         "images/blogs/finance-tools.webp",
         "images/blogs/finance-property.webp",
         "images/blogs/finance-global.webp",
     ],
-    "Web Design": ["images/blogs/web-design.webp", "images/blogs/tech-forecast.webp"],
+    "Web Design": ["images/blogs/web-design.webp", "images/blogs/web-ui-design.webp", "images/blogs/web-studio.webp"],
 }
 
 CATEGORIES = list(CATEGORY_IMAGES.keys())
