@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Predictions Track Record &amp; Accuracy | Infinite Creative</title>
+  <meta name="description" content="Transparent public track record for Infinite Creative AI Predictions — live accuracy percentage, correct, wrong, and pending counts across Weather, Climate, Geopolitics, Sport, and Wars.">
+  <link rel="canonical" href="https://infiniteweb.dev/track-record.html">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/webp" href="images/logo-100w.webp">
+  <link rel="stylesheet" href="css/main.css?v=2026.5">
+  <link rel="stylesheet" href="css/additions.css?v=2026.5">
+  <meta name="google-adsense-account" content="ca-pub-9379887074142843">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9379887074142843" crossorigin="anonymous"></script>
+  <style>
+    body{background:#080c16!important;color:#f8fafc!important;}
+    .tr-wrap{max-width:1100px;margin:0 auto;padding:120px 20px 70px;}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0 28px;}
+    .kpi{background:#111827;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:18px 20px;}
+    .kpi small{display:block;color:#94a3b8;font-size:12px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+    .kpi strong{font-size:32px;font-weight:900;color:#fff;}
+    .tr-table-wrap{overflow-x:auto;background:#111827;border:1px solid rgba(255,255,255,0.09);border-radius:14px;margin-bottom:28px;}
+    table.tr-table{width:100%;border-collapse:collapse;}
+    table.tr-table th,table.tr-table td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.07);font-size:14px;}
+    table.tr-table th{color:#94a3b8;font-size:12px;text-transform:uppercase;background:rgba(255,255,255,0.03);}
+    .pill-ok{color:#4ade80;font-weight:800;}
+    .pill-no{color:#f87171;font-weight:800;}
+    .pill-pd{color:#7dd3fc;font-weight:800;}
+  </style>
+</head>
+<body>
+  <div id="site-header-container"></div>
+
+  <main class="tr-wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+      <div>
+        <div style="color:#04AA6D;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;">Open Accountability</div>
+        <h1 style="margin:0 0 8px;font-size:clamp(28px,4vw,40px);color:#fff;">Public Prediction Track Record</h1>
+        <p style="margin:0;color:#94a3b8;font-size:14.5px;">Every published prediction is scored honestly as Correct, Wrong, or Pending once its resolution date passes. No silent edits.</p>
+      </div>
+      <a href="predictions.html" style="padding:10px 18px;border-radius:10px;background:#04AA6D;color:#fff;text-decoration:none;font-weight:700;font-size:13px;">&larr; Browse Predictions</a>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi"><small>Overall Accuracy</small><strong id="kAcc">—</strong></div>
+      <div class="kpi"><small>Correct</small><strong id="kCorrect" style="color:#4ade80;">0</strong></div>
+      <div class="kpi"><small>Wrong</small><strong id="kWrong" style="color:#f87171;">0</strong></div>
+      <div class="kpi"><small>Pending</small><strong id="kPending" style="color:#7dd3fc;">0</strong></div>
+    </div>
+
+    <h2 style="font-size:20px;color:#fff;margin:0 0 12px;">Accuracy Per Category</h2>
+    <div class="tr-table-wrap">
+      <table class="tr-table">
+        <thead>
+          <tr><th>Category</th><th>Total</th><th>Correct</th><th>Wrong</th><th>Pending</th><th>Accuracy</th></tr>
+        </thead>
+        <tbody id="catBody"><tr><td colspan="6" style="color:#94a3b8;">Loading...</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2 style="font-size:20px;color:#fff;margin:0 0 12px;">Published Predictions Log</h2>
+    <div class="tr-table-wrap">
+      <table class="tr-table">
+        <thead>
+          <tr><th>Prediction</th><th>Category</th><th>Prob.</th><th>Resolves</th><th>Outcome</th></tr>
+        </thead>
+        <tbody id="logBody"><tr><td colspan="5" style="color:#94a3b8;">Loading...</td></tr></tbody>
+      </table>
+    </div>
+
+    <p style="font-size:12.5px;color:#94a3b8;margin-top:18px;"><strong>Disclaimer:</strong> AI-generated probability estimates based on public data and historical trends — not official forecasts or advice. No prediction claims 100% accuracy.</p>
+  </main>
+
+  <div id="site-footer-container"></div>
+  <script src="js/components.js?v=2026.11" defer></script>
+  <script type="module">
+    import { fetchPublishedPredictions, computeTrackRecord, PREDICTION_CATEGORIES, escapeHtml, formatDate } from './js/predictions-store.js';
+
+    const preds = await fetchPublishedPredictions();
+    const stats = computeTrackRecord(preds);
+
+    document.getElementById('kAcc').textContent = stats.accuracyPct !== null ? `${stats.accuracyPct}%` : 'Pending';
+    document.getElementById('kCorrect').textContent = stats.correct;
+    document.getElementById('kWrong').textContent = stats.wrong;
+    document.getElementById('kPending').textContent = stats.pending;
+
+    document.getElementById('catBody').innerHTML = PREDICTION_CATEGORIES.map(cat => {
+      const c = stats.byCategory[cat];
+      const acc = c.accuracyPct !== null ? `<strong>${c.accuracyPct}%</strong>` : '<span style="color:#94a3b8;">—</span>';
+      return `<tr><td><strong>${cat}</strong></td><td>${c.total}</td><td class="pill-ok">${c.correct}</td><td class="pill-no">${c.wrong}</td><td class="pill-pd">${c.pending}</td><td>${acc}</td></tr>`;
+    }).join('');
+
+    if (preds.length === 0) {
+      document.getElementById('logBody').innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">No published predictions logged yet.</td></tr>';
+    } else {
+      document.getElementById('logBody').innerHTML = preds.map(p => {
+        const out = p.outcome || 'pending';
+        const cls = out === 'correct' ? 'pill-ok' : (out === 'wrong' ? 'pill-no' : 'pill-pd');
+        return `<tr>
+          <td><a href="prediction.html?id=${encodeURIComponent(p.id)}" style="color:#f8fafc;text-decoration:none;font-weight:700;">${escapeHtml(p.title)}</a></td>
+          <td>${escapeHtml(p.category)}</td>
+          <td>${Number(p.probability)}%</td>
+          <td>${formatDate(p.resolution_date)}</td>
+          <td class="${cls}" style="text-transform:uppercase;">${escapeHtml(out)}</td>
+        </tr>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

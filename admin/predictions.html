@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>AI Predictions Review | Infinite Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/webp" href="../images/logo-100w.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+  <style id="authGate">body{display:none!important;}</style>
+  <style>
+    .pred-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px;}
+    .pred-tabs{display:flex;flex-wrap:wrap;gap:8px;}
+    .pred-tab{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;padding:8px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;}
+    .pred-tab.active{background:#04AA6D;border-color:#04AA6D;color:#fff;}
+    .pred-card{background:rgba(19,27,46,0.92);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 20px;margin-bottom:14px;}
+    .pred-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;}
+    .pred-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;}
+    .b-draft{background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+    .b-published{background:rgba(4,170,109,0.18);color:#34d399;border:1px solid rgba(4,170,109,0.4);}
+    .b-rejected{background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.4);}
+    .b-cat{background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);}
+    .pred-title{font-size:17px;font-weight:800;color:#f8fafc;margin:0 0 6px;}
+    .pred-stmt{font-size:14px;color:#e2e8f0;background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:8px;border-left:3px solid #04AA6D;margin:8px 0 10px;}
+    .pred-meta{font-size:12px;color:#94a3b8;display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;}
+    .pred-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .btn-sm{padding:7px 13px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;}
+    .btn-sm:hover{opacity:0.9;}
+    .btn-approve{background:#04AA6D;border-color:#04AA6D;color:#fff;}
+    .btn-warn{background:rgba(245,158,11,0.18);border-color:#f59e0b;color:#fde68a;}
+    .btn-danger{background:rgba(239,68,68,0.18);border-color:#ef4444;color:#fecaca;}
+    .btn-info{background:rgba(56,189,248,0.18);border-color:#38bdf8;color:#bae6fd;}
+    .edit-box{margin-top:12px;padding:14px;background:rgba(8,12,22,0.85);border:1px solid rgba(255,255,255,0.12);border-radius:10px;display:none;}
+    .edit-box label{display:block;font-size:12px;color:#94a3b8;margin:8px 0 4px;font-weight:600;}
+    .edit-box input,.edit-box textarea,.edit-box select{width:100%;padding:8px 10px;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#0f172a;color:#f8fafc;font-size:13px;}
+    .status-toast{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13px;font-weight:600;display:none;background:rgba(4,170,109,0.16);border:1px solid rgba(4,170,109,0.4);color:#6ee7b7;}
+  </style>
+</head>
+<body>
+<script type="module">
+import { auth, onAuthStateChanged } from '../js/firebase-config.js';
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.replace('login.html');
+  } else {
+    const gate = document.getElementById('authGate');
+    if (gate) gate.remove();
+    document.body.style.display = 'block';
+  }
+});
+</script>
+
+<aside class="sidebar">
+  <div class="sb-logo">
+    <img src="../images/logo-100w.webp" alt="Infinite Design" width="32" height="50">
+    <div class="sb-brand"><strong>INFINITE</strong><small>Admin Panel</small></div>
+  </div>
+  <nav class="sb-nav">
+    <a href="dashboard.html?v=2026" class="sb-link">Dashboard</a>
+    <a href="projects.html?v=2026" class="sb-link">Projects &amp; Designs</a>
+    <a href="packages.html?v=2026" class="sb-link">Packages</a>
+    <a href="blogs.html?v=2026" class="sb-link">Blogs</a>
+    <a href="predictions.html" class="sb-link active" style="color:#34d399;font-weight:700;">AI Predictions</a>
+    <a href="tutorials.html?v=2026" class="sb-link">Tutorials</a>
+    <a href="settings.html?v=2026" class="sb-link">Settings</a>
+    <a href="../predictions.html" target="_blank" rel="noopener noreferrer" class="sb-link">View Public Predictions &rarr;</a>
+    <a href="../track-record.html" target="_blank" rel="noopener noreferrer" class="sb-link">View Track Record &rarr;</a>
+  </nav>
+</aside>
+
+<main class="main" style="padding:28px;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+    <div>
+      <h1 style="margin:0 0 4px;font-size:24px;">AI Predictions — Approval &amp; Resolution Desk</h1>
+      <p style="margin:0;color:#94a3b8;font-size:13px;">Review daily AI drafts before publishing. Published predictions are locked — use visible corrections or resolve outcomes.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button id="syncBtn" class="btn-sm btn-info" type="button">⬇ Import Daily Bot Drafts</button>
+      <button id="refreshBtn" class="btn-sm" type="button">↻ Refresh</button>
+    </div>
+  </div>
+
+  <div id="toast" class="status-toast"></div>
+
+  <div class="pred-toolbar">
+    <div class="pred-tabs" id="statusTabs">
+      <button class="pred-tab active" data-tab="draft">Pending Drafts</button>
+      <button class="pred-tab" data-tab="published">Published</button>
+      <button class="pred-tab" data-tab="rejected">Rejected</button>
+      <button class="pred-tab" data-tab="all">All</button>
+    </div>
+    <select id="catFilter" style="padding:8px 12px;border-radius:8px;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,0.16);font-size:13px;">
+      <option value="All">All Categories</option>
+      <option value="Weather">Weather</option>
+      <option value="Climate">Climate</option>
+      <option value="Geopolitics">Geopolitics</option>
+      <option value="Sport">Sport</option>
+      <option value="Wars">Wars</option>
+    </select>
+  </div>
+
+  <div id="listContainer" style="min-height:200px;">Loading predictions...</div>
+</main>
+
+<script type="module">
+import {
+  PREDICTION_CATEGORIES,
+  escapeHtml,
+  formatDate,
+  fetchAllPredictionsAdmin,
+  syncDraftsFromJsonToFirestore,
+  saveDraftEdits,
+  approveAndPublishPrediction,
+  rejectPrediction,
+  resolvePrediction,
+  appendVisibleCorrection,
+  deletePredictionDoc
+} from '../js/predictions-store.js';
+
+let allItems = [];
+let activeTab = 'draft';
+let activeCat = 'All';
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 4500);
+}
+
+async function loadAll(autoImport = false) {
+  const box = document.getElementById('listContainer');
+  box.innerHTML = '<p style="color:#94a3b8;">Loading from Firestore...</p>';
+  try {
+    allItems = await fetchAllPredictionsAdmin();
+    if (autoImport) {
+      const ids = new Set(allItems.map(x => x.id));
+      const added = await syncDraftsFromJsonToFirestore(ids);
+      if (added > 0) {
+        showToast(`Imported ${added} new daily draft(s) for review.`);
+        allItems = await fetchAllPredictionsAdmin();
+      }
+    }
+    render();
+  } catch (err) {
+    box.innerHTML = `<p style="color:#f87171;">Error loading predictions: ${escapeHtml(err.message)}. Make sure you deployed the updated firestore.rules.</p>`;
+  }
+}
+
+function render() {
+  const box = document.getElementById('listContainer');
+  const filtered = allItems.filter(p => {
+    const tabOk = activeTab === 'all' || p.status === activeTab;
+    const catOk = activeCat === 'All' || p.category === activeCat;
+    return tabOk && catOk;
+  });
+
+  // Update tab counts
+  document.querySelectorAll('#statusTabs .pred-tab').forEach(btn => {
+    const t = btn.dataset.tab;
+    const cnt = t === 'all' ? allItems.length : allItems.filter(x => x.status === t).length;
+    const labels = { draft: 'Pending Drafts', published: 'Published', rejected: 'Rejected', all: 'All' };
+    btn.textContent = `${labels[t]} (${cnt})`;
+    btn.classList.toggle('active', t === activeTab);
+  });
+
+  if (filtered.length === 0) {
+    box.innerHTML = '<div class="pred-card"><p style="margin:0;color:#94a3b8;">No predictions in this view. Click <strong>Import Daily Bot Drafts</strong> after the daily workflow runs.</p></div>';
+    return;
+  }
+
+  box.innerHTML = filtered.map(p => {
+    const statusCls = p.status === 'published' ? 'b-published' : (p.status === 'rejected' ? 'b-rejected' : 'b-draft');
+    const sourcesHtml = (p.sources || []).map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;margin-right:10px;">${escapeHtml(s.name)}</a>`).join('') || 'None';
+    const corrHtml = (p.corrections || []).length
+      ? `<div style="margin-top:10px;padding:10px;background:rgba(245,158,11,0.1);border-left:3px solid #f59e0b;border-radius:6px;font-size:12px;"><strong>Corrections Log:</strong>${p.corrections.map(c => `<div style="margin-top:4px;">[${formatDate(c.timestamp)}] ${escapeHtml(c.note)}</div>`).join('')}</div>`
+      : '';
+
+    const actionsHtml = p.status === 'draft'
+      ? `
+        <button class="btn-sm btn-approve" data-act="approve" data-id="${escapeHtml(p.id)}">✓ Approve &amp; Publish</button>
+        <button class="btn-sm btn-info" data-act="toggle-edit" data-id="${escapeHtml(p.id)}">✎ Edit Draft</button>
+        <button class="btn-sm btn-danger" data-act="reject" data-id="${escapeHtml(p.id)}">✕ Reject</button>
+      `
+      : p.status === 'published'
+      ? `
+        <button class="btn-sm btn-approve" data-act="resolve-correct" data-id="${escapeHtml(p.id)}">✓ Mark Correct</button>
+        <button class="btn-sm btn-danger" data-act="resolve-wrong" data-id="${escapeHtml(p.id)}">✕ Mark Wrong</button>
+        <button class="btn-sm btn-warn" data-act="add-correction" data-id="${escapeHtml(p.id)}">+ Add Visible Correction</button>
+        <a class="btn-sm" href="../prediction.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Public Page ↗</a>
+      `
+      : `
+        <button class="btn-sm btn-approve" data-act="approve" data-id="${escapeHtml(p.id)}">Restore &amp; Publish</button>
+        <button class="btn-sm btn-danger" data-act="delete" data-id="${escapeHtml(p.id)}">Delete Permanently</button>
+      `;
+
+    const editForm = p.status === 'draft' ? `
+      <div class="edit-box" id="edit_${escapeHtml(p.id)}">
+        <label>Title</label>
+        <input type="text" data-field="title" value="${escapeHtml(p.title)}">
+        <label>Category</label>
+        <select data-field="category">
+          ${PREDICTION_CATEGORIES.map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>
+        <label>Verifiable Yes/No Statement</label>
+        <input type="text" data-field="statement" value="${escapeHtml(p.statement)}">
+        <label>Probability % (1–99, never 100)</label>
+        <input type="number" min="1" max="99" data-field="probability" value="${Number(p.probability) || 50}">
+        <label>Resolution Date (YYYY-MM-DD)</label>
+        <input type="date" data-field="resolution_date" value="${escapeHtml(p.resolution_date)}">
+        <label>Reasoning</label>
+        <textarea rows="3" data-field="reasoning">${escapeHtml(p.reasoning)}</textarea>
+        <label>Historical Basis (Named Source)</label>
+        <input type="text" data-field="historical_basis" value="${escapeHtml(p.historical_basis || '')}">
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="btn-sm btn-approve" data-act="save-edit" data-id="${escapeHtml(p.id)}">Save Draft Changes</button>
+          <button class="btn-sm" data-act="toggle-edit" data-id="${escapeHtml(p.id)}">Cancel</button>
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="pred-badge ${statusCls}">${escapeHtml(p.status)}</span>
+            <span class="pred-badge b-cat">${escapeHtml(p.category)}</span>
+            <span class="pred-badge" style="background:rgba(255,255,255,0.08);color:#fff;">${Number(p.probability)}% Probability</span>
+            ${p.status === 'published' ? `<span class="pred-badge" style="background:rgba(168,85,247,0.18);color:#d8b4fe;">Outcome: ${escapeHtml(p.outcome || 'pending')}</span>` : ''}
+          </div>
+          <span style="font-size:12px;color:#94a3b8;">Resolves: <strong>${formatDate(p.resolution_date)}</strong></span>
+        </div>
+        <h3 class="pred-title">${escapeHtml(p.title)}</h3>
+        <div class="pred-stmt"><strong>Yes/No Question:</strong> ${escapeHtml(p.statement)}</div>
+        <p style="font-size:13px;color:#cbd5e1;margin:0 0 8px;">${escapeHtml(p.reasoning)}</p>
+        <div class="pred-meta">
+          <span><strong>Historical Basis:</strong> ${escapeHtml(p.historical_basis || 'N/A')}</span>
+          <span><strong>Type:</strong> ${escapeHtml(p.forecast_type || 'daily')}</span>
+          <span><strong>Sources:</strong> ${sourcesHtml}</span>
+        </div>
+        ${corrHtml}
+        <div class="pred-actions">${actionsHtml}</div>
+        ${editForm}
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('statusTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.pred-tab');
+  if (!btn) return;
+  activeTab = btn.dataset.tab;
+  render();
+});
+
+document.getElementById('catFilter').addEventListener('change', e => {
+  activeCat = e.target.value;
+  render();
+});
+
+document.getElementById('syncBtn').addEventListener('click', () => loadAll(true));
+document.getElementById('refreshBtn').addEventListener('click', () => loadAll(false));
+
+document.getElementById('listContainer').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act;
+  const id = btn.dataset.id;
+  const item = allItems.find(x => x.id === id);
+  if (!item) return;
+
+  try {
+    if (act === 'toggle-edit') {
+      const box = document.getElementById('edit_' + id);
+      if (box) box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    } else if (act === 'save-edit') {
+      const box = document.getElementById('edit_' + id);
+      const fields = {};
+      box.querySelectorAll('[data-field]').forEach(inp => { fields[inp.dataset.field] = inp.value; });
+      await saveDraftEdits(id, fields);
+      showToast('Draft updated.');
+      await loadAll(false);
+    } else if (act === 'approve') {
+      await approveAndPublishPrediction(id);
+      showToast('Prediction published! Core terms are now locked.');
+      await loadAll(false);
+    } else if (act === 'reject') {
+      await rejectPrediction(id);
+      showToast('Draft rejected.');
+      await loadAll(false);
+    } else if (act === 'resolve-correct' || act === 'resolve-wrong') {
+      const out = act === 'resolve-correct' ? 'correct' : 'wrong';
+      const note = prompt(`Optional resolution note (source/result) for marking ${out.toUpperCase()}:`, '') ?? '';
+      await resolvePrediction(id, out, note);
+      showToast(`Prediction resolved as ${out.toUpperCase()}. Track record updated!`);
+      await loadAll(false);
+    } else if (act === 'add-correction') {
+      const note = prompt('Enter visible correction note (will be shown publicly with timestamp):');
+      if (note && note.trim()) {
+        await appendVisibleCorrection(id, item.corrections || [], note.trim());
+        showToast('Visible correction appended to public log.');
+        await loadAll(false);
+      }
+    } else if (act === 'delete') {
+      if (confirm('Permanently delete this rejected draft?')) {
+        await deletePredictionDoc(id);
+        showToast('Draft deleted.');
+        await loadAll(false);
+      }
+    }
+  } catch (err) {
+    alert('Action failed: ' + (err.message || err));
+  }
+});
+
+loadAll(true);
+</script>
+</body>
+</html>

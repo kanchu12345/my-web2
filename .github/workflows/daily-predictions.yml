@@ -1,0 +1,45 @@
+name: 🎯 AI Predictions — Daily Draft Generator
+
+on:
+  schedule:
+    # Runs DAILY at 05:30 UTC (11:00 AM Sri Lanka Time)
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  generate-prediction-drafts:
+    name: Fetch Live Data & Generate Prediction Drafts
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🎯 Generate Verified Prediction Drafts (Drafts Only — Never Auto-Published)
+        run: python scripts/generate_predictions.py
+
+      - name: 📝 Check for new drafts
+        id: changes
+        run: |
+          git status --porcelain data/prediction-drafts.json data/predictions-bot-status.json | grep -q . && echo "changed=true" >> $GITHUB_OUTPUT || true
+
+      - name: 💾 Commit and push drafts for Admin Review
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Infinite Predictions Bot"
+          git add data/prediction-drafts.json data/predictions-bot-status.json
+          git commit -m "🎯 Predictions: Daily verified drafts ready for admin review [$(date +'%Y-%m-%d')]"
+          git pull --rebase origin main
+          git push

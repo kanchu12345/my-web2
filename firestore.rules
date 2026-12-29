@@ -38,6 +38,19 @@ service cloud.firestore {
       allow write: if isAuthenticated();
     }
 
+    // AI Predictions: public can read ONLY published predictions;
+    // drafts, approvals, resolutions, and append-only corrections require admin auth
+    match /predictions/{doc} {
+      allow read: if resource.data.status == 'published' || isAuthenticated();
+      allow create, update: if isAuthenticated()
+        && request.resource.data.keys().hasAll(['title', 'category', 'statement', 'probability', 'status'])
+        && isValidString(request.resource.data.title, 4, 220)
+        && request.resource.data.probability is number
+        && request.resource.data.probability >= 1
+        && request.resource.data.probability <= 99;
+      allow delete: if isAuthenticated();
+    }
+
     // Administrative collections - Strictly private
     match /settings/{doc} {
       allow read, write: if isAuthenticated();
