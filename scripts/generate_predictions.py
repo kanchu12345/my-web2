@@ -215,7 +215,7 @@ def discover_flash_models(api_key):
             and "gemini" in m.get("name", "") and "flash" in m.get("name", "")
             and not any(x in m.get("name", "") for x in ("tts", "image", "audio"))
         ]
-        disc.sort(key=lambda s: ("latest" not in s, s), reverse=True)
+        disc.sort(key=lambda s: ("latest" not in s, s))
         return list(dict.fromkeys(disc + defaults))[:5]
     except Exception:
         return defaults
@@ -338,7 +338,7 @@ def generate_category_drafts(api_key, category, live_payload, today_dt):
     weather_rule = ""
     if category == "Weather":
         weather_rule = (
-            f"- Prediction #1 MUST have resolution_date between {today_str} and {max_10d} (forecast_type: 'daily') using the 10-day Open-Meteo forecast.\n"
+            f"- Prediction #1 MUST have resolution_date between {(today_dt + timedelta(days=1)).strftime('%Y-%m-%d')} and {max_10d} (forecast_type: 'daily') using the 10-day Open-Meteo forecast.\n"
             f"- Prediction #2 MUST have resolution_date between {(today_dt + timedelta(days=11)).strftime('%Y-%m-%d')} and {max_30d} (forecast_type: 'trend') and MUST give ONLY a broad trend (above/below ERA5 historical normal temperature or precipitation), NEVER a daily forecast!\n"
         )
 
@@ -438,7 +438,10 @@ def main():
             print("WARN:", err_msg)
             errors.append(err_msg)
 
-    combined = (newly_added + existing)[:MAX_DRAFTS_STORED]
+    # Keep DRAFTS_FILE strictly for pending human-review drafts so auto-published
+    # predictions never reappear as drafts in Admin.
+    new_drafts = [d for d in newly_added if d.get("status") == "draft"]
+    combined = (new_drafts + [d for d in existing if d.get("status") == "draft"])[:MAX_DRAFTS_STORED]
     os.makedirs(os.path.dirname(DRAFTS_FILE), exist_ok=True)
     with open(DRAFTS_FILE, "w", encoding="utf-8") as f:
         json.dump({

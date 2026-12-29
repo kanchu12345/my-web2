@@ -57,10 +57,14 @@
     if (!id) {
       root.innerHTML = '<p style="color:#f87171;">Missing prediction ID. <a href="predictions.html" style="color:#34d399;">Browse all predictions</a>.</p>';
     } else {
-      const p = await fetchPublishedById(id);
-      if (!p) {
-        root.innerHTML = '<p style="color:#f87171;">Prediction not found or not yet published. <a href="predictions.html" style="color:#34d399;">Back to Predictions</a>.</p>';
-      } else {
+      let p = null;
+      try {
+        p = await fetchPublishedById(id);
+      } catch (err) {
+        console.error('Failed to load prediction:', err);
+        root.innerHTML = '<p style="color:#f87171;">Unable to load this prediction right now. Please refresh and try again.</p>';
+      }
+      if (p) {
         document.title = `${p.title} | AI Predictions`;
         const prob = Math.max(1, Math.min(99, Number(p.probability) || 50));
         const out = p.outcome || 'pending';
@@ -111,6 +115,8 @@
 
           <div class="d-disc"><strong>Disclaimer:</strong> ${escapeHtml(DISCLAIMER_TEXT)}</div>
         `;
+      } else if (!root.textContent.includes('Unable to load')) {
+        root.innerHTML = '<p style="color:#f87171;">Prediction not found or not yet published. <a href="predictions.html" style="color:#34d399;">Back to Predictions</a>.</p>';
       }
     }
   </script>

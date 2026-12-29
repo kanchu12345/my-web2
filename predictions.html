@@ -55,7 +55,7 @@
       <div>
         <div class="pred-eyebrow">Verified Forecasting Desk</div>
         <h1 class="pred-h1">AI Predictions</h1>
-        <p class="pred-sub">Clear Yes/No probability forecasts up to 30 days ahead across Weather, Climate, Geopolitics, Sport, and Wars — backed by real public data, human-approved before publishing, and transparently scored.</p>
+        <p class="pred-sub">Clear Yes/No probability forecasts up to 30 days ahead across Weather, Climate, Geopolitics, Sport, and Wars — backed by live public data, transparently scored, and never silently edited.</p>
       </div>
       <div class="pred-top-links">
         <a href="track-record.html" class="pred-btn pred-btn-primary">📊 View Public Track Record</a>
@@ -135,8 +135,13 @@
       render();
     });
 
-    allPreds = await fetchPublishedPredictions();
-    render();
+    try {
+      allPreds = await fetchPublishedPredictions();
+      render();
+    } catch (err) {
+      console.error('Failed to load predictions:', err);
+      document.getElementById('predGrid').innerHTML = `<div style="grid-column:1/-1;background:#111827;border:1px solid rgba(239,68,68,0.35);border-radius:14px;padding:28px;color:#fca5a5;">Unable to load verified predictions right now. Please refresh and try again.</div>`;
+    }
   </script>
 </body>
 </html>

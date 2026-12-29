@@ -101,7 +101,7 @@ export async function syncDraftsFromJsonToFirestore(existingIdsSet) {
   const payload = await res.json();
   const drafts = payload.drafts || [];
   for (const d of drafts) {
-    if (!d.id || existingIdsSet.has(d.id)) continue;
+    if (!d.id || d.status === 'published' || existingIdsSet.has(d.id)) continue;
     const cleanProb = Math.max(1, Math.min(99, Number(d.probability) || 50));
     await setDoc(doc(db, 'predictions', d.id), {
       title: String(d.title || '').slice(0, 220),

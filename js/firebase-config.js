@@ -3,7 +3,7 @@
    Project: infinite-web-f6860
 ═══════════════════════════════════════ */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getFirestore, collection, getDocs, addDoc, updateDoc, setDoc, deleteDoc, doc, onSnapshot, serverTimestamp, query, orderBy, limit }
+import { getFirestore, collection, getDocs, addDoc, updateDoc, setDoc, deleteDoc, doc, onSnapshot, serverTimestamp, query, where, orderBy, limit }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
@@ -49,6 +49,6 @@ try {
 
 export { app, db, auth, storage, analytics, logEvent, appCheck,
   collection, getDocs, addDoc, updateDoc, setDoc, deleteDoc, doc,
-  onSnapshot, serverTimestamp, query, orderBy, limit,
+  onSnapshot, serverTimestamp, query, where, orderBy, limit,
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   ref, uploadBytes, getDownloadURL };
