@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
 """
-Infinite Creative — Global Forecasts, Tech & Editorial Auto-Publisher
+Infinite Creative — Daily World News, Tech & Editorial Auto-Publisher
 =====================================================================
-100% Original, AdSense-Safe Editorial Engine (Zero third-party scraping).
+100% Original, AdSense-Safe World News & Analysis Engine (Zero third-party copying).
 
-Dedicated Sections:
-  1. AI Forecast
-  2. Tech Forecast
-  3. World Politics
-  4. Defense & Aerospace
-  5. Vehicles & EVs
-  6. Finance & Tools
-  7. Web Design
+Dedicated Sections (matching the World News & AI Predictions topic map):
+  - World Politics        - Climate & Hazards
+  - AI & Tech             - Science & Space
+  - Economy & Markets     - Defense & Aerospace
+  - Crypto & Markets      - Cybersecurity
+  - Sport                 - Vehicles & EVs
+  - Entertainment & Gaming
+  - Web Design
 
-Each section uses topic-matched local WebP cover images in images/blogs/.
-When GEMINI_API_KEY is set in GitHub Secrets, generates 1 brand-new,
-human-style forecast/editorial article per scheduled run, rotating across
-all 7 sections and automatically matching the right topic cover image.
+Verifiable Yes/No probability predictions live separately on predictions.html;
+this blog publishes timely, factual World News & Live Analysis briefings.
 """
 
 import json
@@ -39,17 +37,17 @@ OUTPUT_FILE = os.path.abspath(
 MAX_ARTICLES = 36
 
 CATEGORY_IMAGES = {
-    "AI Forecast": ["images/blogs/ai-forecast.webp", "images/blogs/ai-robotics.webp", "images/blogs/ai-privacy.webp"],
-    "Tech Forecast": ["images/blogs/tech-forecast.webp", "images/blogs/tech-chips.webp", "images/blogs/tech-speed.webp"],
     "World Politics": ["images/blogs/world-politics.webp", "images/blogs/world-summit.webp", "images/blogs/world-trade.webp"],
-    "Defense & Aerospace": ["images/blogs/defense-aerospace.webp", "images/blogs/defense-jet.webp", "images/blogs/defense-radar.webp"],
-    "Vehicles & EVs": ["images/blogs/vehicles-ev.webp", "images/blogs/vehicles-supercar.webp", "images/blogs/vehicles-battery.webp"],
     "Climate & Hazards": ["images/blogs/climate-weather.webp", "images/blogs/climate-monsoon.webp", "images/blogs/seismic-hazards.webp"],
-    "Finance & Tools": [
-        "images/blogs/finance-tools.webp",
-        "images/blogs/finance-property.webp",
-        "images/blogs/finance-global.webp",
-    ],
+    "AI & Tech": ["images/blogs/ai-forecast.webp", "images/blogs/ai-robotics.webp", "images/blogs/ai-privacy.webp"],
+    "Science & Space": ["images/blogs/tech-forecast.webp", "images/blogs/tech-chips.webp", "images/blogs/tech-speed.webp"],
+    "Economy & Markets": ["images/blogs/finance-tools.webp", "images/blogs/finance-property.webp", "images/blogs/finance-global.webp"],
+    "Defense & Aerospace": ["images/blogs/defense-aerospace.webp", "images/blogs/defense-jet.webp", "images/blogs/defense-radar.webp"],
+    "Crypto & Markets": ["images/blogs/finance-global.webp", "images/blogs/tech-chips.webp", "images/blogs/finance-tools.webp"],
+    "Cybersecurity": ["images/blogs/defense-radar.webp", "images/blogs/ai-privacy.webp", "images/blogs/tech-speed.webp"],
+    "Sport": ["images/blogs/world-summit.webp", "images/blogs/vehicles-supercar.webp", "images/blogs/world-trade.webp"],
+    "Vehicles & EVs": ["images/blogs/vehicles-ev.webp", "images/blogs/vehicles-supercar.webp", "images/blogs/vehicles-battery.webp"],
+    "Entertainment & Gaming": ["images/blogs/web-ui-design.webp", "images/blogs/ai-robotics.webp", "images/blogs/vehicles-supercar.webp"],
     "Web Design": ["images/blogs/web-design.webp", "images/blogs/web-ui-design.webp", "images/blogs/web-studio.webp"],
 }
 
@@ -60,7 +58,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_predict_ai_2027_2030_jobs_agents",
         "title": "2027–2030 AI Predictions: 5 Bold Shifts That Will Redefine Jobs, Coding & Smartphones",
-        "category": "AI Forecast",
+        "category": "AI & Tech",
         "date": "Dec 27, 2026",
         "description": "Our 2027–2030 AI Prediction Scorecard: probability ratings for autonomous coding teams, AI-native smartphones, humanoid factory workers, and what skills surge in value.",
         "image": "images/blogs/ai-forecast.webp",
@@ -79,7 +77,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_ai_agents_forecast_2026_2028",
         "title": "AI Forecast 2026–2028: From Chatbots to Autonomous Multi-Agent Workflows",
-        "category": "AI Forecast",
+        "category": "AI & Tech",
         "date": "Dec 27, 2026",
         "description": "Why the next 24 months of artificial intelligence aren't about bigger chat boxes — they are about autonomous agents that plan, verify, and execute real work.",
         "image": "images/blogs/ai-forecast.webp",
@@ -97,7 +95,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_bg_remover_privacy_2026",
         "title": "Why You Should Never Upload Private Photos to Random AI Background Removers",
-        "category": "AI Forecast",
+        "category": "AI & Tech",
         "date": "Dec 25, 2026",
         "description": "How on-device WebAssembly AI keeps your product photos, IDs, and portraits 100% private inside your browser without touching remote servers.",
         "image": "images/blogs/ai-privacy.webp",
@@ -116,7 +114,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_predict_tech_2027_2030_hardware",
         "title": "2027–2030 Tech Predictions: Goodbye Chargers? Solid-State Phones, Smart Glasses & 6G Trials",
-        "category": "Tech Forecast",
+        "category": "Science & Space",
         "date": "Dec 27, 2026",
         "description": "What consumer and enterprise technology will actually look like by 2030: silicon-carbon 4-day phone batteries, lightweight AR glasses, and satellite-to-phone connectivity.",
         "image": "images/blogs/tech-forecast.webp",
@@ -135,7 +133,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_tech_forecast_2nm_quantum_2027",
         "title": "Tech Forecast 2027: 2nm AI Silicon, Glass Substrates & Practical Quantum Milestones",
-        "category": "Tech Forecast",
+        "category": "Science & Space",
         "date": "Dec 27, 2026",
         "description": "A clear look at the hardware breakthroughs powering the next decade: 2nm gate-all-around chips, optical interconnects, and error-corrected quantum processors.",
         "image": "images/blogs/tech-forecast.webp",
@@ -152,7 +150,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_pagespeed_zero_cls_case_study",
         "title": "How We Hit 100/100 SEO & 0.000 Layout Shift (CLS) on a Live Production Site",
-        "category": "Tech Forecast",
+        "category": "Science & Space",
         "date": "Dec 23, 2026",
         "description": "A real-world engineering walkthrough of the exact fixes that eliminated 760ms render-blocking fonts, dropped CLS from 0.273 to 0.000, and pushed SEO to 100/100.",
         "image": "images/blogs/web-design.webp",
@@ -371,7 +369,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_uk_vat_guide_2026",
         "title": "UK VAT Explained (2026): Adding & Removing 20% VAT Without Invoice Mistakes",
-        "category": "Finance & Tools",
+        "category": "Economy & Markets",
         "date": "Dec 27, 2026",
         "description": "A practical guide for UK freelancers and small businesses on calculating 20% VAT, extracting VAT from gross prices, and avoiding common HMRC invoice errors.",
         "image": "images/blogs/finance-tools.webp",
@@ -387,7 +385,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_uk_stamp_duty_mortgage_2026",
         "title": "UK Stamp Duty (SDLT) & Monthly Mortgage Maths: What Buyers Need to Budget",
-        "category": "Finance & Tools",
+        "category": "Economy & Markets",
         "date": "Dec 24, 2026",
         "description": "Buying a home in England or Northern Ireland? Learn how Stamp Duty Land Tax slices work, how deposit size shifts monthly repayments, and how to stress-test rates.",
         "image": "images/blogs/finance-property.webp",
@@ -399,7 +397,7 @@ CURATED_ORIGINAL_ARTICLES = [
     {
         "id": "ic_global_tax_us_au_ca_2026",
         "title": "US Sales Tax, Australia 10% GST & Canada HST: Quick Cross-Border Guide (2026)",
-        "category": "Finance & Tools",
+        "category": "Economy & Markets",
         "date": "Dec 20, 2026",
         "description": "Invoicing international clients? Compare US state sales taxes, Australia's 1/11th GST rule, and Canada's GST/HST/PST province rates in one handy reference.",
         "image": "images/blogs/finance-global.webp",
@@ -510,23 +508,35 @@ def fetch_live_signals(target_cat):
     signals = []
 
     if target_cat == "World Politics":
-        signals += _fetch_rss_headlines(gnews("geopolitics diplomacy sanctions military tension when:3d"), 6)
-        signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/news/world/rss.xml", 5)
+        signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/news/world/rss.xml", 6)
+        signals += _fetch_rss_headlines(gnews("geopolitics diplomacy summit sanctions world news when:2d"), 6)
     elif target_cat == "Defense & Aerospace":
-        signals += _fetch_rss_headlines(gnews("naval deployment defense aerospace conflict strategy when:3d"), 6)
+        signals += _fetch_rss_headlines(gnews("defense aerospace military aviation satellite launch when:3d"), 6)
         signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/news/world/rss.xml", 4)
     elif target_cat == "Climate & Hazards":
         signals += _fetch_usgs_quakes(5)
         signals += _fetch_rss_headlines("https://www.gdacs.org/xml/rss.xml", 5)
-        signals += _fetch_rss_headlines(gnews("cyclone monsoon flood landslide weather warning when:3d"), 4)
-    elif target_cat == "AI Forecast":
-        signals += _fetch_rss_headlines(gnews("artificial intelligence model release AI agents robotics when:3d"), 7)
-    elif target_cat == "Tech Forecast":
-        signals += _fetch_rss_headlines(gnews("semiconductor chip quantum smartphone technology launch when:3d"), 7)
+        signals += _fetch_rss_headlines(gnews("extreme weather cyclone flood monsoon climate news when:3d"), 4)
+    elif target_cat == "AI & Tech":
+        signals += _fetch_rss_headlines("https://techcrunch.com/feed/", 6)
+        signals += _fetch_rss_headlines("https://feeds.arstechnica.com/arstechnica/index", 6)
+    elif target_cat == "Science & Space":
+        signals += _fetch_rss_headlines("https://www.nasa.gov/news-release/feed/", 6)
+        signals += _fetch_rss_headlines(gnews("space mission rocket launch astronomy science breakthrough when:3d"), 6)
+    elif target_cat == "Economy & Markets":
+        signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/news/business/rss.xml", 6)
+        signals += _fetch_rss_headlines(gnews("stock market gold price currency exchange rate inflation Fed when:2d"), 6)
+    elif target_cat == "Crypto & Markets":
+        signals += _fetch_rss_headlines(gnews("Bitcoin Ethereum crypto market ETF regulation news when:2d"), 10)
+    elif target_cat == "Cybersecurity":
+        signals += _fetch_rss_headlines(gnews("cybersecurity zero-day CVE ransomware CISA security patch when:3d"), 10)
+    elif target_cat == "Sport":
+        signals += _fetch_rss_headlines("https://feeds.bbci.co.uk/sport/rss.xml", 10)
     elif target_cat == "Vehicles & EVs":
-        signals += _fetch_rss_headlines(gnews("electric vehicle battery autonomous car launch when:3d"), 7)
-    elif target_cat == "Finance & Tools":
-        signals += _fetch_rss_headlines(gnews("UK tax interest rates US economy mortgage inflation when:3d"), 6)
+        signals += _fetch_rss_headlines(gnews("electric vehicle EV battery automotive launch news when:3d"), 10)
+    elif target_cat == "Entertainment & Gaming":
+        signals += _fetch_rss_headlines("https://variety.com/feed/", 6)
+        signals += _fetch_rss_headlines("https://feeds.ign.com/ign/all", 6)
     else:
         signals += _fetch_rss_headlines(gnews("web development Google SEO Core Web Vitals CSS when:7d"), 6)
 
@@ -691,118 +701,109 @@ def generate_unique_cover(api_key, image_prompt, slug, fallback_image):
     return fallback_image
 
 
-FORECAST_ROTATION = [
+WORLD_NEWS_ROTATION = [
     "World Politics",
+    "Economy & Markets",
+    "AI & Tech",
     "Climate & Hazards",
+    "Science & Space",
     "Defense & Aerospace",
-    "AI Forecast",
+    "Crypto & Markets",
+    "Cybersecurity",
+    "Sport",
     "Vehicles & EVs",
-    "Tech Forecast",
+    "Entertainment & Gaming",
 ]
+
+LEGACY_CATEGORY_MAP = {
+    "AI Forecast": "AI & Tech",
+    "Tech Forecast": "Science & Space",
+    "Finance & Tools": "Economy & Markets",
+}
 
 
 def generate_gemini_article(articles):
-    """Generate 1 fresh, live-signal forecast article rotating strictly through the 6 high-impact forecast sections."""
+    """Generate 1 fresh, live-signal World News briefing rotating strictly across the 11 World News sections."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("INFO: GEMINI_API_KEY not set — keeping curated original editorial library.")
         write_status("skipped", "GEMINI_API_KEY secret is empty or not set", False)
         return None
 
-    # Strict round-robin rotation across the 6 live forecast sections (never repeats Web Design twice!)
+    # Strict round-robin rotation across the World News sections
     counts = {c: 0 for c in CATEGORIES}
+    img_usage = {}
     for a in articles:
         if a.get("category") in counts:
             counts[a["category"]] += 1
+        if a.get("image"):
+            img_usage[a["image"]] = img_usage.get(a["image"], 0) + 1
 
     last_cat = articles[0].get("category") if articles else None
-    if last_cat in FORECAST_ROTATION:
-        next_idx = (FORECAST_ROTATION.index(last_cat) + 1) % len(FORECAST_ROTATION)
-        target_cat = FORECAST_ROTATION[next_idx]
+    if last_cat in WORLD_NEWS_ROTATION:
+        next_idx = (WORLD_NEWS_ROTATION.index(last_cat) + 1) % len(WORLD_NEWS_ROTATION)
+        target_cat = WORLD_NEWS_ROTATION[next_idx]
     else:
-        target_cat = FORECAST_ROTATION[0]  # Start immediately with World Politics!
+        target_cat = WORLD_NEWS_ROTATION[0]
 
     existing_titles = "\n".join(f"- {a['title']}" for a in articles[:25])
     now_dt = datetime.now(timezone.utc)
     today_str = now_dt.strftime("%b %d, %Y").replace(" 0", " ")
-    # Compute rolling 1–2 month forecast window (e.g. "January–February 2027")
-    m1 = (now_dt.month % 12) + 1
-    y1 = now_dt.year + (1 if now_dt.month == 12 else 0)
-    m2 = (m1 % 12) + 1
-    y2 = y1 + (1 if m1 == 12 else 0)
-    m1_name = datetime(y1, m1, 1).strftime("%B")
-    m2_name = datetime(y2, m2, 1).strftime("%B")
-    forecast_window = f"{m1_name}–{m2_name} {y2}" if y1 == y2 else f"{m1_name} {y1}–{m2_name} {y2}"
 
     safety_note = ""
-    historical_lens = ""
     if target_cat in ("World Politics", "Defense & Aerospace"):
         safety_note = (
-            "- Maintain a strictly objective, think-tank, non-partisan, non-graphic, "
-            "Google AdSense-compliant tone (focus on geopolitical risk forecasting, conflict escalation/de-escalation "
-            "probabilities, diplomacy, trade/shipping chokepoints, and defense economics — zero graphic violence or sensationalism)."
-        )
-        historical_lens = (
-            "\nHistorical-Record Forecasting Requirement:\n"
-            "- Explicitly ground your 30–60 day geopolitical & conflict-risk forecast in **multi-decade historical records** "
-            "(e.g., past 20–40 year patterns in maritime chokepoints, sanctions/tariff cycles, regional flashpoints, "
-            "ceasefire durability statistics, and energy-price shock precedents).\n"
-            "- Include a dedicated <h2>Historical Pattern Analysis (What Past Decades Show)</h2> section comparing "
-            "today's tension indicators against 2–3 concrete historical precedents, plus escalation vs. diplomacy probability %.\n"
+            "- Maintain a strictly objective, neutral, non-partisan, non-graphic, "
+            "Google AdSense-compliant newsroom tone (zero sensationalism or graphic violence)."
         )
     elif target_cat == "Climate & Hazards":
         safety_note = (
-            "- Maintain a strictly scientific, calm, non-alarmist, Google AdSense-compliant tone: "
-            "NEVER fabricate a fake exact calendar date/time for an earthquake or tsunami. "
-            "Clearly distinguish seasonal weather/flood/cyclone/landslide statistical risk windows (which CAN be forecasted from historical records) "
-            "from seismic/tsunami zone readiness (where exact dates cannot be predicted, only regional risk & early-warning tech)."
+            "- Maintain a strictly scientific, calm, non-alarmist, Google AdSense-compliant tone. "
+            "Cite only verified USGS/GDACS/weather observations — never fabricate exact future earthquake/tsunami dates."
         )
-        historical_lens = (
-            "\nHistorical-Record Forecasting Requirement:\n"
-            "- Explicitly ground your 30–60 day natural hazard & weather risk outlook in **multi-decade historical records** "
-            "(e.g., 30-year ENSO / El Niño–La Niña & Indian Ocean Dipole records, historical monsoon rainfall & landslide/earth-slip "
-            "peak windows in Sri Lanka & South Asia, Bay of Bengal / Pacific cyclone season tracks, and historical Ring-of-Fire / "
-            "Sumatra-Andaman seismic readiness zones).\n"
-            "- Include a dedicated <h2>Historical Record Analysis (30-Year Pattern Study)</h2> section plus a "
-            "Regional Hazard Risk Index (Low / Moderate / Elevated) for storms, floods, landslides/earth slips, and seismic readiness.\n"
+    elif target_cat in ("Economy & Markets", "Crypto & Markets"):
+        safety_note = (
+            "- Maintain an objective financial-news tone (BBC Business / Reuters style). "
+            "Add a brief note that the article is informational news analysis and NOT financial or investment advice."
         )
 
     live_signals = fetch_live_signals(target_cat)
     signals_block = (
-        f"\nLIVE REAL-WORLD SIGNALS FROM THE LAST 48–72 HOURS (use these REAL current events + Google Search to ground your forecast — NEVER copy headlines verbatim, synthesize original analysis!):\n{live_signals}\n"
+        f"\nLIVE REAL-WORLD NEWS SIGNALS FROM THE LAST 48–72 HOURS (synthesize completely original news reporting & analysis — NEVER copy headlines or text verbatim!):\n{live_signals}\n"
         if live_signals
         else ""
     )
 
-    prompt = f"""You are a senior intelligence analyst & near-term forecaster for Infinite Creative (https://infiniteweb.dev).
+    prompt = f"""You are a senior World News editor & analyst for Infinite Creative (https://infiniteweb.dev).
 Today's date is {today_str}.
-Write ONE deep, timely, human-style **Next 7–60 Days Live Intelligence Forecast & Watchlist Briefing ({forecast_window})** (**950–1,300 words**) specifically for the category: **{target_cat}**.
+Write ONE crisp, timely, 100% original **World News Briefing & Explainer** (**850–1,200 words**) specifically for the news section: **{target_cat}**.
 
-Focus on REAL breaking developments happening RIGHT NOW (naval/diplomatic flashpoints, active storms/quakes/monsoons, real AI/tech/EV announcements) combined with multi-decade historical patterns to forecast what happens next over the **next 7 to 60 days ({forecast_window})** — NOT generic textbook fluff!
-{signals_block}{historical_lens}
+IMPORTANT: Verifiable Yes/No probability predictions and forecasts live on our separate dedicated AI Predictions page (predictions.html).
+So do NOT include a "Prediction Scorecard" or percentage probability guesses in this article! Focus purely on **real breaking news, verified facts, background context, global impact, and key developments to watch**.
+{signals_block}
 
 Do NOT repeat any existing title:
 {existing_titles}
 
-Required Magazine Structure (make readers want to check back every week & share it):
-1. Opening hook (<p>...</p>): 2–3 sharp sentences explaining what makes the next 30–60 days ({forecast_window}) pivotal for {target_cat}.
-2. Executive Summary Box: <div style="background:#f0fdf4;border-left:4px solid #04AA6D;border-radius:10px;padding:16px 20px;margin:20px 0;"> with 3 punchy bullet takeaways for the next 60 days.
-3. <h2>{forecast_window} Prediction Scorecard (Next 30–60 Days)</h2>: 4 concrete near-term predictions, each starting with a realistic confidence rating and timeframe (e.g., "<strong>85% Probability (Next 30 Days) — ...</strong>", "<strong>70% Likely (Within 60 Days) — ...</strong>", "<strong>45% Wildcard — ...</strong>").
-4. <h2>30-Day vs 60-Day Forecast Matrix</h2>: A clean HTML <table> (wrapped in <div style="overflow-x:auto;">) comparing Current Signal vs Next 30 Days vs Next 60 Days vs Confidence %.
-5. <h2>Regional Watchlist (UK, USA, Europe, Australia &amp; South Asia)</h2>: 2 thoughtful paragraphs analyzing what to expect in different regions over the next 1–2 months.
-6. <h2>Practical Playbook: What You Should Do This Month</h2>: 4 numbered actionable steps (<ol><li>...</li></ol>).
-7. <h2>Frequently Asked Questions</h2>: 3 sharp Q&amp;As (<h3>Question</h3><p>Answer</p>).
+Required Newsroom Structure (clear, trustworthy, AdSense-safe):
+1. Opening lead (<p>...</p>): 2–3 sharp sentences summarizing the most important breaking development(s) in {target_cat} right now ({today_str}).
+2. Key Facts Box: <div style="background:#f0fdf4;border-left:4px solid #04AA6D;border-radius:10px;padding:16px 20px;margin:20px 0;"> with 3–4 punchy factual bullet takeaways.
+3. <h2>What Happened &amp; Latest Developments</h2>: 2–3 well-structured paragraphs synthesizing today's real news cleanly in original prose.
+4. <h2>Context &amp; Snapshot Table</h2>: A clean HTML <table> (wrapped in <div style="overflow-x:auto;">) summarizing the key actors/metrics/events, status, and global significance.
+5. <h2>Global &amp; Regional Impact</h2>: How this story affects readers, industries, or economies across the UK, USA, Europe, Australia, and South Asia.
+6. <h2>What to Watch Next</h2>: 3 concrete upcoming milestones, official announcements, or dates journalists are tracking (factual — no invented probability percentages!).
+7. <h2>Frequently Asked Questions</h2>: 3 concise reader Q&amp;As (<h3>Question</h3><p>Answer</p>).
 
 Strict rules:
-- Write like a sharp human journalist/analyst (The Economist / Bloomberg / MIT Technology Review tone): crisp, timely, grounded, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
+- Write like a sharp human newsroom journalist (Reuters / BBC / Economist tone): neutral, accurate, crisp, zero AI clichés ("In today's fast-paced world", "delve into", "tapestry").
 {safety_note}
 - Use clean semantic HTML in body_html (<p>, <h2>, <h3>, <ul>, <ol>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <div>, <strong>, <code>). No <html> or <body> wrapper tags.
-- Include 1 natural internal link to either tools/index.html, services.html, or packages.html where relevant.
+- Include 1 natural internal link to either predictions.html (for readers who want data-backed Yes/No forecasts), tools/index.html, or services.html where relevant.
 - Return ONLY valid JSON with exact keys:
-  "title" (string, timely & under 78 chars, e.g. "{forecast_window} {target_cat}: ..."),
+  "title" (string, timely news headline under 80 chars),
   "description" (string, 120-165 chars),
-  "image_prompt" (string, 15-25 words describing a vivid, specific, text-free 16:9 magazine cover scene for THIS exact article topic),
-  "body_html" (string, clean HTML, at least 900 words)
+  "image_prompt" (string, 15-25 words describing a vivid, specific, text-free 16:9 newsroom magazine cover scene for THIS exact story),
+  "body_html" (string, clean HTML, at least 800 words)
 """
 
     try:
@@ -817,20 +818,21 @@ Strict rules:
             return None
 
         slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:38]
-        img_pool = CATEGORY_IMAGES.get(target_cat, ["images/blogs/tech-forecast.webp"])
-        fallback_img = img_pool[counts[target_cat] % len(img_pool)]
+        img_pool = CATEGORY_IMAGES.get(target_cat, ["images/blogs/world-politics.webp"])
+        # Pick the least-used cover image in the pool to avoid adjacent duplicate thumbnails
+        fallback_img = min(img_pool, key=lambda p: img_usage.get(p, 0))
         img = generate_unique_cover(api_key, img_prompt, f"{slug}_{now_dt.strftime('%Y%m%d')}", fallback_img)
 
         write_status("published", f"[{target_cat}] {title}", True)
         return {
-            "id": f"ic_ai_{slug}_{datetime.now(timezone.utc).strftime('%Y%m%d')}",
+            "id": f"ic_news_{slug}_{datetime.now(timezone.utc).strftime('%Y%m%d')}",
             "title": title,
             "category": target_cat,
             "date": today_str,
             "description": desc,
             "image": img,
             "body_html": body_html,
-            "source": "Infinite Creative Editorial",
+            "source": "Infinite World News",
             "fetched_at": datetime.now(timezone.utc).isoformat(),
         }
     except Exception as exc:
@@ -848,8 +850,9 @@ def main():
             with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
                 old = json.load(f)
             for art in old.get("articles", []):
-                # Preserve all existing Infinite Creative original articles (including enriched deep-dives & AI posts)
-                if str(art.get("id", "")).startswith("ic_") and art.get("category") in CATEGORY_IMAGES:
+                cat = LEGACY_CATEGORY_MAP.get(art.get("category"), art.get("category"))
+                if str(art.get("id", "")).startswith("ic_") and cat in CATEGORY_IMAGES:
+                    art["category"] = cat
                     existing_by_id[art["id"]] = art
         except Exception:
             existing_by_id = {}
@@ -867,7 +870,7 @@ def main():
     new_art = generate_gemini_article(articles)
     if new_art and new_art["id"] not in by_id:
         articles.insert(0, new_art)
-        print(f"PUBLISHED NEW ARTICLE [{new_art['category']}]: {new_art['title']}")
+        print(f"PUBLISHED NEW WORLD NEWS ARTICLE [{new_art['category']}]: {new_art['title']}")
     elif os.path.exists(OUTPUT_FILE) and len(by_id) == len(existing_by_id):
         print("INFO: No new article generated; leaving data/blogs.json unchanged.")
         return
@@ -884,7 +887,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"SUCCESS: Saved {len(articles)} original articles across {len(CATEGORIES)} forecast sections!")
+    print(f"SUCCESS: Saved {len(articles)} original articles across {len(CATEGORIES)} World News sections!")
 
 
 if __name__ == "__main__":
