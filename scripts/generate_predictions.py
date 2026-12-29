@@ -5,7 +5,8 @@ Infinite Creative — Daily AI Predictions Draft Generator
 Generates up to 2 verifiable Yes/No prediction DRAFTS per category every day:
   Categories: Weather, Climate, Geopolitics, Sport, Wars, Stock Market, Currency, Gold,
               Technology & AI, Space & Science, Economy & Macro, Crypto & Markets,
-              Cybersecurity, Entertainment & Gaming
+              Cybersecurity, Entertainment & Gaming, Sri Lanka & World,
+              Global Threats & Hazards
 
 Strict Data Integrity Rules:
   1. Uses ONLY live data from reliable public APIs/feeds:
@@ -21,6 +22,8 @@ Strict Data Integrity Rules:
      - Crypto & Markets: CoinGecko Public API (BTC, ETH, SOL) + Google News Crypto RSS
      - Cybersecurity: CISA KEV JSON Feed + Google News Cybersecurity RSS
      - Entertainment & Gaming: Variety RSS + IGN RSS + Google News Entertainment RSS
+     - Sri Lanka & World: EconomyNext RSS + Ada Derana RSS + Open Exchange Rates (USD/LKR) + Google News SL Bilateral RSS
+     - Global Threats & Hazards: GDACS Disaster Alerts RSS + USGS Earthquakes GeoJSON + NOAA SWPC Space Weather Alerts
   2. Never invents data, sources, or numbers. If live data is missing for a
      category, that category is SKIPPED.
   3. Forecast window: 1 to 30 days ahead. For Weather beyond 10 days, strictly
@@ -64,8 +67,10 @@ CATEGORIES = [
     "Crypto & Markets",
     "Cybersecurity",
     "Entertainment & Gaming",
+    "Sri Lanka & World",
+    "Global Threats & Hazards",
 ]
-MAX_DRAFTS_STORED = 140
+MAX_DRAFTS_STORED = 160
 _DISCOVERED_MODELS_CACHE = None
 UA = "Mozilla/5.0 InfinitePredictionsBot/1.0"
 
@@ -224,6 +229,7 @@ def fetch_news_category_data(category):
             sources.append({"name": feed_name, "url": item["url"]})
 
     return {"signals": signals[:12], "sources": sources}
+
 
 
 def _fetch_yahoo_chart(symbol, rng="10d"):
@@ -457,6 +463,7 @@ def fetch_economy_macro_data():
     return {"signals": signals[:12], "sources": sources}
 
 
+
 def fetch_crypto_data():
     """Fetch live BTC/ETH/SOL prices from CoinGecko + crypto news RSS."""
     records = []
@@ -538,6 +545,88 @@ def fetch_entertainment_gaming_data():
             sources.append({"name": feed_name, "url": item["url"]})
 
     return {"signals": signals[:12], "sources": sources}
+
+
+def fetch_sri_lanka_world_data():
+    """Fetch Sri Lanka bilateral/trade/economy signals (EconomyNext, Ada Derana, USD/LKR, GNews)."""
+    records = []
+    sources = []
+    try:
+        er = _http_get_json("https://open.er-api.com/v6/latest/USD", timeout=12)
+        lkr = (er.get("rates") or {}).get("LKR")
+        if lkr:
+            records.append({
+                "metric": "USD/LKR Spot Reference Rate",
+                "rate": round(float(lkr), 2),
+                "updated_utc": er.get("time_last_update_utc"),
+            })
+            sources.append({"name": "Open Exchange Rates API (USD/LKR)", "url": "https://open.er-api.com/"})
+    except Exception as exc:
+        print(f"DEBUG: SL USD/LKR skip: {exc}")
+
+    feeds = [
+        ("EconomyNext", "https://economynext.com/feed/"),
+        ("Ada Derana", "https://www.adaderana.lk/rss.php"),
+        (
+            "Google News SL Bilateral",
+            "https://news.google.com/rss/search?q=(%22Sri+Lanka%22)+(India+OR+China+OR+US+OR+UK+OR+IMF+OR+trade+OR+agreement+OR+port)+when:5d&hl=en-US&gl=US&ceid=US:en",
+        ),
+    ]
+    for feed_name, url in feeds:
+        for item in _http_get_rss(url, limit=5):
+            records.append({"source": feed_name, "headline": item["title"], "published": item["published"]})
+            sources.append({"name": feed_name, "url": item["url"]})
+
+    return {"records": records[:14], "sources": sources}
+
+
+def fetch_global_threats_data():
+    """Fetch verifiable natural hazard & space weather alerts (GDACS, USGS, NOAA SWPC)."""
+    records = []
+    sources = []
+
+    for g in _http_get_rss("https://www.gdacs.org/xml/rss.xml", limit=5):
+        records.append({"type": "GDACS Disaster Alert", "alert": g["title"], "published": g["published"]})
+        sources.append({"name": "GDACS Global Disaster Alert System", "url": g["url"]})
+
+    try:
+        usgs = _http_get_json("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson", timeout=15)
+        feats = sorted(
+            usgs.get("features") or [],
+            key=lambda f: float((f.get("properties") or {}).get("mag") or 0),
+            reverse=True,
+        )[:4]
+        for f in feats:
+            p = f.get("properties") or {}
+            if p.get("place"):
+                records.append({
+                    "type": "USGS Recent Seismic Event",
+                    "magnitude": p.get("mag"),
+                    "place": p.get("place"),
+                    "tsunami_flag": bool(p.get("tsunami")),
+                })
+        if feats:
+            sources.append({"name": "USGS Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/earthquakes/map/"})
+    except Exception as exc:
+        print(f"DEBUG: Threats USGS skip: {exc}")
+
+    try:
+        swpc = _http_get_json("https://services.swpc.noaa.gov/products/alerts.json", timeout=15)
+        if isinstance(swpc, list):
+            for a in swpc[:3]:
+                msg = str(a.get("message") or "").strip().replace("\r\n", " ")[:180]
+                if msg:
+                    records.append({
+                        "type": "NOAA Space Weather Alert",
+                        "issued": str(a.get("issue_datetime") or "")[:16],
+                        "summary": msg,
+                    })
+            if swpc:
+                sources.append({"name": "NOAA Space Weather Prediction Center", "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings"})
+    except Exception as exc:
+        print(f"DEBUG: NOAA SWPC skip: {exc}")
+
+    return {"records": records[:12], "sources": sources}
 
 
 def discover_flash_models(api_key):
@@ -702,6 +791,18 @@ def generate_category_drafts(api_key, category, live_payload, today_dt):
             "- STRICTLY informational probability framing — NEVER give buy/sell/hold or financial/investment advice.\n"
         )
 
+    special_rule = ""
+    if category == "Sri Lanka & World":
+        special_rule = (
+            "- Focus strictly on VERIFIABLE, publicly documented bilateral milestones between Sri Lanka and world partners (e.g., India, China, US, UK, EU, UAE, Japan), official IMF/CBSL announcements, USD/LKR thresholds, port/energy/trade agreements, or tourism data.\n"
+            "- NEVER speculate about 'hidden agendas', secret political motives, or unverified rumors. Maintain a strictly neutral, balanced, non-partisan tone.\n"
+        )
+    elif category == "Global Threats & Hazards":
+        special_rule = (
+            "- Focus strictly on observable, verifiable hazard monitoring milestones (e.g., GDACS Orange/Red alerts, NOAA geomagnetic storm watch thresholds, or broad statistical USGS regional M5.5+ seismic activity windows).\n"
+            "- SCIENTIFIC INTEGRITY RULE: NEVER claim to predict the exact calendar date/time or exact epicenter of a future earthquake or tsunami. Always note clearly in reasoning that exact earthquake dates cannot be predicted and direct readers to official agencies (USGS, PTWC, local disaster agencies).\n"
+        )
+
     prompt = f"""You are a calibrated quantitative forecasting analyst.
 Today's UTC date is {today_str}.
 Category: **{category}**
@@ -719,7 +820,7 @@ Strict rules:
 - "resolution_date" MUST be YYYY-MM-DD strictly between {(today_dt + timedelta(days=1)).strftime('%Y-%m-%d')} and {max_30d}.
 - "reasoning": 2–4 concise, clear sentences grounded ONLY in the live data above.
 - "historical_basis": name the real historical dataset/precedent if genuinely available in the data above (e.g. "Open-Meteo ERA5 Historical Archive"); otherwise write "No historical baseline dataset available — based on current live data only."
-{weather_rule}{wars_rule}{finance_rule}
+{weather_rule}{wars_rule}{finance_rule}{special_rule}
 Return ONLY valid JSON:
 {{
   "predictions": [
@@ -765,6 +866,8 @@ def main():
         "Crypto & Markets": fetch_crypto_data(),
         "Cybersecurity": fetch_cybersecurity_data(),
         "Entertainment & Gaming": fetch_entertainment_gaming_data(),
+        "Sri Lanka & World": fetch_sri_lanka_world_data(),
+        "Global Threats & Hazards": fetch_global_threats_data(),
     }
 
     summary = {

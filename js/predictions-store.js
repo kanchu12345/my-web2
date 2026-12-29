@@ -32,7 +32,9 @@ export const PREDICTION_CATEGORIES = [
   'Economy & Macro',
   'Crypto & Markets',
   'Cybersecurity',
-  'Entertainment & Gaming'
+  'Entertainment & Gaming',
+  'Sri Lanka & World',
+  'Global Threats & Hazards'
 ];
 
 export const DISCLAIMER_TEXT =

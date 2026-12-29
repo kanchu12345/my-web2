@@ -48,6 +48,8 @@ CATEGORY_IMAGES = {
     "Sport": ["images/blogs/world-summit.webp", "images/blogs/vehicles-supercar.webp", "images/blogs/world-trade.webp"],
     "Vehicles & EVs": ["images/blogs/vehicles-ev.webp", "images/blogs/vehicles-supercar.webp", "images/blogs/vehicles-battery.webp"],
     "Entertainment & Gaming": ["images/blogs/web-ui-design.webp", "images/blogs/ai-robotics.webp", "images/blogs/vehicles-supercar.webp"],
+    "Sri Lanka & World": ["images/blogs/world-trade.webp", "images/blogs/world-summit.webp", "images/blogs/world-politics.webp"],
+    "Global Threats & Hazards": ["images/blogs/seismic-hazards.webp", "images/blogs/climate-monsoon.webp", "images/blogs/defense-radar.webp"],
     "Web Design": ["images/blogs/web-design.webp", "images/blogs/web-ui-design.webp", "images/blogs/web-studio.webp"],
 }
 
@@ -537,6 +539,14 @@ def fetch_live_signals(target_cat):
     elif target_cat == "Entertainment & Gaming":
         signals += _fetch_rss_headlines("https://variety.com/feed/", 6)
         signals += _fetch_rss_headlines("https://feeds.ign.com/ign/all", 6)
+    elif target_cat == "Sri Lanka & World":
+        signals += _fetch_rss_headlines("https://economynext.com/feed/", 5)
+        signals += _fetch_rss_headlines("https://www.adaderana.lk/rss.php", 5)
+        signals += _fetch_rss_headlines(gnews('"Sri Lanka" (India OR China OR US OR IMF OR trade) when:4d'), 4)
+    elif target_cat == "Global Threats & Hazards":
+        signals += _fetch_usgs_quakes(5)
+        signals += _fetch_rss_headlines("https://www.gdacs.org/xml/rss.xml", 5)
+        signals += _fetch_rss_headlines(gnews("solar storm tsunami cyclone emergency alert NOAA when:3d"), 4)
     else:
         signals += _fetch_rss_headlines(gnews("web development Google SEO Core Web Vitals CSS when:7d"), 6)
 
@@ -713,6 +723,8 @@ WORLD_NEWS_ROTATION = [
     "Sport",
     "Vehicles & EVs",
     "Entertainment & Gaming",
+    "Sri Lanka & World",
+    "Global Threats & Hazards",
 ]
 
 LEGACY_CATEGORY_MAP = {
@@ -756,10 +768,15 @@ def generate_gemini_article(articles):
             "- Maintain a strictly objective, neutral, non-partisan, non-graphic, "
             "Google AdSense-compliant newsroom tone (zero sensationalism or graphic violence)."
         )
-    elif target_cat == "Climate & Hazards":
+    elif target_cat in ("Climate & Hazards", "Global Threats & Hazards"):
         safety_note = (
             "- Maintain a strictly scientific, calm, non-alarmist, Google AdSense-compliant tone. "
-            "Cite only verified USGS/GDACS/weather observations — never fabricate exact future earthquake/tsunami dates."
+            "Cite only verified USGS/GDACS/NOAA/weather observations — never fabricate exact future earthquake/tsunami dates."
+        )
+    elif target_cat == "Sri Lanka & World":
+        safety_note = (
+            "- Maintain a strictly objective, balanced, non-partisan newsroom tone covering Sri Lanka's public bilateral, "
+            "trade, port, energy, IMF, and diplomatic developments — never speculate about hidden agendas or unverified rumors."
         )
     elif target_cat in ("Economy & Markets", "Crypto & Markets"):
         safety_note = (
