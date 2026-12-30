@@ -705,6 +705,12 @@ def validate_draft(item, category, allowed_urls, today_dt):
     if not title or not statement or len(reasoning) < 40:
         return None
 
+    # Reject past-tense / already-happened filler questions
+    if re.match(r"^(did|was|were|had)\b", statement, re.IGNORECASE):
+        return None
+    if not statement.endswith("?"):
+        return None
+
     try:
         res_dt = datetime.strptime(res_date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
     except Exception:
@@ -813,9 +819,15 @@ LIVE VERIFIED DATA FETCHED TODAY (use ONLY facts present here — NEVER invent m
 ALLOWED SOURCE URLS (cite ONLY from this exact list):
 {json.dumps([{"name": n, "url": u} for u, n in list(allowed_urls.items())[:8]], indent=2)}
 
-Generate EXACTLY 2 distinct, verifiable YES/NO prediction drafts for **{category}**.
-Strict rules:
-- Each "statement" MUST be a clear, unambiguous Yes/No question ending with "?" that can be objectively verified on resolution_date.
+Generate EXACTLY 2 distinct, verifiable, **high-interest trending** YES/NO prediction drafts for **{category}**.
+Editorial & Engagement Rules (CRITICAL — make readers genuinely curious and eager to share/debate):
+- Every "title" MUST be punchy, specific, and curiosity-driven (under 65 chars) — include big names, brands, countries, teams, or exact price/number targets (e.g., "Bitcoin Above $105K by Jan 31?", "USD/LKR Past Rs. 300?", "SpaceX Starship Launch On Time?" — NOT bland labels like "Market Price Forecast" or "Daily Alert").
+- Prioritize the MOST searched, talked-about, and debatable story in the live data above (e.g., major crypto/gold/FX levels, AI giants like OpenAI/Google/Apple/Nvidia/Tesla, major football/cricket fixtures, SpaceX/NASA launches, blockbuster entertainment/gaming news, Sri Lanka economy/USD-LKR, or high-stakes geopolitical moves).
+- NEVER write boring administrative or past-tense recap questions ("Did X log a green alert?", "Did Y happen yesterday?"). EVERY "statement" MUST be a genuine FUTURE Yes/No question starting with "Will ..." that resolves strictly AFTER {today_str}.
+- Prefer genuinely interesting, non-obvious odds (closer to 30%–75% where people debate the outcome) over trivial 90% certainties whenever the live data supports it.
+
+Strict verification rules:
+- Each "statement" MUST be a clear, unambiguous FUTURE Yes/No question ending with "?" that can be objectively verified on resolution_date.
 - "probability" MUST be an integer between 10 and 90 (NEVER 0 or 100).
 - "resolution_date" MUST be YYYY-MM-DD strictly between {(today_dt + timedelta(days=1)).strftime('%Y-%m-%d')} and {max_30d}.
 - "reasoning": 2–4 concise, clear sentences grounded ONLY in the live data above.
@@ -825,7 +837,7 @@ Return ONLY valid JSON:
 {{
   "predictions": [
     {{
-      "title": "Short clear headline (under 85 chars)",
+      "title": "Punchy headline with hook/number (under 65 chars)",
       "statement": "Clear verifiable Yes/No question?",
       "probability": 65,
       "reasoning": "Concise evidence-based reasoning...",
