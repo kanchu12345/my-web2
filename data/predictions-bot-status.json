@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-30T09:11:43.609695+00:00",
-  "new_published": 32,
+  "timestamp": "2026-12-30T13:02:24.763081+00:00",
+  "new_published": 30,
   "live_data_counts": {
     "Weather": 2,
     "Climate": 13,
@@ -12,12 +12,14 @@
     "Gold": 6,
     "Technology & AI": 14,
     "Space & Science": 10,
-    "Economy & Macro": 12,
+    "Economy & Macro": 6,
     "Crypto & Markets": 8,
-    "Cybersecurity": 10,
+    "Cybersecurity": 5,
     "Entertainment & Gaming": 12,
     "Sri Lanka & World": 11,
     "Global Threats & Hazards": 12
   },
-  "errors": []
+  "errors": [
+    "Global Threats & Hazards: 'list' object has no attribute 'get'"
+  ]
 }
