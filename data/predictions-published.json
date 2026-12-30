@@ -1,5 +1,230 @@
 {
-  "updated_at": "2026-12-29T00:00:00+00:00",
-  "count": 0,
-  "predictions": []
+  "updated_at": "2026-12-30T06:54:39.702453+00:00",
+  "count": 10,
+  "predictions": [
+    {
+      "id": "pred_weather_20261230_new_york_peak_temperature",
+      "title": "New York Peak Temperature",
+      "category": "Weather",
+      "statement": "Will the peak maximum temperature in New York reach or exceed 7.5 degrees Celsius during the forecast window from December 30, 2026, to January 8, 2027?",
+      "probability": 60,
+      "reasoning": "The live 10-day forecast for New York indicates a peak maximum temperature of 7.6 degrees Celsius, which is slightly above the threshold of 7.5 degrees Celsius. Given that the peak max is forecasted to reach 7.6 degrees Celsius, it is probable the temperature will touch or exceed this mark during the period.",
+      "historical_basis": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Open-Meteo 10-Day Forecast (New York, USA)",
+          "url": "https://open-meteo.com/en/docs"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-08",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_weather_20261230_new_york_temperature_trend",
+      "title": "New York Temperature Trend",
+      "category": "Weather",
+      "statement": "Will New York maintain an average maximum temperature above its historical ERA5 same-window average of 2.6 degrees Celsius during the upcoming forecast window?",
+      "probability": 75,
+      "reasoning": "The live forecasted average maximum temperature for New York is 6.0 degrees Celsius, which is notably higher than the historical ERA5 average of 2.6 degrees Celsius. This substantial positive anomaly supports a high probability that the overall temperature trend will remain above historical normal.",
+      "historical_basis": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_climate_20261230_el_ni_o_2027_strong_status",
+      "title": "El Niño 2027 Strong Status",
+      "category": "Climate",
+      "statement": "Will El Niño in 2027 be forecasted to be a strong-to-very strong event through March?",
+      "probability": 81,
+      "reasoning": "Climate news indicates that El Niño in 2027 is projected to be a strong-to-very strong event at better than 81 percent through March. Therefore, the likelihood of this sustained forecast condition is high.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Climate News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9rYk5MQ2ctbXJYNnN1S0RPUF9oQ0JhcXFfT1RLNTQydmQyV0V0bnR4YkF4Q1VQNHpoWHJZa2tNM013VFVsMGFRQV9oSXp5c2duM09mZVl2Mlk?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_climate_20261230_central_african_republic_forest_fire",
+      "title": "Central African Republic Forest Fire Alert",
+      "category": "Climate",
+      "statement": "Will GDACS report an active forest fire notification in the Central African Republic continuing into early January 2027?",
+      "probability": 55,
+      "reasoning": "GDACS has issued a green forest fire notification in the Central African Republic on December 30, 2026. This indicates ongoing localized fire activity monitored by disaster alert systems.",
+      "historical_basis": "GDACS Global Disaster Alert System historical event tracking.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034794"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-05",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_geopolitics_20261230_us_europe_alliance_and_cuba_tension",
+      "title": "US-Europe Alliance and Cuba Tension",
+      "category": "Geopolitics",
+      "statement": "Will the diplomatic distance between the US and European allies regarding the Cuba backlash persist through January 2027?",
+      "probability": 75,
+      "reasoning": "Recent reports indicate that the Cuba backlash has put notable distance between the US and European allies following US strikes. Diplomatic friction of this nature typically requires sustained multilateral engagement to resolve, making persistence through January likely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_geopolitics_20261230_iran_weaponry_allegations_investigat",
+      "title": "Iran Weaponry Allegations Investigation",
+      "category": "Geopolitics",
+      "statement": "Will official international bodies initiate a formal review regarding Trump's suggestion that Iran supplied weaponry to Cuba by January 25, 2027?",
+      "probability": 60,
+      "reasoning": "Following US criticism at the UN, President Trump suggested that Iran could have supplied weaponry to Cuba. Given the involvement of international forums such as the UN, diplomatic follow-up or formal inquiries into these allegations are reasonably likely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-25",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_sport_20261230_leeds_united_top_four_position",
+      "title": "Leeds United Top Four Position",
+      "category": "Sport",
+      "statement": "Will Leeds United remain in the top four of the Premier League following recent fixtures?",
+      "probability": 65,
+      "reasoning": "Leeds recently thrashed Hull five-nil to move into the top four, sparking excitement and dreaming of Europe among fans. Their current form and league position position them strongly to hold their spot.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/videos/ck879wwwl4gpo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_sport_20261230_chelsea_vs_ipswich_match_outcome",
+      "title": "Chelsea vs Ipswich Match Outcome",
+      "category": "Sport",
+      "statement": "Will Chelsea win their upcoming Premier League fixture against Ipswich Town?",
+      "probability": 70,
+      "reasoning": "Previews and team news discussions leading into the Ipswich Town versus Chelsea Premier League fixture highlight Chelsea as a strong favorite based on ongoing league matchups.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Google News Sports Fixtures",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRlh2N1VXT1ExUTZxWFhCLTlFWHhrbjhKTUFwVlh0cGk2QkJ6dXFEcVRaYjVIZjg2MHpkWTNVSE9iRk5DOU5QYjdVaklLWUdnX0tNbXFXNmlCa1hhUXYtVGsxc3hXTGRuVXBabWRJTEdES3NlV3kwT1R0aW5rLW9DQ3phNkFxZGVlSGs0T1EyRE8?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-05",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_wars_20261230_continuation_of_us_military_strikes_",
+      "title": "Continuation of US Military Strikes Against Cuba",
+      "category": "Wars",
+      "statement": "Will the United States carry out at least one additional military strike on Cuban territory between December 31, 2026, and January 15, 2027?",
+      "probability": 65,
+      "reasoning": "The US has already initiated strikes, leading to widespread anxiety among the Cuban population. President Trump's recent statements linking Cuba to Iranian weaponry suggest a perceived strategic threat that may justify continued military operations in the immediate future.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    },
+    {
+      "id": "pred_wars_20261230_diplomatic_alignment_of_european_all",
+      "title": "Diplomatic Alignment of European Allies with US Strikes in Cuba",
+      "category": "Wars",
+      "statement": "Will any G7 member nation (excluding the US) issue a formal joint statement with the US supporting the strikes in Cuba by January 20, 2027?",
+      "probability": 20,
+      "reasoning": "Current reports indicate a significant diplomatic backlash and growing distance between the US and its European allies regarding the military action in Cuba. Given the existing friction at the UN and the reported anxiety of the Cuban people, a rapid shift toward public European support for these strikes is unlikely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T06:54:39.702453+00:00"
+    }
+  ]
 }

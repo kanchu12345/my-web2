@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-30T06:54:39.702453+00:00",
+  "new_published": 10,
+  "live_data_counts": {
+    "Weather": 2,
+    "Climate": 13,
+    "Geopolitics": 5,
+    "Sport": 10,
+    "Wars": 12
+  },
+  "errors": []
+}
