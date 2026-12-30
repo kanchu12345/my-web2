@@ -25,6 +25,14 @@
     <priority>0.95</priority>
   </url>
 
+  <!-- Service Technical Specifications -->
+  <url>
+    <loc>https://infiniteweb.dev/service-details.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- Portfolio & Completed Projects -->
   <url>
     <loc>https://infiniteweb.dev/portfolio.html</loc>
