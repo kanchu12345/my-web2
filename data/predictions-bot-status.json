@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-30T07:13:08.661007+00:00",
-  "new_published": 28,
+  "timestamp": "2026-12-30T09:11:43.609695+00:00",
+  "new_published": 32,
   "live_data_counts": {
     "Weather": 2,
     "Climate": 13,
@@ -15,7 +15,9 @@
     "Economy & Macro": 12,
     "Crypto & Markets": 8,
     "Cybersecurity": 10,
-    "Entertainment & Gaming": 12
+    "Entertainment & Gaming": 12,
+    "Sri Lanka & World": 11,
+    "Global Threats & Hazards": 12
   },
   "errors": []
 }

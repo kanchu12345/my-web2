@@ -1,7 +1,731 @@
 {
-  "updated_at": "2026-12-30T07:13:08.661007+00:00",
-  "count": 38,
+  "updated_at": "2026-12-30T09:11:43.609695+00:00",
+  "count": 69,
   "predictions": [
+    {
+      "id": "pred_crypto_markets_20261230_bitcoin_price_threshold_in_january_2",
+      "title": "Bitcoin Price Threshold in January 2027",
+      "category": "Crypto & Markets",
+      "statement": "Will Bitcoin (BTC) trade above $50,000 on or before January 20, 2027?",
+      "probability": 45,
+      "reasoning": "Bitcoin is currently trading at $48,741.0 with a recent 24-hour change of -0.01 percent. Reaching above $50,000 requires a modest upward movement, though news indicates mixed sentiment surrounding Bitcoin ETF performance and quantum risks.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "CoinGecko Public API",
+          "url": "https://www.coingecko.com/"
+        },
+        {
+          "name": "Crypto News Feed",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOZHRQMDRDNUJvQjU3dGJVZ0ZETlFnV1VpYUczTVptZFYxd1ZlNTd3Wlc1a29JdnZGdi1FbkVCMl9CTTI3WVYtaDNDYlNmZlVRSzZNX2M5eVBadXQ1RE9BdmpwX1liVVVBaXJvZnVCemNETmQtT3hhcXhlSmNHVG9JbkpNMDlyWU5fcXdEVnpDN1NJTHJ1WkYtQVF5cVZsMkZaaHVqWDZrRkVxQndhcnQtLTJpMS1xckhJM0JRRU5wSHN2Y3ZqS0ZaWUhVaGMyN2VCRWVTdzNqclhLWkNkLUpodWdObmREODA?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_weather_20261230_new_york_peak_maximum_temperature_ab",
+      "title": "New York Peak Maximum Temperature Above 7.0 °C Through Jan 8, 2027",
+      "category": "Weather",
+      "statement": "Will New York record a daily maximum temperature of at least 7.0 °C between December 30, 2026, and January 8, 2027?",
+      "probability": 75,
+      "reasoning": "The 10-day forecast for New York projects an average maximum temperature of 6.0 °C and an expected peak maximum of 7.6 °C. Given that the projected peak temperature comfortably clears 7.0 °C, the threshold is likely to be met during this period.",
+      "historical_basis": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Open-Meteo 10-Day Forecast (New York, USA)",
+          "url": "https://open-meteo.com/en/docs"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-08",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_weather_20261230_new_york_temperature_trend_above_era",
+      "title": "New York Temperature Trend Above ERA5 Historical Normal Through Mid-Jan 2027",
+      "category": "Weather",
+      "statement": "Will New York's average maximum temperature trend above the ERA5 historical normal of 2.6 °C through January 15, 2027?",
+      "probability": 70,
+      "reasoning": "Live forecast data through early January projects an average maximum temperature of 6.0 °C in New York, substantially higher than the ERA5 historical baseline of 2.6 °C. The persistence of warm air anomalies suggests the broad temperature trend will remain above the historical benchmark through mid-January.",
+      "historical_basis": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_climate_20261230_seychelles_gdacs_flood_alert_upgrade",
+      "title": "Seychelles GDACS Flood Alert Upgrade by Mid-January 2027",
+      "category": "Climate",
+      "statement": "Will the GDACS flood alert for event 1104341 in Seychelles be upgraded to Orange or Red before January 15, 2027?",
+      "probability": 20,
+      "reasoning": "A green flood alert was registered for Seychelles by GDACS on December 30, 2026. Green alerts denote low humanitarian impact and rarely escalate to orange or red status without severe tropical depression systems. Unless extreme precipitation intensifies dramatically, the alert is likely to remain green or be closed.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104341"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_climate_20261230_central_african_republic_gdacs_wildf",
+      "title": "Central African Republic GDACS Wildfire Alert Status",
+      "category": "Climate",
+      "statement": "Will the GDACS alert level for forest fire event 1034794 in the Central African Republic remain at Green through January 10, 2027?",
+      "probability": 75,
+      "reasoning": "GDACS issued a green forest fire notification in the Central African Republic on December 30, 2026. Routine seasonal dry-season fires in the region typically maintain low-severity green ratings rather than escalating to higher disaster thresholds. Sustained containment or dispersal keeps the probability of remaining at Green high.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034794"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_geopolitics_20261230_us_and_cuba_official_bilateral_talks",
+      "title": "US and Cuba Official Bilateral Talks Announcement by January 20, 2027",
+      "category": "Geopolitics",
+      "statement": "Will the United States government officially announce a formal bilateral meeting with Cuban officials before January 21, 2027?",
+      "probability": 55,
+      "reasoning": "According to BBC World, President Trump reported that the United States is speaking with Cuba on a daily basis following military strikes. Despite active daily communication, public fear and anxiety across Cuba indicate that relations remain precarious. While open channels elevate the chance of structured engagement, the sensitivity of the post-strike environment may delay an official announcement.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_geopolitics_20261230_eu_joint_statement_on_us_military_ac",
+      "title": "EU Joint Statement on US Military Action in Cuba by January 18, 2027",
+      "category": "Geopolitics",
+      "statement": "Will the European Union or Council of the EU issue an official joint statement addressing US strikes in Cuba by January 18, 2027?",
+      "probability": 65,
+      "reasoning": "BBC World reports that backlash over the US strikes in Cuba has created diplomatic distance between Washington and European allies. European institutions routinely coordinate common diplomatic stances through official declarations when unilateral military operations affect international norms. The reported diplomatic friction provides an immediate impetus for EU member states to clarify their collective position.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-18",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_sport_20261230_luke_littler_to_reach_the_pdc_world_",
+      "title": "Luke Littler to Reach the PDC World Darts Championship Final",
+      "category": "Sport",
+      "statement": "Will Luke Littler reach the final of the PDC World Darts Championship by January 5, 2027?",
+      "probability": 55,
+      "reasoning": "BBC Sport reports that Luke Littler has continued his progression through the tournament draw alongside Rob Cross. Given his current tournament form and progression into the later rounds, he holds a favorable probability of advancing to the final. However, stiff competition in the remaining knockout rounds keeps the outcome competitive.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-05",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_sport_20261230_chelsea_to_defeat_ipswich_town_in_pr",
+      "title": "Chelsea to Defeat Ipswich Town in Premier League Matchup",
+      "category": "Sport",
+      "statement": "Will Chelsea defeat Ipswich Town in their Premier League match by January 2, 2027?",
+      "probability": 60,
+      "reasoning": "Ipswich Town faces Chelsea in a Premier League fixture previewed on December 30, 2026. While Ipswich holds home advantage, Chelsea carries a stronger squad and higher baseline expectations. This makes an away victory the most probable single match outcome.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Google News Sports Fixtures",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRlh2N1VXT1ExUTZxWFhCLTlFWHhrbjhKTUFwVlh0cGk2QkJ6dXFEcVRaYjVIZjg2MHpkWTNVSE9iRk5DOU5QYjdVaklLWUdnX0tNbXFXNmlCa1hhUXYtVGsxc3hXTGRuVXBabWRJTEdES3NlV3kwT1R0aW5rLW9DQ3phNkFxZGVlSGs0T1EyRE8?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-02",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_wars_20261230_continued_direct_us_cuba_bilateral_c",
+      "title": "Continued Direct US-Cuba Bilateral Communications in January 2027",
+      "category": "Wars",
+      "statement": "Will the United States government officially confirm ongoing direct diplomatic communications with Cuban authorities before January 20, 2027?",
+      "probability": 70,
+      "reasoning": "Recent statements indicate that the United States has been in contact with Cuba on a daily basis following military strikes. Despite rising regional anxiety, established lines of contact suggest ongoing bilateral communications will persist into the new year. A continuation of official bilateral discussions is likely as both governments seek to manage escalation risks.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_wars_20261230_joint_us_eu_declaration_endorsing_cu",
+      "title": "Joint US-EU Declaration Endorsing Cuba Military Action by Mid-January 2027",
+      "category": "Wars",
+      "statement": "Will the European Union and the United States issue a joint declaration formally endorsing recent US military strikes in Cuba before January 16, 2027?",
+      "probability": 15,
+      "reasoning": "Reports highlight that backlash over US military actions in Cuba has created notable diplomatic distance between Washington and its European allies. European governments have traditionally favored diplomatic engagement over unilateral military interventions in the Caribbean. Given the reported diplomatic rift, a joint formal endorsement in the immediate future remains highly unlikely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-16",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_stock_market_20261230_s_p_500_to_close_above_7_400_by_janu",
+      "title": "S&P 500 to Close Above 7,400 by January 8, 2027",
+      "category": "Stock Market",
+      "statement": "Will the S&P 500 (^GSPC) finish a trading day with an official closing price above 7,400.00 on or before January 8, 2027?",
+      "probability": 65,
+      "reasoning": "The S&P 500 currently stands at 7,393.40, requiring a modest gain of less than 0.1% to cross 7,400. The index has already traded as high as 7,430.93 during its recent range, supported by overnight futures recovery heading into the Fed minutes release. However, headwinds from rising Treasury yields and AI sector caution could prompt brief consolidations before a sustained close above this level.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Yahoo Finance (S&P 500)",
+          "url": "https://finance.yahoo.com/quote/%5EGSPC"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-08",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_stock_market_20261230_nasdaq_composite_to_close_above_25_0",
+      "title": "NASDAQ Composite to Close Above 25,000 by January 8, 2027",
+      "category": "Stock Market",
+      "statement": "Will the NASDAQ Composite (^IXIC) record an official daily closing price above 25,000.00 on or before January 8, 2027?",
+      "probability": 58,
+      "reasoning": "The NASDAQ Composite trades at 24,936.33, sitting approximately 0.26% below the 25,000 mark after reaching a recent peak of 25,187.15. While overnight index futures showed signs of recovery ahead of upcoming Federal Reserve minutes, recent pressure on tech equities from AI valuation concerns and rising bond yields introduces near-term volatility.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Yahoo Finance (NASDAQ Composite)",
+          "url": "https://finance.yahoo.com/quote/%5EIXIC"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-08",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_currency_20261230_ecb_usd_eur_exchange_rate_at_or_abov",
+      "title": "ECB USD/EUR Exchange Rate At or Above 0.9300 by Mid-January 2027",
+      "category": "Currency",
+      "statement": "Will the ECB reference exchange rate for USD/EUR remain at or above 0.9300 on January 15, 2027?",
+      "probability": 70,
+      "reasoning": "The USD/EUR rate stands at approximately 0.9379 according to ECB reference data and 0.9389 via Open Exchange Rates, with the US Dollar recently reaching a 22-month high ahead of FOMC minutes. The greenback has appreciated by approximately 0.39% against the euro over the trailing 14-day window. Given the dollar's prevailing strength and steady policy expectations, the rate is favored to hold above the 0.9300 threshold.",
+      "historical_basis": "ECB Reference Rates Archive via Frankfurter API",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Frankfurter ECB Exchange Rates",
+          "url": "https://frankfurter.dev/"
+        },
+        {
+          "name": "FX News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_currency_20261230_ecb_usd_chf_exchange_rate_below_0_87",
+      "title": "ECB USD/CHF Exchange Rate Below 0.8750 in Early January 2027",
+      "category": "Currency",
+      "statement": "Will the ECB reference exchange rate for USD/CHF be below 0.8750 on January 8, 2027?",
+      "probability": 65,
+      "reasoning": "The Swiss Franc has demonstrated resilience against the US Dollar, with the ECB benchmark recording a USD/CHF rate of 0.86682 following a 0.51% 14-day decline in the dollar. Market reporting confirms the franc is holding its gains even as the greenback steadies ahead of the FOMC meeting minutes. Unless an unexpected dollar surge occurs following the minutes release, USD/CHF is likely to remain below the 0.8750 level.",
+      "historical_basis": "ECB Reference Rates Archive via Frankfurter API",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Frankfurter ECB Exchange Rates",
+          "url": "https://frankfurter.dev/"
+        },
+        {
+          "name": "FX News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZXNmbDNLc1Jfa0lHa1BoSmNQLW9WZ1RLRHJ1SEd5LWtoRmR4Qm5JZmsyUXhxX1VrVGotVDY5M3VsTUl3QzBTbU40LVFqN05JQV9mX2hRaEZ1Y0FGd1lZS1dNV2llR0dMeHJ4ekVMWXBoLTV3ZWZ3R2RZRnlxZ3ZCaGo3dzdLdVpjSnBrTVViRmYtaFY4M1hOeW5SR29zUENWUE8xX3laR3psNUt3a2xVaXpXaXBHTDdwUXc?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-08",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_gold_20261230_spot_gold_xau_usd_above_3_500_oz_on_",
+      "title": "Spot Gold (XAU/USD) Above $3,500/oz on January 15, 2027",
+      "category": "Gold",
+      "statement": "Will Spot Gold (XAU/USD) trade at or above $3,500.00 per ounce on January 15, 2027?",
+      "probability": 72,
+      "reasoning": "As of December 30, 2026, spot gold is trading at $3,554.58 per ounce, maintaining a position comfortably above the $3,500 threshold. Despite recent downward pressure in late December, current market pricing remains supported above key round numbers heading into the new year. A drop below $3,500 would require an additional sustained correction of over 1.5% from current spot levels.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Gold-API Spot XAU/USD",
+          "url": "https://gold-api.com/"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_gold_20261230_comex_gold_feb_2027_futures_settleme",
+      "title": "COMEX Gold Feb 2027 Futures Settlement Above $3,600",
+      "category": "Gold",
+      "statement": "Will COMEX Gold Feb 27 futures (GC=F) settle at or above $3,600.00 per ounce on January 22, 2027?",
+      "probability": 45,
+      "reasoning": "COMEX Gold February 2027 futures (GC=F) stand at $3,566.00 per ounce, reflecting a 3.04% decline from recent highs of $3,677.90. While the contract previously traded well above $3,600, recent downward momentum has kept trading near recent lows of $3,564.20. Overcoming the $3,600 benchmark by late January will require reversing recent declines amidst a mixed monetary policy outlook for 2027.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Yahoo Finance Gold Futures (GC=F)",
+          "url": "https://finance.yahoo.com/quote/GC%3DF"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-22",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_technology_ai_20261230_upstream_glibc_patch_for_26_year_old",
+      "title": "Upstream glibc patch for 26-year-old privilege escalation bug",
+      "category": "Technology & AI",
+      "statement": "Will an official patch addressing the newly disclosed glibc root privilege escalation bug be merged into upstream glibc before January 15, 2027?",
+      "probability": 85,
+      "reasoning": "Security research published on December 29, 2026, revealed a 26-year-old local privilege escalation flaw in glibc granting root access without authentication. Because glibc is critical foundation infrastructure across Linux systems, maintainers and security teams typically fast-track upstream patches within days of public disclosure.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_technology_ai_20261230_xpeng_humanoid_robot_commercial_pre_",
+      "title": "XPeng humanoid robot commercial pre-orders in January 2027",
+      "category": "Technology & AI",
+      "statement": "Will XPeng open commercial pre-orders or customer sales for its humanoid robot before January 25, 2027?",
+      "probability": 20,
+      "reasoning": "XPeng's CEO stated on December 29, 2026, that humanoid robots could eventually become more profitable than the company's electric vehicle business. However, transitioning from development demonstrations to commercial customer ordering typically demands extensive manufacturing readiness and regulatory compliance, making an immediate launch within weeks unlikely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-25",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_space_science_20261230_spacex_falcon_9_ussf_494_launch_by_j",
+      "title": "SpaceX Falcon 9 USSF-494 Launch by January 5, 2027",
+      "category": "Space & Science",
+      "statement": "Will SpaceX launch the Falcon 9 Block 5 USSF-494 mission on or before January 5, 2027?",
+      "probability": 75,
+      "reasoning": "SpaceX is scheduled to launch the Falcon 9 Block 5 USSF-494 mission on 2027-01-04 at 00:11 UTC from Space Launch Complex 4E. The mission currently holds a 'Go for Launch' status. While short-term technical holds or range weather could cause brief delays, the operation remains officially scheduled within this target timeframe.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Launch Library 2 (United Launch Alliance)",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-05",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_space_science_20261230_ula_atlas_v_starliner_1_launch_by_ja",
+      "title": "ULA Atlas V Starliner-1 Launch by January 20, 2027",
+      "category": "Space & Science",
+      "statement": "Will United Launch Alliance launch the Atlas V N22 Starliner-1 mission on or before January 20, 2027?",
+      "probability": 55,
+      "reasoning": "United Launch Alliance has scheduled the Atlas V N22 Starliner-1 flight for 2027-01-19 at 19:35 UTC from Space Launch Complex 41. The flight is presently designated as 'Go for Launch'. Because crewed spacecraft integration involves stringent pre-launch checks and tight weather constraints, there is a moderate risk of postponement past the initial window.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Launch Library 2 (United Launch Alliance)",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_economy_macro_20261230_gbp_usd_exchange_rate_above_1_2750_l",
+      "title": "GBP/USD Exchange Rate Above 1.2750 Level in Mid-January 2027",
+      "category": "Economy & Macro",
+      "statement": "Will the British Pound to US Dollar (GBP/USD) exchange rate close at or above 1.2750 on January 15, 2027?",
+      "probability": 45,
+      "reasoning": "The British Pound is trading below 1.2750 against the US dollar as investors evaluate upcoming Federal Reserve meeting minutes and policy directions. Currency momentum remains subdued amidst competing monetary policy expectations between the Bank of England and the Fed.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Google News Macro Economy",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdHZlQzNPM3FreUREZVpTLVBQLVBZRXNTQnBsY0xCMVVMX004Vmc5ZERRN1V4dVlzYzhGYmtKcWhHTTdIejk2a1Vkd2V0NnFMc0lkN20wNUkteXkzWXVQdUlnMXEwT005T2hnaDBXcUtpWFV2eGg4dUZza1psY1ZSdWJ1QmNiXzNPUG5Fd0xsSlhKNERxUTVqbmFxcHZIOU1Q?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_economy_macro_20261230_poundstretcher_entry_into_formal_adm",
+      "title": "Poundstretcher Entry into Formal Administration by Late January 2027",
+      "category": "Economy & Macro",
+      "statement": "Will UK discount retailer Poundstretcher enter formal insolvency administration by January 22, 2027?",
+      "probability": 70,
+      "reasoning": "Poundstretcher has reached the brink of administration following sustained pressure across UK discount retail operations. Absent a last-minute restructuring or recapitalization agreement, insolvency proceedings generally formalize within a matter of weeks.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-22",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_crypto_markets_20261230_ethereum_price_threshold_in_january_",
+      "title": "Ethereum Price Threshold in January 2027",
+      "category": "Crypto & Markets",
+      "statement": "Will Ethereum (ETH) trade above $1,600 on or before January 20, 2027?",
+      "probability": 55,
+      "reasoning": "Ethereum is currently priced at $1,575.32 with a 24-hour gain of 0.89 percent. Given that it is already close to the $1,600 threshold, a continuation of positive daily momentum could push it across this level, despite upcoming closures of some Ethereum ETFs by 21Shares.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "CoinGecko Public API",
+          "url": "https://www.coingecko.com/"
+        },
+        {
+          "name": "Crypto News Feed",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPR3RFUlB1cDlDS1YyMjBwcENYYkZoRUplR0trSFQ0MFhxVGxmemJWM2h5Z1B5YXRwRDlDOTlaVXRpZmU3eEkzT25MNU1rQ1RidW9DdUtHMnR5RGFCRVdkREhiSzhOcGFxNXh2T1hCSGJRZEFYdTVYZjlLb3o5eGpNc0JFMDNRdG01TGlXUlE0Y1RqeDFhYlpSSGVSeC0xNkU?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_cybersecurity_20261230_sonicwall_sma1000_kev_due_date",
+      "title": "SonicWall SMA1000 KEV Due Date",
+      "category": "Cybersecurity",
+      "statement": "Will the due date for CVE-2026-152654 involving SonicWall SMA1000 Appliances pass by December 31, 2026?",
+      "probability": 85,
+      "reasoning": "Live data shows CVE-2026-152654 was added to the CISA Known Exploited Vulnerabilities Catalog on 2026-12-28 with a stated due date of 2026-12-31. Given the close proximity of the end of the year, it is highly likely the date will be reached as scheduled.",
+      "historical_basis": "CISA Known Exploited Vulnerabilities Catalog",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-01",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_cybersecurity_20261230_validator_nu_validator_kev_due_date",
+      "title": "Validator Nu.Validator KEV Due Date",
+      "category": "Cybersecurity",
+      "statement": "Will the due date for CVE-2026-161211 regarding Validator Nu.Validator remain active into January 2027?",
+      "probability": 90,
+      "reasoning": "Live data indicates that CVE-2026-161211 was added on 2026-12-29 with a due date of 2027-01-01. This ensures the due date falls squarely into the first week of January 2027.",
+      "historical_basis": "CISA Known Exploited Vulnerabilities Catalog",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-02",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_entertainment_gaming_20261230_dune_part_three_china_release",
+      "title": "Dune: Part Three China Release",
+      "category": "Entertainment & Gaming",
+      "statement": "Will 'Dune: Part Three' proceed with its scheduled opening in China despite the Dalai Lama row?",
+      "probability": 80,
+      "reasoning": "Recent reports confirm that 'Dune: Part Three' is scheduled to open in China on schedule despite the ongoing Dalai Lama controversy. Given that the studio is maintaining its rollout timeline, it is highly likely the release proceeds as planned.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/2026/film/news/dune-part-three-china-release-dalai-lama-1236985946/"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_entertainment_gaming_20261230_marvel_canon_map_database_developmen",
+      "title": "Marvel Canon Map Database Development",
+      "category": "Entertainment & Gaming",
+      "statement": "Will Marvel Studios continue developing its 'Canon Map' database for MCU screenwriters to reference anything in the franchise?",
+      "probability": 85,
+      "reasoning": "Marvel Studios is actively developing a 'Canon Map' database designed to help MCU screenwriters access and reference any element within the franchise. This dedicated internal tool reflects an active, ongoing studio initiative.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/2026/film/news/marvel-developing-story-database-screenwriters-franchise-1236985873/"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_sri_lanka_world_20261230_usd_lkr_rate_maintenance",
+      "title": "USD/LKR Rate Maintenance",
+      "category": "Sri Lanka & World",
+      "statement": "Will the USD/LKR spot reference rate remain below 350.00 according to verified reference data?",
+      "probability": 80,
+      "reasoning": "The live USD/LKR spot reference rate stands at 333.89 as of December 30, 2026. Given recent economic reports highlighting narrowed budget deficits and successful corporate fundraising, the exchange rate is well-positioned below the 350.00 threshold.",
+      "historical_basis": "Open Exchange Rates API (USD/LKR)",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Open Exchange Rates API (USD/LKR)",
+          "url": "https://open.er-api.com/"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_sri_lanka_world_20261230_tourism_data_replacement_project",
+      "title": "Tourism Data Replacement Project",
+      "category": "Sri Lanka & World",
+      "statement": "Will Sri Lanka continue official work with the World Bank regarding Visa and Mastercard tourism data integration to replace exit surveys?",
+      "probability": 75,
+      "reasoning": "EconomyNext reported on December 30, 2026, that Sri Lanka is actively tapping the World Bank for Visa and Mastercard tourism data to replace traditional exit surveys. This initiative reflects official steps toward modernizing tourism analytics.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "EconomyNext",
+          "url": "https://economynext.com/sri-lanka-to-tap-world-bank-for-visa-mastercard-tourism-data-to-replace-exit-surveys-294151/"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_global_threats_hazards_20261230_noaa_g1_geomagnetic_storm_threshold_",
+      "title": "NOAA G1 Geomagnetic Storm Threshold Achievement",
+      "category": "Global Threats & Hazards",
+      "statement": "Will the NOAA Space Weather Prediction Center record a geomagnetic storm of category G1 or higher between December 31, 2026, and January 5, 2027?",
+      "probability": 75,
+      "reasoning": "NOAA issued a G1 Geomagnetic Storm Watch on Dec 29 and a K-index 5 Warning on Dec 30, 2026. A Type II Radio Emission with an estimated velocity of 944 km/s was recorded on Dec 30, indicating a high likelihood of CME-related geomagnetic activity reaching predicted thresholds.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "NOAA Space Weather Prediction Center",
+          "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-06",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
+    {
+      "id": "pred_global_threats_hazards_20261230_gdacs_orange_or_red_seismic_alert_in",
+      "title": "GDACS Orange or Red Seismic Alert in Oceania Region",
+      "category": "Global Threats & Hazards",
+      "statement": "Will GDACS issue at least one Orange or Red alert for an earthquake in the Fiji or Papua New Guinea regions before January 20, 2027?",
+      "probability": 25,
+      "reasoning": "Recent seismic activity in Fiji and Papua New Guinea (M5.6 to M5.8) has remained at Green alert levels as of Dec 30, 2026. While the region is seismically active, exact earthquake timing and magnitude cannot be predicted; users should refer to USGS and local agencies for official hazard monitoring.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584752"
+        },
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584679"
+        }
+      ],
+      "publish_date": "2026-12-30",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-30T09:11:43.609695+00:00"
+    },
     {
       "id": "pred_weather_20261230_new_york_peak_temperature_forecast",
       "title": "New York Peak Temperature Forecast",
@@ -513,28 +1237,6 @@
       ],
       "publish_date": "2026-12-30",
       "resolution_date": "2027-01-20",
-      "status": "published",
-      "outcome": "pending",
-      "corrections": [],
-      "generated_at": "2026-12-30T07:13:08.661007+00:00"
-    },
-    {
-      "id": "pred_crypto_markets_20261230_bitcoin_price_threshold_in_january_2",
-      "title": "Bitcoin Price Threshold in January 2027",
-      "category": "Crypto & Markets",
-      "statement": "Will Bitcoin (BTC) trade above $50,000 on or before January 15, 2027?",
-      "probability": 45,
-      "reasoning": "Bitcoin is currently trading at $48,586.0 with a 24-hour decline of 0.51%. Although institutional developments like BlackRock's ETF options are active, headwinds such as the world's biggest Bitcoin ETF giving up gains suggest a moderate path to surpassing $50,000.",
-      "historical_basis": "No historical baseline dataset available — based on current live data only.",
-      "forecast_type": "daily",
-      "sources": [
-        {
-          "name": "Crypto News Feed",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVzNxWlBFZHlmaGdaVjREUGNDRVN0OEFRSnI5YWk2WDlsOHlqNFpMR2tQUjZLTDZsSk1EV1diT0VzZ1VwcURXcFZRYkxYcFhGRWVjWHRHMGdMSkFkNjY5SkZoNUNfTWcwR3ZvclRxc1ZzM3hLdFNtTjlLN1c1UW9xakhOaHA4ejRCa3lGYi01R3pJUQ?oc=5"
-        }
-      ],
-      "publish_date": "2026-12-30",
-      "resolution_date": "2027-01-15",
       "status": "published",
       "outcome": "pending",
       "corrections": [],
