@@ -370,7 +370,7 @@ function getDemoProjects(){
     {
       "title": "Centennial Leo Club",
       "category": "Non-Profit Community",
-      "url": "https://richmondleos.org",
+      "url": "https://kanchu12345.github.io/richman/",
       "image": "images/projects/richmond-leos.webp",
       "description": "Official community platform for youth leadership, projects, and district news for Richmond College Leos.",
       "bg": "#172554"
