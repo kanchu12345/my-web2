@@ -1,7 +1,541 @@
 {
-  "updated_at": "2026-12-30T13:02:24.763081+00:00",
-  "count": 94,
+  "updated_at": "2026-12-31T13:23:05.562443+00:00",
+  "count": 117,
   "predictions": [
+    {
+      "id": "pred_geopolitics_20261231_us_strikes_on_iran_in_january_2027",
+      "title": "US Strikes on Iran in January 2027?",
+      "category": "Geopolitics",
+      "statement": "Will the United States launch major military strikes against Iran before January 31, 2027?",
+      "probability": 55,
+      "reasoning": "Reports indicate President Trump is weighing major US strikes as Iran warns it is 'locked and loaded'. High-stakes rhetoric and deliberations create significant near-term escalation risks.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_geopolitics_20261231_russia_ukraine_ceasefire_holds_throu",
+      "title": "Russia-Ukraine Ceasefire Holds Through Jan?",
+      "category": "Geopolitics",
+      "statement": "Will the Russia-Ukraine new year ceasefire remain intact through January 31, 2027?",
+      "probability": 45,
+      "reasoning": "While a recent prisoner swap suggests the new year ceasefire is holding, ongoing geopolitical volatility leaves the long-term durability of the truce uncertain.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_sport_20261231_arsenal_s_dowman_to_start_a_premier_",
+      "title": "Arsenal's Dowman to start a Premier League match?",
+      "category": "Sport",
+      "statement": "Will Arsenal's young player Dowman start a Premier League match before the end of January 2027?",
+      "probability": 35,
+      "reasoning": "Following the news that Arsenal's Dowman has signed his first professional contract, speculation will naturally turn to how quickly he transitions to first-team action. However, breaking into a Premier League starting lineup at such a young stage remains an immense challenge.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_sport_20261231_man_utd_maintain_form_under_pochetti",
+      "title": "Man Utd maintain form under Pochettino?",
+      "category": "Sport",
+      "statement": "Will Manchester United maintain their positive trajectory under manager Pochettino through the entirety of January 2027?",
+      "probability": 60,
+      "reasoning": "Midfield comments suggest Manchester United have truly clicked under Pochettino's guidance. Sustaining this newly found momentum through a demanding January fixture schedule will be the ultimate test of their consistency.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cvlyyw1zk193o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_wars_20261231_us_strikes_on_iran_in_january_2027",
+      "title": "US Strikes on Iran in January 2027?",
+      "category": "Wars",
+      "statement": "Will the United States launch major military strikes against Iran before January 31, 2027?",
+      "probability": 55,
+      "reasoning": "Iran has warned that it is 'locked and loaded' and ready for war while President Trump reportedly weighs major US strikes following regional tensions and targeted assassinations. Given the active escalations and rhetoric reported at the end of December 2026, the risk of a military strike remains elevated.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_wars_20261231_ukraine_russia_ceasefire_collapse_in",
+      "title": "Ukraine-Russia Ceasefire Collapse in Jan?",
+      "category": "Wars",
+      "statement": "Will the US-brokered New Year ceasefire between Russia and Ukraine completely collapse before January 31, 2027?",
+      "probability": 60,
+      "reasoning": "Although Russia and Ukraine engaged in prisoner swaps and a temporary 48-hour US-brokered New Year ceasefire appeared to hold initially, ongoing high-intensity hostilities suggest fragile compliance. Historical precedent for short-term holiday ceasefires in this conflict indicates a high likelihood of resumption in active fighting.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_gold_20261231_will_gold_futures_gc_f_breach_3_700",
+      "title": "Will Gold Futures (GC=F) Breach $3,700?",
+      "category": "Gold",
+      "statement": "Will COMEX Gold Futures (GC=F) trade above $3,700.00 on or before January 30, 2027?",
+      "probability": 55,
+      "reasoning": "With spot gold currently hovering near $3,551.75 and COMEX Gold Futures at $3,564.00 following recent Federal Reserve tightening headwinds, some major institutions like Deutsche Bank forecast bullion reaching $4,500/oz in 2027 amid increasing structural demand. However, short-term pressures from ongoing Fed policies create notable volatility around key resistance levels.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Yahoo Finance Gold Futures (GC=F)",
+          "url": "https://finance.yahoo.com/quote/GC%3DF"
+        },
+        {
+          "name": "Gold News Feed",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEtyeVZiMUFPdmE2Y0tveHhZNzdETDkxXzRya3pJejhTWDJibUtTX3ExVXI5S1lydUUwZnFIdDVtLTdGMk1ydU1TWEpWUTdKWFBGYjlVUG5MSmV0N0dtSkxUaXVtY0JyaWZ2ZFFwaWpPNDRHVlN3TjZwNXNHdDBDcVZvQWVvNWNydFNQSnM1Sjh6Y095Wmx6Nlo5aFoyOHZMM1JjQ1FCYlprYmFpUkJqdWJHc2s4dw?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_gold_20261231_will_spot_gold_hold_above_3_500",
+      "title": "Will Spot Gold Hold Above $3,500?",
+      "category": "Gold",
+      "statement": "Will Spot Gold (XAU/USD) remain above $3,500.00 per ounce at the close of January 15, 2027?",
+      "probability": 70,
+      "reasoning": "Spot Gold is currently trading at $3,551.75 per ounce following a challenging year influenced by Federal Reserve tightening. While World Gold Council expectations point toward steady market conditions in 2027 and structural demand remains elevated, prices must sustain this momentum against recent downward volatility.",
+      "historical_basis": "Gold-API Spot XAU/USD live verified price feed.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Gold-API Spot XAU/USD",
+          "url": "https://gold-api.com/"
+        },
+        {
+          "name": "Gold News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pTklCZURxcWxva3ZadWhKekRIMmdVTjUtN0czaExiZzVYLTd3T0l4am53Q3A4MXVWQjRtdFRsa294dEZ5dTJxNXE3UWxLSmt4SGxtd1YybWFSd1pMZ2hCOE93ZzRQNUU?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_technology_ai_20261231_chromium_on_f_droid_retained_through",
+      "title": "Chromium on F-Droid: Retained Through January 2027?",
+      "category": "Technology & AI",
+      "statement": "Will the Chromium browser package remain active and downloadable on F-Droid through January 22, 2027?",
+      "probability": 75,
+      "reasoning": "Chromium's arrival as an open-source build on F-Droid represents a major milestone for de-Googled Android environments. While F-Droid's strict licensing and anti-feature guidelines historically caused disputes with browser builds, current release stability suggests the repository listing will remain intact through January.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-22",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_technology_ai_20261231_claude_beacon_evidence_repo_stars_pa",
+      "title": "Claude Beacon Evidence Repo Stars Pass 500 by Jan 25?",
+      "category": "Technology & AI",
+      "statement": "Will the DavidBellamy/claude-sift-beacon-evidence repository reach at least 500 stars on GitHub by January 25, 2027?",
+      "probability": 35,
+      "reasoning": "The Claude Sift Beacon Evidence repository gained immediate developer visibility after being featured on Hacker News discussions regarding model telemetry. While niche AI forensic repositories frequently experience strong initial community curiosity, crossing sustained high-volume star milestones typically requires wider mainstream tech coverage.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-25",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_space_science_20261231_spacex_amazon_leo_lf_05_launch_by_ja",
+      "title": "SpaceX Amazon Leo (LF-05) Launch by Jan 8?",
+      "category": "Space & Science",
+      "statement": "Will SpaceX launch the Amazon Leo (LF-05) mission on or before January 8, 2027, UTC?",
+      "probability": 55,
+      "reasoning": "SpaceX has scheduled the Falcon 9 Amazon Leo (LF-05) mission from Space Launch Complex 40 for January 7, 2027, at 23:49 UTC. However, its current operational status remains listed as 'To Be Confirmed', leaving substantial probability for pre-launch slips. A delay of just over 24 hours would push the launch past the January 8 window.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Launch Library 2 (SpaceX)",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-09",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_space_science_20261231_spacex_ussf_494_launch_on_schedule_b",
+      "title": "SpaceX USSF-494 Launch on Schedule by Jan 9?",
+      "category": "Space & Science",
+      "statement": "Will SpaceX launch the USSF-494 mission on or before January 9, 2027, UTC?",
+      "probability": 75,
+      "reasoning": "The Falcon 9 Block 5 rocket carrying USSF-494 is scheduled to launch from Space Launch Complex 4E on January 8, 2027, at 23:02 UTC. The mission currently holds a confirmed 'Go for Launch' status, indicating pad and payload readiness. The principal uncertainties lie in range clearance and local coastal weather conditions at the launch pad.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Launch Library 2 (SpaceX)",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_economy_macro_20261231_fed_to_hike_rates_at_january_2027_fo",
+      "title": "Fed to Hike Rates at January 2027 FOMC?",
+      "category": "Economy & Macro",
+      "statement": "Will the Federal Reserve raise the federal funds target rate at its January 2027 FOMC meeting?",
+      "probability": 40,
+      "reasoning": "Morgan Stanley recently upgraded its 2027 interest rate outlook, forecasting three quarter-point rate increases by April 2027 as monetary policy turns increasingly hawkish. While analysts anticipate tightening early in the year, consensus remains divided on whether the central bank will execute an initial rate hike in January or wait until spring data materializes.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Google News Macro Economy",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hTktOekJNU3M3ZnJYNlBnWDdDMVlMejREVmN5ZGRSaGxoU0p6T2FOUkZNbC1DWThaenpyY05kTXJPRkpPRGFSNXVuS1RfZl9MUEluOUQtalJFd1ZlQWp4a01xV3FUVHlpdDhFZkRuNXo?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-28",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_economy_macro_20261231_us_dec_cpi_inflation_at_or_above_3_5",
+      "title": "US Dec CPI Inflation at or Above 3.5%?",
+      "category": "Economy & Macro",
+      "statement": "Will the US Bureau of Labor Statistics report a December 2026 headline CPI inflation rate of 3.5% or higher?",
+      "probability": 55,
+      "reasoning": "Recent macro commentary indicates that US inflation pressures are mounting toward 4% rather than cooling down to benchmark targets. Persistent consumer price strength reported in late 2026 and tightening financial projections suggest headline annual inflation could easily meet or exceed 3.5% upon official release in mid-January 2027.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Google News Macro Economy",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdHZlQzNPM3FreUREZVpTLVBQLVBZRXNTQnBsY0xCMVVMX004Vmc5ZERRN1V4dVlzYzhGYmtKcWhHTTdIejk2a1Vkd2V0NnFMc0lkN20wNUkteXkzWXVQdUlnMXEwT005T2hnaDBXcUtpWFV2eGg4dUZza1psY1ZSdWJ1QmNiXzNPUG5Fd0xsSlhKNERxUTVqbmFxcHZIOU1Q?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-14",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_crypto_markets_20261231_bitcoin_holding_above_50_000_in_janu",
+      "title": "Bitcoin Holding Above $50,000 in January 2027?",
+      "category": "Crypto & Markets",
+      "statement": "Will Bitcoin (BTC) trade at or above $50,000.00 on January 7, 2027?",
+      "probability": 55,
+      "reasoning": "Bitcoin crossed back above the key threshold to trade at $50,890.00 with a 4.87% 24-hour surge on December 31, 2026. While US spot Bitcoin ETFs experienced significant pressure with $7.4 billion in annual net outflows in 2026, spot price action shows resilient short-term consolidation above $50,000.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CoinGecko Public API",
+          "url": "https://www.coingecko.com/"
+        },
+        {
+          "name": "Crypto News Feed",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTQ0lvSE82N0tUeXIxcTBfR2JkdWJyTWR1X2dUZmtzYVZ6SC1tNXpIM0lYcjhrYmU5UVZHaGVEeVFTZUluZjF6U1hOYm4yODNWdDU4dE1CQXFITDRXV3hnbTk2ZGxMSm0tY2FLd0R3?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-07",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_crypto_markets_20261231_ethereum_crossing_1_700_by_mid_janua",
+      "title": "Ethereum Crossing $1,700 by Mid-January 2027?",
+      "category": "Crypto & Markets",
+      "statement": "Will Ethereum (ETH) trade at or above $1,700.00 on January 15, 2027?",
+      "probability": 45,
+      "reasoning": "Ethereum is currently priced at $1,634.27 following a 3.94% daily advance on December 31, 2026. However, upside momentum faces mixed institutional signals, highlighted by a record $41.8 million single-day outflow from BlackRock's staked Ethereum ETF alongside closing crypto funds across the U.S. market.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CoinGecko Public API",
+          "url": "https://www.coingecko.com/"
+        },
+        {
+          "name": "Crypto News Feed",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUYUtXeXdRZ1VYYUhKMmd0enM1RkJkbzZKQXJDaDdJTkQtbFRZTGRJVzlvMFhZU2pYT3F1RFBYVFowcnNSU0FkVTl5bU5USmFyby1Ed2JqMzFkLUFWalZCTTY5cXdqd2NSLXFBaTJSSWdZYTA?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_cybersecurity_20261231_trellix_hx_patched_before_cisa_deadl",
+      "title": "Trellix HX Patched Before CISA Deadline?",
+      "category": "Cybersecurity",
+      "statement": "Will CISA confirm full remediation or extended actions for the actively exploited Trellix HX Console vulnerabilities following the January 2, 2027 deadline?",
+      "probability": 72,
+      "reasoning": "CISA has flagged multiple actively exploited flaws in Trellix HX Console, including authentication bypass and SSRF issues, setting a strict patch deadline of January 2, 2027. Given active threats and heavy industry attention, tracking compliance or follow-up advisories is critical as the deadline arrives.",
+      "historical_basis": "CISA Known Exploited Vulnerabilities Catalog",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "Cybersecurity News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMmpBdUxfYUpRYjdLeG5kdWk1cFBOd1I1QmEwNzg1ZkJ5bE9TVDlTR2NUdHJqT1l0NG1HbnNxaTFZdUJYOWE2SmU3NHRJMVhPV0xLaW9yOEJ2MUd4QVB0TDVTdURnZW8tb3VRZ2dKajdSVVI4YWxsTDNyM0VjX3A0TUVB?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_cybersecurity_20261231_vmware_vcenter_exploits_surge_in_jan",
+      "title": "VMware vCenter Exploits Surge in Jan 2027?",
+      "category": "Cybersecurity",
+      "statement": "Will additional cybersecurity advisories report active enterprise exploitation campaigns targeting the Broadcom VMware vCenter OS Command Injection vulnerability before January 15, 2027?",
+      "probability": 60,
+      "reasoning": "CISA recently added a critical Broadcom VMware vCenter OS command injection vulnerability to its Known Exploited Vulnerabilities catalog with a tight patch turnaround. Because enterprise infrastructure targets like vCenter are high value, further reports of exploitation activity in early January remain highly probable.",
+      "historical_basis": "CISA Known Exploited Vulnerabilities Catalog",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "Cybersecurity News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRVZmMGVmOUhRdW1DNXpDaEE1azBTWVhLYW1rSUQwU1o4VGd4ZnBMRDYta29zU0hEUmxiVjRNV3JvV3hfbDRWOHQxOV9HcjRieEdkWjRUMHZoWUVOYkdJYmVtdXM4VlhzUVpGY2E0WjRIOU5tcXY5RGNIUHFYQm4wNnZwSjl1VE03SF9uUGkxOWRIZTN1aHAwZEdPbVJiWWlKckE?oc=5"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_entertainment_gaming_20261231_bts_arirang_tour_to_add_2027_dates_b",
+      "title": "BTS 'Arirang' Tour to Add 2027 Dates by Jan 25?",
+      "category": "Entertainment & Gaming",
+      "statement": "Will Big Hit Music or BTS officially announce additional dates for the 'Arirang' World Tour before January 25, 2027?",
+      "probability": 45,
+      "reasoning": "BTS successfully concluded their massive 2026 run of the 'Arirang' World Tour, drawing 4.8 million fans across 77 consecutive sellouts. While the 2026 leg has wrapped, high global demand often prompts management to unveil encore stadium legs or extension dates during early January.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/2026/music/news/bts-sells-out-77-arirang-world-tour-shows-2026-1236986841/"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-25",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_entertainment_gaming_20261231_rockstar_to_release_new_gta_6_traile",
+      "title": "Rockstar to Release New GTA 6 Trailer by Jan 28?",
+      "category": "Entertainment & Gaming",
+      "statement": "Will Rockstar Games publish a new official trailer for Grand Theft Auto VI before January 28, 2027?",
+      "probability": 35,
+      "reasoning": "Cast members such as Michael Jai White are increasingly discussing their roles in Grand Theft Auto VI, driving intense fan speculation around marketing rollouts. However, Rockstar Games typically maintains strict secrecy and pacing between major trailer releases.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "IGN",
+          "url": "https://www.ign.com/articles/gta-6-kordell-actor-michael-jai-white-clarifies-video-games-waste-of-time"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-28",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_sri_lanka_world_20261231_oil_past_85_on_iran_strike_fears",
+      "title": "Oil Past $85 on Iran Strike Fears?",
+      "category": "Sri Lanka & World",
+      "statement": "Will Brent or WTI crude oil benchmarks sustain a price level above $85 per barrel following reported US considerations of new Iran strikes before January 15, 2027?",
+      "probability": 55,
+      "reasoning": "Crude oil prices surged by 6% following reports that the United States is weighing new military strikes against Iran. Heightened Middle East tensions and supply disruption fears directly impact global energy markets, creating upward pressure on fuel pricing.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Ada Derana",
+          "url": "https://adaderana.lk/news/254205"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_global_threats_hazards_20261231_geomagnetic_storm_exceeding_k_index_",
+      "title": "Geomagnetic Storm Exceeding K-index 4 in January?",
+      "category": "Global Threats & Hazards",
+      "statement": "Will NOAA issue an alert or warning for a Geomagnetic K-index of 5 or higher before January 31, 2027?",
+      "probability": 45,
+      "reasoning": "Recent NOAA space weather alerts indicate active space weather, including extended warnings for a Geomagnetic K-index of 4 and 2MeV integral flux threshold exceedances. While current active codes reflect K-index 4, fluctuating solar activity could prompt higher K-index classifications during the month of January. Monitor official NOAA warnings for updates.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "NOAA Space Weather Prediction Center",
+          "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
+    {
+      "id": "pred_global_threats_hazards_20261231_usgs_major_seismic_swarm_continuatio",
+      "title": "USGS Major Seismic Swarm Continuation?",
+      "category": "Global Threats & Hazards",
+      "statement": "Will the USGS record another magnitude 6.0 or greater earthquake in the Indonesia or Argentina regions before January 31, 2027?",
+      "probability": 55,
+      "reasoning": "Recent seismic monitoring by the USGS logged M6 events in both South of Java, Indonesia, and Argentina. Note that exact earthquake dates and times cannot be scientifically predicted; readers should consult official agencies like USGS or local disaster authorities for real-time monitoring and safety guidelines.",
+      "historical_basis": "USGS Earthquake Hazards Program real-time reporting infrastructure.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "USGS Earthquake Hazards Program",
+          "url": "https://earthquake.usgs.gov/earthquakes/map/"
+        },
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1585305"
+        }
+      ],
+      "publish_date": "2026-12-31",
+      "resolution_date": "2027-01-30",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2026-12-31T13:23:05.562443+00:00"
+    },
     {
       "id": "pred_entertainment_gaming_20261230_dune_part_three_china_release",
       "title": "Dune: Part Three China Release",
