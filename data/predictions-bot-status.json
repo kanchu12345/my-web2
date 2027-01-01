@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-31T13:23:05.562443+00:00",
-  "new_published": 23,
+  "timestamp": "2027-01-01T13:52:34.524680+00:00",
+  "new_published": 30,
   "live_data_counts": {
-    "Weather": 0,
+    "Weather": 2,
     "Climate": 13,
     "Geopolitics": 5,
-    "Sport": 6,
+    "Sport": 10,
     "Wars": 12,
     "Stock Market": 8,
     "Currency": 6,
@@ -16,8 +16,10 @@
     "Crypto & Markets": 8,
     "Cybersecurity": 10,
     "Entertainment & Gaming": 12,
-    "Sri Lanka & World": 14,
+    "Sri Lanka & World": 11,
     "Global Threats & Hazards": 12
   },
-  "errors": []
+  "errors": [
+    "Geopolitics: 'list' object has no attribute 'get'"
+  ]
 }

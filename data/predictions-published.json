@@ -1,7 +1,715 @@
 {
-  "updated_at": "2026-12-31T13:23:05.562443+00:00",
-  "count": 117,
+  "updated_at": "2027-01-01T13:52:34.524680+00:00",
+  "count": 147,
   "predictions": [
+    {
+      "id": "pred_weather_20270101_nyc_highs_to_break_12_c_by_jan_10",
+      "title": "NYC Highs to Break 12°C by Jan 10?",
+      "category": "Weather",
+      "statement": "Will New York City record a daily peak maximum temperature of at least 12.0°C between January 1 and January 10, 2027?",
+      "probability": 70,
+      "reasoning": "Open-Meteo forecast models project New York City to reach a peak maximum temperature of 12.8°C during the January 1–10 window. With overall average daily maximums forecast at 8.6°C—far milder than winter norms—the likelihood of hitting at least 12.0°C is elevated. Any moderate cooling anomaly could suppress the peak, keeping odds within realistic bounds.",
+      "historical_basis": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Open-Meteo 10-Day Forecast (New York, USA)",
+          "url": "https://open-meteo.com/en/docs"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_weather_20270101_nyc_early_jan_temps_above_historical",
+      "title": "NYC Early Jan Temps Above Historical Normal?",
+      "category": "Weather",
+      "statement": "Will New York City's average maximum temperature for early January 2027 trend above the ERA5 historical baseline of 4.4°C when evaluated by January 15, 2027?",
+      "probability": 75,
+      "reasoning": "Live forecast data indicates an average maximum temperature of 8.6°C for New York over the initial 10-day period, outpacing the historical ERA5 average of 4.4°C by over 4°C. While mid-latitude winter weather can shift abruptly, the projected warm anomaly provides a substantial cushion to finish above baseline.",
+      "historical_basis": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Open-Meteo ERA5 Historical Archive (New York, USA)",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_climate_20270101_usgs_global_m7_0_earthquake_by_jan_1",
+      "title": "USGS: Global M7.0+ Earthquake by Jan 15?",
+      "category": "Climate",
+      "statement": "Will the USGS record an earthquake with a magnitude of 7.0 or greater globally before January 15, 2027?",
+      "probability": 40,
+      "reasoning": "Late December 2026 witnessed significant seismic activity, including Magnitude 6.0 events in both Indonesia and Argentina, alongside multiple upper-magnitude tremors across Papua New Guinea. While M6+ events frequently occur across active tectonic boundaries, the baseline likelihood of a major M7.0+ event occurring globally within a two-week window is roughly 35% to 45%.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "USGS Earthquake Hazards Program",
+          "url": "https://earthquake.usgs.gov/earthquakes/map/"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_climate_20270101_australia_wildfire_gdacs_alert_to_tu",
+      "title": "Australia Wildfire: GDACS Alert to Turn Orange by Jan 20?",
+      "category": "Climate",
+      "statement": "Will GDACS escalate any active forest fire alert in Australia to Orange or Red status before January 20, 2027?",
+      "probability": 35,
+      "reasoning": "GDACS issued a Green forest fire notification for Australia on December 31, 2026, entering the peak of the Austral summer wildfire season. While dry summer conditions create heightened fire risk, the vast majority of Green notifications do not meet the humanitarian impact criteria required to escalate to Orange or Red status.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034813"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-20",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_sport_20270101_tottenham_over_man_city_in_gw19",
+      "title": "Tottenham over Man City in GW19?",
+      "category": "Sport",
+      "statement": "Will Tottenham defeat Manchester City in their Premier League Gameweek 19 fixture?",
+      "probability": 45,
+      "reasoning": "Premier League predictions and predicted lineups highlight a high-stakes clash between Manchester City and Tottenham for Gameweek 19. Facing a formidable opponent like City makes the outcome tightly contested, offering a balanced debate for fans.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Google News Sports Fixtures",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZmRUamc4MURnTWgwbGV3RlU0VTk2b2ZsZEVicTBPUHI4d0lFUUtYVzFHUlBHNmE2UzY3aXRDZXRsaE5oZjVvS3o0WmFKel9QNkpJNmxfMGdnbXE4QlZCelVQd2NveG5paFRXM2JGTGNnYnVKaVJQb0tWRzliVS13RGdqX3QzZ3lIQmYwWg?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_sport_20270101_chelsea_top_newcastle_in_gw19",
+      "title": "Chelsea top Newcastle in GW19?",
+      "category": "Sport",
+      "statement": "Will Chelsea secure a victory against Newcastle United in their Premier League match?",
+      "probability": 55,
+      "reasoning": "Opta Analyst previews for the Chelsea versus Newcastle United fixture point toward a competitive Premier League encounter. Both sides feature prominently in the current round discussions, making this a pivotal match for league positioning.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Google News Sports Fixtures",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOamR5NEV6VVV3Z203bFkxb3NCVkE1dmJYZ3FHbWVrWm1oY3lNT0ctSzJpQU1IdFRnY1kxZHVQUFVRWkMyOFhRdkhJUE1ncGlrMFBZd3NITG9rN2V4b290ZlFQR3VnTHlrZ1NNVDRwbTNWWEwxWFZ0TGJPclVJTXFQNWc2a3kzMlM0ak9NNlJRRUJGc2dCckFiWVpMd2lfdjdR?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-10",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_wars_20270101_us_military_strikes_on_iran_before_j",
+      "title": "US Military Strikes on Iran Before Jan 31?",
+      "category": "Wars",
+      "statement": "Will the United States launch military strikes against Iran before January 31, 2027?",
+      "probability": 25,
+      "reasoning": "Although reports indicate President Trump was weighing potential strikes against Iran, he publicly stated on January 1, 2027, that 'nothing imminent' is planned.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_wars_20270101_castros_leave_cuba_in_january_2027",
+      "title": "Castros Leave Cuba in January 2027?",
+      "category": "Wars",
+      "statement": "Will Raúl Castro or other members of the Castro family leave Cuba before January 31, 2027?",
+      "probability": 30,
+      "reasoning": "President Trump recently stated that the Castros could leave the country, while Raúl Castro countered that Cuba will 'overcome obstacles', indicating high political pressure but uncertain voluntary departure.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_stock_market_20270101_s_p_500_above_7_400",
+      "title": "S&P 500 Above 7,400?",
+      "category": "Stock Market",
+      "statement": "Will the S&P 500 (^GSPC) close above 7,400 on or before January 31, 2027?",
+      "probability": 55,
+      "reasoning": "The S&P 500 closed at 7,265.61 following a bumpy end to 2026 that saw oil surges and copper tariffs impact Wall Street. With a recent high of 7,430.93, a recovery above the 7,400 threshold depends heavily on upcoming AI earnings, inflation data, and Federal Reserve decisions in early 2027.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Yahoo Finance (S&P 500)",
+          "url": "https://finance.yahoo.com/quote/%5EGSPC"
+        },
+        {
+          "name": "Market News Feed",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMy0tOXd2T01YLWFFOGw2WDQ1REtPV0tWelgzdGZlcGRkVkFDTU9uVmZ6SVNLR0xiRVVnZUU4aUplQjlyWGY5Yy1FbHFSWl9MOTdjamhyU3pOZjhHWVhnbWhORTI4MTEzdUgzTEdILTl2SXlBb19ZNGpSM184OTVjN0M2ek9BSjJ1MEY4end2R2FLSUthQk9RQVR1RlpMRXdtdFZ6VDNNOFpXZHF6MGk2TjYxY2R1aHVBVmpaYXBWOA?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_stock_market_20270101_nasdaq_past_25_187",
+      "title": "Nasdaq Past 25,187?",
+      "category": "Stock Market",
+      "statement": "Will the NASDAQ Composite (^IXIC) close above its recent high of 25,187.15 on or before January 31, 2027?",
+      "probability": 48,
+      "reasoning": "The NASDAQ Composite closed at 24,493.17 after tumbling on the final trading day of 2026 amid broader market turbulence. While 2027's outlook rests largely on tech and AI performance, it must bridge a gap to surpass its recent high of 25,187.15.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Yahoo Finance (NASDAQ Composite)",
+          "url": "https://finance.yahoo.com/quote/%5EIXIC"
+        },
+        {
+          "name": "Market News Feed",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVVpuOGR6V3BsUmlOOUFVaVpjMGFtd0V6aE1lbVFRN213WVBRUFpjUDYzdUkyeDMzcEFmczdqLUE5QU1VUnVlZDZKeHF6MGM4R05DVEhwZnk2aGZpck9BNzltZzJXcWYxcGF4SlU2NWF1Nkg5NWE0X3ZnTVlEX0lSNWZEMXBPUTVGcWQySll0Sk45UzRVVjB5clJ0bw?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_currency_20270101_usd_lkr_past_rs_340_by_jan_31",
+      "title": "USD/LKR Past Rs. 340 by Jan 31?",
+      "category": "Currency",
+      "statement": "Will the USD/LKR exchange rate exceed 340.00 by January 31, 2027?",
+      "probability": 55,
+      "reasoning": "Open Exchange Rates record USD/LKR at 333.91 as of January 1, 2027. Given recent macroeconomic conditions, a modest upward drift over the month makes surpassing 340.00 a plausible scenario.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Open Exchange Rates API",
+          "url": "https://open.er-api.com/"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_currency_20270101_jpy_rebound_past_160_vs_usd",
+      "title": "JPY Rebound Past 160 vs USD?",
+      "category": "Currency",
+      "statement": "Will the USD/JPY exchange rate drop below 160.00 by January 31, 2027?",
+      "probability": 48,
+      "reasoning": "ECB reference data shows USD/JPY at 162.6 with a 0.68% approx 14-day change, while recent commentary suggests the Japanese yen could stage a comeback in 2027 despite a hawkish Fed. A strengthening yen could pull the pair below 160.00 before the end of the month.",
+      "historical_basis": "Frankfurter ECB Exchange Rates",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Frankfurter ECB Exchange Rates",
+          "url": "https://frankfurter.dev/"
+        },
+        {
+          "name": "FX News Feed",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOX3ZHU08xdktMZE5GNmd4YnlwcnY5ck41U2lldTg1VTFteThVaFY0VFYwSUM0YTZ6a0lxX0VBeFdKMGV0VXlSME4tY2FheVIwYkJhVEpqS0xGTkRKWFJFUFZXUUpJWHhGaGQweFVsd19XRzZZMXBrN3d4UXlJazdSRXlQVTFIR2pfT19JWTFMb3RiYTF1ZjJhNVA0TnJ3NXZlMFRFTDMzUGZ6cFhHWkdXUG9RUm4zbktSX3l0MVVTc9IBvwFBVV95cUxOX3ZHU08xdktMZE5GNmd4YnlwcnY5ck41U2lldTg1VTFteThVaFY0VFYwSUM0YTZ6a0lxX0VBeFdKMGV0VXlSME4tY2FheVIwYkJhVEpqS0xGTkRKWFJFUFZXUUpJWHhGaGQweFVsd19XRzZZMXBrN3d4UXlJazdSRXlQVTFIR2pfT19JWTFMb3RiYTF1ZjJhNVA0TnJ3NXZlMFRFTDMzUGZ6cFhHWkdXUG9RUm4zbktSX3l0MVVTcw?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_gold_20270101_will_gold_hit_5_000_target_in_2027",
+      "title": "Will Gold Hit $5,000 Target in 2027?",
+      "category": "Gold",
+      "statement": "Will Spot Gold (XAU/USD) trade at or above $5,000.00 at any point before January 31, 2027?",
+      "probability": 35,
+      "reasoning": "UBS maintains an aggressive $5,000 gold price target for the end of 2027 alongside continued central bank demand, though spot gold currently trades lower at $3,577.63 per ounce as of January 1, 2027.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Gold News Feed",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE15SXhEWW5xSmVNOGlYY21EQU5PMnQ1bnNFYzlNZjMwamhqWU1PcWZXNzV3aXJuTzh2cF9jNFA2a3pZdzY1YS1RT3ZGTUxFVXI5X2ZKLS1FSVN3aHdveTVsMU1vNzdMLUtvRjRKSHRJdHgyUElBUDMwWVBnMnpTY3c?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_gold_20270101_gold_futures_above_3_650_by_jan_15",
+      "title": "Gold Futures Above $3,650 by Jan 15?",
+      "category": "Gold",
+      "statement": "Will COMEX Gold Futures (GC=F) close above $3,650.00 on or before January 15, 2027?",
+      "probability": 55,
+      "reasoning": "COMEX Gold Futures recently hovered near a recent high of $3,646.7, backed by ongoing retail buying dips in India and China as well as heavy central bank interest.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Yahoo Finance Gold Futures (GC=F)",
+          "url": "https://finance.yahoo.com/quote/GC%3DF"
+        },
+        {
+          "name": "Gold News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVTJ6NFVaUUY4QmRqOWVFMWI1SnpiNTRnX2lpcmh4UzA5WmdMaDNYRDh0VUNISTM2cmlZYTlBbGEwbzkzbDJ5Sk10dlpPMTZOTk8xRW9oV0gxT1pyeWtSQWxBMTh1U0Itc2FfY2FGTzVDUXpFY3lESF9ENjRRM21NdW9TZmxNaF9MT2ZKUUM5RTRldzZiZFRUbFVuVnh1YVpSbmJn?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_technology_ai_20270101_codex_desktop_analytics_fix_in_jan_2",
+      "title": "Codex Desktop Analytics Fix in Jan 2027?",
+      "category": "Technology & AI",
+      "statement": "Will OpenAI release an official update addressing Codex Desktop sending raw Git diffs to analytics when disabled before January 31, 2027?",
+      "probability": 72,
+      "reasoning": "Recent reports highlight that Codex Desktop sends raw Git diffs to analytics even when analytics are disabled. Given the high visibility of privacy concerns involving developer tools, public scrutiny makes a patch or official response likely within the month.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://github.com/openai/codex/issues/71902"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_technology_ai_20270101_anthropic_email_change_support_in_20",
+      "title": "Anthropic Email Change Support in 2027?",
+      "category": "Technology & AI",
+      "statement": "Will Anthropic update its account management policy to allow users to change their registered email addresses before January 31, 2027?",
+      "probability": 35,
+      "reasoning": "Discussions note that users currently cannot change their Anthropic email addresses. While user feedback is growing, account infrastructure updates often take longer than a single month to prioritize and deploy.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51145835"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_space_science_20270101_spacex_amazon_leo_lf_05_launch_on_ti",
+      "title": "SpaceX Amazon Leo (LF-05) Launch On Time?",
+      "category": "Space & Science",
+      "statement": "Will the Falcon 9 Block 5 | Amazon Leo (LF-05) mission launch on or before January 7, 2027?",
+      "probability": 75,
+      "reasoning": "The live schedule lists the Falcon 9 Block 5 mission for Amazon Leo (LF-05) with a NET UTC date of 2027-01-07 under a 'Go for Launch' status from Space Launch Complex 40. Given the active Go status, a launch on schedule is highly likely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Launch Library 2 (SpaceX)",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-08",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_space_science_20270101_artemis_iii_sls_short_stack_rollout_",
+      "title": "Artemis III SLS Short Stack Rollout Validated?",
+      "category": "Space & Science",
+      "statement": "Will NASA issue any subsequent operational update on the Artemis III SLS short stack following its December 31, 2026 rollout before January 15, 2027?",
+      "probability": 60,
+      "reasoning": "NASA recently reported that the Artemis III SLS short stack rolled out on December 31, 2026. Following such a significant milestone, follow-up mission reports are routinely issued within the first half of the month.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "NASA News Releases",
+          "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_economy_macro_20270101_morgan_stanley_2027_fed_rate_hikes",
+      "title": "Morgan Stanley 2027 Fed Rate Hikes?",
+      "category": "Economy & Macro",
+      "statement": "Will the Federal Reserve implement three quarter-point rate increases by April 2027?",
+      "probability": 55,
+      "reasoning": "Morgan Stanley has raised its 2027 Fed rate forecast, projecting three quarter-point increases by April. This outlook reflects ongoing macroeconomic debate regarding inflation staying above targets like 3% or 4%.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Google News Macro Economy",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE80NjViQTljeE9yVm12blpCcC1wRFA2ZjdCZTE1ZnFlajJGd0l3OUp2d2lFRDFlY3lPWi1JMHZxUmYxeFlDRzNXRS00ZXdUNEotQUhHaA?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_economy_macro_20270101_us_inflation_reaches_4_in_january",
+      "title": "US Inflation Reaches 4% in January?",
+      "category": "Economy & Macro",
+      "statement": "Will official US inflation data for January 2027 hit or exceed 4.0%?",
+      "probability": 40,
+      "reasoning": "While recent US inflation figures have held around 3.4%, some market commentators argue that inflation pressures are heading toward 4% rather than dropping to 3%. Upcoming January economic events and CPI releases will test these divergent projections.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Google News Macro Economy",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdHZlQzNPM3FreUREZVpTLVBQLVBZRXNTQnBsY0xCMVVMX004Vmc5ZERRN1V4dVlzYzhGYmtKcWhHTTdIejk2a1Vkd2V0NnFMc0lkN20wNUkteXkzWXVQdUlnMXEwT005T2hnaDBXcUtpWFV2eGg4dUZza1psY1ZSdWJ1QmNiXzNPUG5Fd0xsSlhKNERxUTVqbmFxcHZIOU1Q?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_crypto_markets_20270101_bitcoin_reclaims_52k_after_new_year_",
+      "title": "Bitcoin Reclaims $52K After New Year Dip?",
+      "category": "Crypto & Markets",
+      "statement": "Will Bitcoin (BTC) trade at or above $52,000.00 at any point before January 15, 2027?",
+      "probability": 55,
+      "reasoning": "Bitcoin is currently trading at $49,525.00 after slipping below the $50,000 mark on December 31, 2026. While the year-end rally was described as having 'fizzled,' the narrow 5% gap to $52,000 remains a key target for bulls looking to reverse the recent 2.68% daily decline.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CoinGecko Public API",
+          "url": "https://www.coingecko.com/"
+        },
+        {
+          "name": "Crypto News Feed",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcmtib2ZsTE9LM3o4YWNmZXNtd2JTMDdaSG02em9wWTlsMHRZVnI3cnJ3cnFGNEJaZU52UEFWLVZfTDQ4SEduTkRXM0pwTWIzNzNBV3V3XzQwaW1SRlNUaGg2MGs4WjZTOWdodHVNdzkxbk5KQ2JOR21nc0Q5WG5TZURKNTlhRC1SS1NQSERSa0lUMFY0c1NzQnRPd19LYnRvaWk3YlpLSmZSWmhid1JFbjBlajcwLUU?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_crypto_markets_20270101_solana_sol_hits_70_on_1_39b_etf_surg",
+      "title": "Solana (SOL) Hits $70 on $1.39B ETF Surge?",
+      "category": "Crypto & Markets",
+      "statement": "Will Solana (SOL) trade at or above $70.00 at any point before January 25, 2027?",
+      "probability": 65,
+      "reasoning": "Solana recently saw a massive $1.39B in ETF inflows, signaling strong institutional appetite despite a 2.28% daily price drop to $61.03. Large-scale capital entry into spot funds often serves as a catalyst for price recovery and momentum in the following weeks.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CoinGecko Public API",
+          "url": "https://www.coingecko.com/"
+        },
+        {
+          "name": "Crypto News Feed",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNekI4dUp5WXlXaHQ3YUlFaFZvTUJleUF1MkRNYlpzZ2NzTmVCV2hOUFV2V0VBeHpUNUlfRk41ZjlTSFR6NjMxOTdNbzRsVWh1MVgwWFh2dnFJTGRYMFlPR183OUliZ1FNMnIydG8wWHJRbHBvbGxUSlFieUN6bzc3c092d0Fob0ZVYTVkUE9lbF9FaDRZemJWSjZZRDNMQVotZ3FjSmFBRy1lVDRpWEowLXZ1b3dkdFhaVzVZS2NXSGN6VlE2cWhVM1VCR0FNbmpnYU1xTzJ3NzZEX0dxZVdWdEJJUzdzUGV1?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-25",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_cybersecurity_20270101_halopsa_patch_compliance_met_by_jan_",
+      "title": "HaloPSA Patch Compliance Met by Jan 3?",
+      "category": "Cybersecurity",
+      "statement": "Will CISA confirm federal agencies met the January 3, 2027 deadline to patch the actively exploited HaloPSA authentication bypass vulnerability CVE-2026-160777?",
+      "probability": 72,
+      "reasoning": "CISA has issued an urgent directive ordering federal agencies to patch the actively exploited HaloPSA ticketing flaw by January 3, 2027. Given the severe nature of authentication bypass vulnerabilities under active exploitation, agencies typically rush compliance to avoid compliance penalties and active threats.",
+      "historical_basis": "CISA Known Exploited Vulnerabilities Catalog compliance records.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "Cybersecurity News Feed",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYWV4Q1ZsQzQwamVmUVA0a2Nuai1xZGNldEJZYm9qM2FTS3NmOTVaWEIzaENGYkpoSWtkWFlra3JhNmlYWE13NVowend1bVVVQkl3cFV2QVk3YU5TOGdZZEN0cDZxMG9lc1h4bjhzVlJpRnpWeWNWa0Y2dUdNUGdZTm1n?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-04",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_cybersecurity_20270101_new_trellix_vmware_flaws_exploited",
+      "title": "New Trellix & VMware Flaws Exploited?",
+      "category": "Cybersecurity",
+      "statement": "Will CISA add any of the recently disclosed Trellix HX Console or Broadcom VMware vCenter vulnerabilities (such as CVE-2026-107105 or CVE-2026-149566) to active exploitation lists by January 15, 2027?",
+      "probability": 55,
+      "reasoning": "Multiple high-severity flaws including Trellix HX Console authentication bypasses and VMware vCenter OS command injections were recently cataloged at the close of December 2026. Their severity suggests a moderate-to-high likelihood of transitioning into active exploitation categories as threat actors weaponize them.",
+      "historical_basis": "CISA Known Exploited Vulnerabilities Catalog historical tracking trends.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "Cybersecurity News Feed",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVWdiZzRqZGtzTmhyR3Z3RzBnTmVQOHpGQVo2bU95cndEbW9GSkRBRzd6ZGRhYnpKczYwa3kxMThjYzJJdkM4eElQNnpLYy1zUWxxWUplQVJhLWZOUW95SEU5MXZMNElPbjZnc3NhWUVNanNsdnNaZVZUSDZtc3BmRmRROGg?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_entertainment_gaming_20270101_alicia_keys_host_grammys_2027",
+      "title": "Alicia Keys Host Grammys 2027?",
+      "category": "Entertainment & Gaming",
+      "statement": "Will Alicia Keys successfully host the upcoming Grammy Awards ceremony?",
+      "probability": 75,
+      "reasoning": "Alicia Keys is officially set to return as the host of the Grammys for the first time since 2020. This indicates strong backing and preparation for her hosting appearance.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_entertainment_gaming_20270101_wyclef_jean_haiti_film_success",
+      "title": "Wyclef Jean Haiti Film Success?",
+      "category": "Entertainment & Gaming",
+      "statement": "Will the Tribeca Film 'The Tropic Sun and His Eyes' Executive Produced by Wyclef Jean achieve broad distribution?",
+      "probability": 55,
+      "reasoning": "Wyclef Jean and Madeline Nelson have officially boarded the Haiti-shot Tribeca film as executive producers. Their involvement brings significant visibility to the project.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Variety",
+          "url": "https://variety.com/2027/film/news/wyclef-jean-haiti-film-tropic-sun-and-his-eyes-1236986827/"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_sri_lanka_world_20270101_usd_lkr_below_330_by_jan_31",
+      "title": "USD/LKR Below 330 by Jan 31?",
+      "category": "Sri Lanka & World",
+      "statement": "Will the USD/LKR spot reference rate drop below 330.00 by January 31, 2027?",
+      "probability": 45,
+      "reasoning": "With the USD/LKR spot reference rate hovering around 333.91 to 334.05 following early January 2027 trading, currency stability will depend on foreign exchange inflows and central bank policies. While bond yields have trended lower, breaching the 330 mark requires significant sustained downward momentum.",
+      "historical_basis": "Open Exchange Rates API (USD/LKR)",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "Open Exchange Rates API (USD/LKR)",
+          "url": "https://open.er-api.com/"
+        },
+        {
+          "name": "EconomyNext",
+          "url": "https://economynext.com/sri-lanka-rupee-closes-at-334-05-20-to-us-dollar-spot-bond-yields-lower-294416/"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_sri_lanka_world_20270101_india_odi_series_follow_up",
+      "title": "India ODI Series Follow-up?",
+      "category": "Sri Lanka & World",
+      "statement": "Will official cricket boards announce an immediate follow-up bilateral ODI series between Sri Lanka and India before the end of January 2027?",
+      "probability": 30,
+      "reasoning": "Following India's recent ODI series victory over Sri Lanka driven by centuries from Gill and Kohli, bilateral discussions and future tour scheduling remain high on the agenda. However, standard international cricket calendar constraints make an immediate new series announcement within January unlikely.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "daily",
+      "sources": [
+        {
+          "name": "Google News SL Bilateral",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9BcDFWSElUbE1EWUJNb1ZQem9DTmRwb1JfdkVSQlRMRkZnclNpZ3RWZk9FM3BWdmFQU2hKQzNhZUhuWTBaNGViN0cyUQ?oc=5"
+        },
+        {
+          "name": "Google News SL Bilateral",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NaFp1TXFfT2sxMi1relNDZjJLc1lNcW9xS0hxU0VReEVRLTZySTBZd3NQMFB0UE5RYm5YWURrRG1mQkIxMDZQcC1MS2VSTXNacTFBVk1UMEJsX1JaaFRDQXpfclRJaUoz?oc=5"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_global_threats_hazards_20270101_geomagnetic_storm_k_index_exceeds_4_",
+      "title": "Geomagnetic Storm K-index Exceeds 4 Again?",
+      "category": "Global Threats & Hazards",
+      "statement": "Will NOAA issue an alert for a geomagnetic K-index greater than 4 before January 15, 2027?",
+      "probability": 55,
+      "reasoning": "Recent NOAA Space Weather alerts note extended warnings and alerts for geomagnetic K-index activity of 4 near the turn of the year. Current active space weather conditions suggest further elevated geomagnetic activity remains possible during the month. Note that exact space weather event timings carry inherent uncertainties.",
+      "historical_basis": "No historical baseline dataset available — based on current live data only.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "NOAA Space Weather Prediction Center",
+          "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-15",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
+    {
+      "id": "pred_global_threats_hazards_20270101_more_m5_5_quakes_in_indonesia_region",
+      "title": "More M5.5+ Quakes in Indonesia Region?",
+      "category": "Global Threats & Hazards",
+      "statement": "Will the USGS record another magnitude 5.5 or greater earthquake in the Indonesia region before January 31, 2027?",
+      "probability": 60,
+      "reasoning": "Recent seismic monitoring by the USGS logged a magnitude 6 earthquake south of Boyolangu, Indonesia, alongside other regional events. Given the active tectonic history of the Sunda arc, subsequent aftershocks or regional seismicity frequently occur. Readers should note that exact earthquake dates and locations cannot be scientifically predicted; consult USGS and PTWC for official advisories.",
+      "historical_basis": "USGS Earthquake Hazards Program regional seismic archives.",
+      "forecast_type": "trend",
+      "sources": [
+        {
+          "name": "USGS Earthquake Hazards Program",
+          "url": "https://earthquake.usgs.gov/earthquakes/map/"
+        },
+        {
+          "name": "GDACS Global Disaster Alert System",
+          "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1585305"
+        }
+      ],
+      "publish_date": "2027-01-01",
+      "resolution_date": "2027-01-31",
+      "status": "published",
+      "outcome": "pending",
+      "corrections": [],
+      "generated_at": "2027-01-01T13:52:34.524680+00:00"
+    },
     {
       "id": "pred_geopolitics_20261231_us_strikes_on_iran_in_january_2027",
       "title": "US Strikes on Iran in January 2027?",
