@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T21:56:38.755164+00:00",
+  "timestamp": "2027-01-02T12:52:09.228310+00:00",
   "key_configured": true,
   "status": "error",
   "message": "gemini-omni-flash-preview/grounded -> HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform | gemini-omni-flash-preview/json -> HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform | gemini-omni-1.2-flash/"
