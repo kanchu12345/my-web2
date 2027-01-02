@@ -1,6 +1,6 @@
 {
-  "timestamp": "2027-01-01T13:52:34.524680+00:00",
-  "new_published": 30,
+  "timestamp": "2027-01-02T12:32:25.844918+00:00",
+  "new_published": 26,
   "live_data_counts": {
     "Weather": 2,
     "Climate": 13,
@@ -20,6 +20,7 @@
     "Global Threats & Hazards": 12
   },
   "errors": [
-    "Geopolitics: 'list' object has no attribute 'get'"
+    "Technology & AI: gemini-flash-latest: HTTP Error 503: Service Unavailable | gemini-flash-lite-latest: HTTP Error 503: Service Unavailable | gemini-2.5-flash: HTTP Error 404: Not",
+    "Economy & Macro: 'list' object has no attribute 'get'"
   ]
 }
